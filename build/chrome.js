@@ -3,7 +3,7 @@
 // for a hand-maintained page, so the 18 hand pages carry exactly the markup
 // the generated pages get. Usage:
 //   node build/chrome.js <lang> <section> <langSwitchHref> [noiframe]
-// sections: hectareas distancias litros kilos dinero medir medir-dist conv-area conv-dist
+// sections: hectareas distancias litros kilos dinero medir medir-dist conv-area conv-dist conv-vol
 const g = require('./generate.js');
 const [lang, section, switchHref, noiframe] = process.argv.slice(2);
 if (!lang || !section || !switchHref) {

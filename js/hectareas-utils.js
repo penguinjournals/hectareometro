@@ -393,8 +393,8 @@ function trackMap(map) {
   if (typeof gtag !== 'function' || typeof document === 'undefined') {
     return;
   }
-  var TOOL_BY_ID = { hectareas: 'hectares', distance: 'distances', liters: 'liters', kilos: 'kilos', money: 'money', 'area-value': 'converter', 'length-value': 'length_converter' };
-  var UNIT_BY_ID = { hectareas: null, distance: 'distance-unit', liters: 'liters-unit', kilos: 'kilos-unit', money: 'money-scale', 'area-value': 'area-unit', 'length-value': 'length-unit' };
+  var TOOL_BY_ID = { hectareas: 'hectares', distance: 'distances', liters: 'liters', kilos: 'kilos', money: 'money', 'area-value': 'converter', 'length-value': 'length_converter', 'volume-value': 'volume_converter' };
+  var UNIT_BY_ID = { hectareas: null, distance: 'distance-unit', liters: 'liters-unit', kilos: 'kilos-unit', money: 'money-scale', 'area-value': 'area-unit', 'length-value': 'length-unit', 'volume-value': 'volume-unit' };
   var SHARE_BY_ID = { 'whatsapp-share': 'whatsapp', 'twitter-share': 'twitter', 'facebook-share': 'facebook', 'url-share': 'copy_link' };
   var toolUsed = false, pendingInput = null, pendingTimer = null;
   // The amount the visitor wanted (2 significant figures) and its unit: the

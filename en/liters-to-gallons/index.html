@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7KGFGQLBRJ"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7KGFGQLBRJ');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="/css/style.css" rel="stylesheet">
+<script src="/js/site.js" defer></script>
+<link rel="canonical" href="https://hectareometro.com/en/liters-to-gallons/">
+<link rel="alternate" hreflang="es" href="https://hectareometro.com/litros-a-galones/">
+<link rel="alternate" hreflang="en" href="https://hectareometro.com/en/liters-to-gallons/">
+<link rel="alternate" hreflang="x-default" href="https://hectareometro.com/litros-a-galones/">
+<title>Liters to gallons: volume converter (L, gal, mL, fl oz) | Hectareometer</title>
+<meta name="description" content="A US gallon is 3.7854 litres and a litre is 0.2642 US gallons (an imperial gallon is 4.5461 litres). Convert litres, gallons, millilitres, cubic metres, pints and fluid ounces instantly.">
+<meta name="author" content="David González Diez">
+
+<!-- Open Graph data -->
+<meta property="og:title" content="Liters to gallons: volume converter" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://hectareometro.com/en/liters-to-gallons/" />
+<meta property="og:description" content="A US gallon is 3.7854 litres and a litre is 0.2642 US gallons (an imperial gallon is 4.5461 litres). Convert litres, gallons, millilitres, cubic metres, pints and fluid ounces instantly." />
+<meta property="og:site_name" content="Hectareometer" />
+<meta property="og:image" content="https://hectareometro.com/images/logo.png" />
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://hectareometro.com/images/logo.png">
+<meta property="og:locale" content="en_GB" />
+
+<!-- Structured data (schema.org) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Hectareometer — Volume converter",
+      "url": "https://hectareometro.com/en/liters-to-gallons/",
+      "description": "Volume unit converter: litres, US and imperial gallons, millilitres, cubic metres, cubic hectometres, pints, fluid ounces and oil barrels.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "en",
+      "image": "https://hectareometro.com/images/logo.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "David González Diez"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many litres are in a gallon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A US gallon is 3.7854 litres and an imperial (UK) gallon is 4.5461 litres. Both values are exact by definition."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many gallons are in a litre?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A litre is 0.2642 US gallons, or 0.22 imperial gallons. As a rule of thumb, a US gallon is almost four litres and an imperial gallon four and a half."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are the US gallon and the UK gallon different?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because they are two different units with the same name. The US gallon is defined as 231 cubic inches (3.7854 litres) and the imperial gallon is exactly 4.5461 litres: 20% more."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many litres are in a cubic metre?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A cubic metre is exactly 1,000 litres, which is 264.17 US gallons. A litre is a cubic decimetre: a cube 10 cm on each side."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many millilitres are in a fluid ounce?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A US fluid ounce is 29.574 mL and an imperial one is 28.413 mL. A 12-ounce US soda can is 354.88 mL."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many litres are in a barrel of oil?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An oil barrel is 42 US gallons, that is, 158.99 litres. It is a unit of account: crude oil no longer travels in barrels."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>var PAGE_LANG = 'en';</script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+<script type="text/javascript" src="/js/hectareas-utils.js"></script>
+<script type="text/javascript" src="/js/volume-converter-data.js"></script>
+<script type="text/javascript" src="/js/volume-converter.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477095176837087" crossorigin="anonymous"></script>
+</head>
+<body data-section="conv-vol">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/en/"><i></i>Hectareometer</a>
+    <nav class="site-nav" id="site-nav" aria-label="Menu">
+      <a href="/en/">Hectares</a>
+      <a href="/en/distances/">Distances</a>
+      <a href="/en/liters/">Liters</a>
+      <a href="/en/kilos/">Kilos</a>
+      <a href="/en/money/">Money</a>
+      <a href="/en/measure-area/">Measure</a>
+      <a href="/en/articles/">Articles</a>
+    </nav>
+    <div class="hdr-actions">
+      <a class="btn-ghost" href="/litros-a-galones/" hreflang="es">Español</a>
+      <button type="button" class="btn-ghost btn-icon nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+<section class="hero hero-nomap">
+  <div class="wrap">
+    <div class="hero-head">
+      <h1 class="ans">Liters to gallons: volume converter</h1>
+      <p class="sub">A US gallon is 3.7854 litres and a litre is 0.2642 US gallons (an imperial gallon is 4.5461 litres). Convert litres, gallons, millilitres, cubic metres, pints and fluid ounces instantly.</p>
+      <div id="converter-tool">
+        <div id="converter-panel">
+          <label for="volume-value">How much is</label>
+          <input type="text" id="volume-value" class="customizable-parameter" inputmode="decimal" autocomplete="off" maxlength="15">
+          <select id="volume-unit" aria-label="Volume unit">
+            <option value="gal" selected>US gallons</option>
+            <option value="l">litres</option>
+            <option value="galuk">imperial gallons (UK)</option>
+            <option value="floz">US fluid ounces</option>
+            <option value="flozuk">imperial fluid ounces</option>
+            <option value="pt">US pints</option>
+            <option value="ptuk">imperial pints (UK)</option>
+            <option value="ml">millilitres</option>
+            <option value="m3">cubic metres</option>
+            <option value="hm3">cubic hectometres</option>
+            <option value="bbl">oil barrels</option>
+          </select>
+          <label for="volume-value">?</label>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div id="converter-tool" class="converter-results">
+        <table id="volume-results" class="equiv-table" aria-live="polite">
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="hero-more">
+<details class="share">
+  <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share or embed</summary>
+  <div class="share-body">
+    <div class="share-icons">
+      <a id="whatsapp-share" href="" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.5-1.8-1-1 .8c-.9-.4-1.8-1.3-2.2-2.2l.8-1-1-1.8z"/></svg></a>
+      <a id="twitter-share" href="" target="_blank" rel="noopener" aria-label="X / Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+      <a id="facebook-share" href="" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v6h4v-6h3l1-4h-4V8z"/></svg></a>
+    </div>
+    <label for="url-share">Link</label>
+    <input type="text" id="url-share" readonly>
+  </div>
+</details>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="prose section">
+      <p>
+        A US gallon is <b>3.7854 litres</b> and a litre is <b>0.2642 US gallons</b>.
+        Mind which gallon you mean, though: the <b>imperial</b> gallon used in the UK is
+        <b>4.5461 litres</b>, 20% bigger. The converter above turns any amount between
+        litres, gallons, millilitres, cubic metres, pints, fluid ounces, oil barrels and cubic
+        hectometres, in either direction. And if you want to <i>see</i> how much that is, the
+        <a href="/en/liters/">liters tool</a> draws it in drums, bathtubs, tanker trucks or Olympic
+        pools.
+      </p>
+
+      <h2>Equivalence table: how much is a US gallon?</h2>
+      <table class="equiv-table">
+        <thead><tr><th>1 US gallon equals</th><th>Unit</th></tr></thead>
+        <tbody>
+          <tr><td><b>3.7854</b> L</td><td>litres</td></tr>
+          <tr><td><b>0.8327</b> imp gal</td><td>imperial gallons (UK)</td></tr>
+          <tr><td><b>8</b> pt</td><td>US pints</td></tr>
+          <tr><td><b>6.6614</b> imp pt</td><td>imperial pints (UK)</td></tr>
+          <tr><td><b>128</b> fl oz</td><td>US fluid ounces</td></tr>
+          <tr><td><b>133.23</b> imp fl oz</td><td>imperial fluid ounces</td></tr>
+          <tr><td><b>3,785.4</b> mL</td><td>millilitres</td></tr>
+          <tr><td><b>0.003785</b> m³</td><td>cubic metres</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Gallons to litres table</h2>
+      <p>The most searched conversions, already worked out. Click any amount to see it drawn:</p>
+      <table class="equiv-table">
+        <thead><tr><th>Gallons</th><th>Litres (US gallon)</th><th>Litres (imperial gallon)</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/en/liters/?l=1&u=gal">1 gallon</a></td><td>3.7854</td><td>4.5461</td></tr>
+          <tr><td><a href="/en/liters/?l=5&u=gal">5 gallons</a></td><td>18.927</td><td>22.73</td></tr>
+          <tr><td><a href="/en/liters/?l=10&u=gal">10 gallons</a></td><td>37.854</td><td>45.461</td></tr>
+          <tr><td><a href="/en/liters/?l=15&u=gal">15 gallons</a></td><td>56.781</td><td>68.191</td></tr>
+          <tr><td><a href="/en/liters/?l=20&u=gal">20 gallons</a></td><td>75.708</td><td>90.922</td></tr>
+          <tr><td><a href="/en/liters/?l=42&u=gal">42 gallons</a> (one oil barrel)</td><td>158.99</td><td>190.94</td></tr>
+          <tr><td><a href="/en/liters/?l=100&u=gal">100 gallons</a></td><td>378.54</td><td>454.61</td></tr>
+          <tr><td><a href="/en/liters/?l=1000&u=gal">1,000 gallons</a></td><td>3,785.4</td><td>4,546.1</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Litres to gallons table</h2>
+      <table class="equiv-table">
+        <thead><tr><th>Litres</th><th>US gallons</th><th>Imperial gallons</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/en/liters/?l=1&u=l">1 litre</a></td><td>0.2642</td><td>0.22</td></tr>
+          <tr><td><a href="/en/liters/?l=5&u=l">5 litres</a></td><td>1.3209</td><td>1.0998</td></tr>
+          <tr><td><a href="/en/liters/?l=10&u=l">10 litres</a></td><td>2.6417</td><td>2.1997</td></tr>
+          <tr><td><a href="/en/liters/?l=20&u=l">20 litres</a></td><td>5.2834</td><td>4.3994</td></tr>
+          <tr><td><a href="/en/liters/?l=50&u=l">50 litres</a></td><td>13.209</td><td>10.998</td></tr>
+          <tr><td><a href="/en/liters/?l=100&u=l">100 litres</a></td><td>26.417</td><td>21.997</td></tr>
+          <tr><td><a href="/en/liters/?l=1000&u=l">1,000 litres</a></td><td>264.17</td><td>219.97</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Why there are two gallons</h2>
+      <p>
+        Because they are two different units that share a name. The <b>US gallon</b> is defined
+        as exactly 231 cubic inches, which is 3.7854 litres. The <b>imperial gallon</b>,
+        used in the UK, Canada and Ireland, is exactly 4.5461 litres. The gap is not
+        small: the imperial one is <b>20% bigger</b>, so a car that does 40 miles per gallon in
+        London does only 33 in New York on the same fuel.
+      </p>
+      <p>
+        The same goes for their subdivisions, and here the order flips. The imperial <b>pint</b>
+        (568.26 mL) is bigger than the US one (473.18 mL), but the imperial
+        <b>fluid ounce</b> (28.413 mL) is smaller than the US one
+        (29.574 mL), because the imperial gallon is split into 160 ounces and the US
+        gallon into 128.
+      </p>
+
+      <h2>Fuel economy: miles per gallon to litres per 100 km</h2>
+      <p>
+        The US and the UK quote fuel economy the other way round from most of the world: not
+        litres per 100 km, but miles per gallon. The higher the number, the less fuel. And since
+        each country uses its own gallon, the same figure does not mean the same thing:
+      </p>
+      <table class="equiv-table">
+        <thead><tr><th>Miles per gallon</th><th>L/100 km (US mpg)</th><th>L/100 km (UK mpg)</th></tr></thead>
+        <tbody>
+          <tr><td>20 mpg</td><td>11.8</td><td>14.1</td></tr>
+          <tr><td>30 mpg</td><td>7.8</td><td>9.4</td></tr>
+          <tr><td>40 mpg</td><td>5.9</td><td>7.1</td></tr>
+          <tr><td>50 mpg</td><td>4.7</td><td>5.6</td></tr>
+          <tr><td>60 mpg</td><td>3.9</td><td>4.7</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Cubic metres, cubic hectometres and barrels</h2>
+      <p>
+        A <b>cubic metre</b> is exactly 1,000 litres, or 264.17 US gallons: it is the
+        unit on a water bill in most of the world. A <b>cubic hectometre</b> is a billion litres,
+        a cube 100 metres on each side, and it is how reservoirs are measured in Spain. And the
+        <b>oil barrel</b> is 42 US gallons: 158.99 litres.
+      </p>
+
+      <h2>Example conversions</h2>
+      <p>Click any of these and it is worked out above:</p>
+      <ul class="examples-list">
+        <li><a href="/en/liters-to-gallons/?l=1&u=l">1 litre in gallons</a></li>
+        <li><a href="/en/liters-to-gallons/?l=1&u=galuk">1 imperial gallon in litres</a></li>
+        <li><a href="/en/liters-to-gallons/?l=1&u=ptuk">1 imperial pint in millilitres</a></li>
+        <li><a href="/en/liters-to-gallons/?l=12&u=floz">12 fluid ounces (a can) in millilitres</a></li>
+        <li><a href="/en/liters-to-gallons/?l=1&u=bbl">1 oil barrel in litres and gallons</a></li>
+        <li><a href="/en/liters-to-gallons/?l=1&u=m3">1 cubic metre in litres and gallons</a></li>
+      </ul>
+      <div class="chip-group">
+        <span class="chip-group-label">See these amounts drawn</span>
+        <ul class="related-links">
+          <li><a href="/en/liters/?l=1&u=gal">One gallon</a></li>
+          <li><a href="/en/1000-liters/">1,000 litres (a cubic metre)</a></li>
+          <li><a href="/en/how-many-litres-in-an-olympic-swimming-pool/">An Olympic swimming pool</a></li>
+          <li><a href="/en/liters/">The liters tool</a></li>
+          <li><a href="/en/hectares-to-square-meters/">Area converter</a></li>
+          <li><a href="/en/kilometers-to-miles/">Distance converter</a></li>
+        </ul>
+      </div>
+  </div>
+  <section class="section prose">
+      <h2>Articles about litres</h2>
+      <div class="card-grid">
+        <div class="card card-article">
+          <a href="/en/how-many-litres-in-a-bathtub/">
+            <span class="card-kicker">Liters</span>
+            <h3>How many litres of water are in a bathtub?</h3>
+            <p>A standard 170 × 70 cm bathtub is rated at 183 litres (48 gallons) and a real bath uses about 150. Capacities by size, how many minutes of shower equal a bath, and how to measure your own.</p>
+            <span class="card-cta">Read →</span>
+          </a>
+        </div>
+        <div class="card card-article">
+          <a href="/en/how-many-litres-in-an-olympic-swimming-pool/">
+            <span class="card-kicker">Liters</span>
+            <h3>How many litres of water are in an Olympic swimming pool?</h3>
+            <p>An Olympic swimming pool holds about 2.5 million litres (2,500 m³): some 16,667 bathtubs or 83 tanker trucks. Official size, equivalents and what it costs to fill.</p>
+            <span class="card-cta">Read →</span>
+          </a>
+        </div>
+      </div>
+      <p><a href="/en/articles/">All articles →</a></p>
+  </section>
+  <section class="section prose">
+      <h2>Frequently asked questions about litres and gallons</h2>
+      <dl class="faq">
+        <dt>How many litres are in a gallon?</dt>
+        <dd>A US gallon is <b><a href="/en/liters-to-gallons/?l=1&u=gal">3.7854 litres</a></b> and an imperial (UK) gallon is <a href="/en/liters-to-gallons/?l=1&u=galuk">4.5461 litres</a>. Both values are exact by definition.</dd>
+
+        <dt>How many gallons are in a litre?</dt>
+        <dd>A litre is 0.2642 US gallons, or 0.22 imperial gallons. As a rule of thumb, a US gallon is almost four litres and an imperial gallon four and a half.</dd>
+
+        <dt>Why are the US gallon and the UK gallon different?</dt>
+        <dd>Because they are two different units with the same name. The US gallon is defined as 231 cubic inches (3.7854 litres) and the imperial gallon is exactly 4.5461 litres: 20% more.</dd>
+
+        <dt>How many litres are in a cubic metre?</dt>
+        <dd>A cubic metre is exactly <a href="/en/1000-liters/">1,000 litres</a>, which is 264.17 US gallons. A litre is a cubic decimetre: a cube 10 cm on each side.</dd>
+
+        <dt>How many millilitres are in a fluid ounce?</dt>
+        <dd>A US fluid ounce is 29.574 mL and an imperial one is 28.413 mL. A 12-ounce US soda can is 354.88 mL.</dd>
+
+        <dt>How many litres are in a barrel of oil?</dt>
+        <dd>An oil barrel is 42 US gallons, that is, <a href="/en/liters-to-gallons/?l=1&u=bbl">158.99 litres</a>. It is a unit of account: crude oil no longer travels in barrels.</dd>
+      </dl>
+      <p>
+        Want to see an amount instead of just converting it? Try the
+        <a href="/en/liters/">liters tool</a>, which draws it in things you know. We also have tools
+        for <a href="/en/">areas</a>, <a href="/en/distances/">distances</a> and
+        <a href="/en/kilos/">weights</a>, an <a href="/en/hectares-to-square-meters/">area
+        converter</a> and a <a href="/en/kilometers-to-miles/">distance converter</a>.
+      </p>
+  </section>
+  <section class="section lenses-block">
+    <h2 class="eyebrow">How much is…?</h2>
+    <div class="lenses">
+      <a class="lens" href="/en/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></svg>Hectares</span><span class="e">How big are 1,000 hectares? See it on a map</span></a>
+      <a class="lens" href="/en/distances/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Distances</span><span class="e">How far is 10 km?</span></a>
+      <a class="lens" href="/en/liters/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>Liters</span><span class="e">How much is a million litres?</span></a>
+      <a class="lens" href="/en/kilos/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21h12l1-12H5l1 12z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>Kilos</span><span class="e">How heavy is 40,000 kg?</span></a>
+      <a class="lens" href="/en/money/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 10h6M9 14h6M12 7v10"/></svg>Money</span><span class="e">How much is a million dollars?</span></a>
+      <a class="lens" href="/en/measure-area/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 12h16M12 4v16"/></svg>Measure an area</span><span class="e">Draw on the map and get the hectares</span></a>
+      <a class="lens" href="/en/measure-distance/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"/><path d="M14 6l1.5 1.5M11 9l1.5 1.5M8 12l1.5 1.5"/></svg>Measure a distance</span><span class="e">Trace a route point by point</span></a>
+      <a class="lens" href="/en/hectares-to-square-meters/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>Area converter</span><span class="e">Hectares to m², acres and km²</span></a>
+      <a class="lens" href="/en/kilometers-to-miles/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>Distance converter</span><span class="e">Kilometres to miles, feet and yards</span></a>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/en/"><i></i>Hectareometer</a>
+      <p>Hard-to-picture quantities, drawn to scale.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="/en/">Hectareometer</a></li>
+      <li><a href="/en/measure-area/">Measure an area</a></li>
+      <li><a href="/en/measure-distance/">Measure a distance</a></li>
+      <li><a href="/en/distances/">Distances</a></li>
+      <li><a href="/en/liters/">Liters</a></li>
+      <li><a href="/en/kilos/">Kilos</a></li>
+      <li><a href="/en/money/">Money</a></li>
+      <li><a href="/en/hectares-to-square-meters/">Area converter</a></li>
+      <li><a href="/en/kilometers-to-miles/">Distance converter</a></li>
+      <li><a href="/en/liters-to-gallons/">Volume converter</a></li>
+      <li><a href="/en/articles/">Articles</a></li>
+      <li><a href="/en/about/">About · Made with AI</a></li>
+    </ul>
+    <p>by Penguinjournals and <a href="https://twitter.com/buzzkomarketing">@BuzzkoMarketing</a></p>
+  </div>
+</footer>
+</body>
+</html>

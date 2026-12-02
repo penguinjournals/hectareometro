@@ -1,90 +1,98 @@
 {
   "/": {
-    "fingerprint": "5eb750b31af789ad",
+    "fingerprint": "18f105dbca75764a",
     "lastmod": "2026-11-23"
   },
   "/en/": {
-    "fingerprint": "d68e2b725a96f9cd",
+    "fingerprint": "dc4d83c96d0efce5",
     "lastmod": "2026-11-23"
   },
   "/medir-superficie/": {
-    "fingerprint": "4b5e2c40c8b77937",
+    "fingerprint": "64f1190fa6b6c5a7",
     "lastmod": "2026-10-12"
   },
   "/en/measure-area/": {
-    "fingerprint": "2a413181c9bbc795",
+    "fingerprint": "e045947ecd9b2b8d",
     "lastmod": "2026-10-12"
   },
   "/medir-distancias/": {
-    "fingerprint": "e40cb5d1d1492260",
+    "fingerprint": "94806857dfc34c64",
     "lastmod": "2026-10-12"
   },
   "/en/measure-distance/": {
-    "fingerprint": "711544b25a320452",
+    "fingerprint": "0a31915bc96f4767",
     "lastmod": "2026-10-12"
   },
   "/distancias/": {
-    "fingerprint": "6f6e62b675f2ad67",
+    "fingerprint": "cf25909befb964e6",
     "lastmod": "2026-10-14"
   },
   "/en/distances/": {
-    "fingerprint": "0aa2fe21cfaf2345",
+    "fingerprint": "6c1435858e955cf7",
     "lastmod": "2026-10-14"
   },
   "/litros/": {
-    "fingerprint": "e846c5e8cddb4455",
+    "fingerprint": "118a0f0b80a556fb",
     "lastmod": "2026-10-12"
   },
   "/en/liters/": {
-    "fingerprint": "eef2d4e7db0e2a30",
+    "fingerprint": "d4f25d467ceb66db",
     "lastmod": "2026-10-12"
   },
   "/kilos/": {
-    "fingerprint": "6f87dcf75887c9ef",
+    "fingerprint": "cc2b1d51a094aa1b",
     "lastmod": "2026-10-12"
   },
   "/en/kilos/": {
-    "fingerprint": "305432d1a8da0832",
+    "fingerprint": "0f42aaabc206390c",
     "lastmod": "2026-10-12"
   },
   "/dinero/": {
-    "fingerprint": "d72f623ee1325a08",
+    "fingerprint": "15a339a76b0df0d2",
     "lastmod": "2026-10-14"
   },
   "/en/money/": {
-    "fingerprint": "ba9b046205d9a2fe",
+    "fingerprint": "d2136b10822f096c",
     "lastmod": "2026-10-14"
   },
   "/hectareas-a-metros-cuadrados/": {
-    "fingerprint": "80b39a2b34869782",
+    "fingerprint": "8f734c061a25cc04",
     "lastmod": "2026-11-11"
   },
   "/en/hectares-to-square-meters/": {
-    "fingerprint": "ae052251b390857b",
+    "fingerprint": "a8e6647e3d74ffa7",
     "lastmod": "2026-11-11"
   },
   "/kilometros-a-millas/": {
-    "fingerprint": "4fd0557b77a3b899",
+    "fingerprint": "7849e31e416304b8",
     "lastmod": "2026-10-14"
   },
   "/en/kilometers-to-miles/": {
-    "fingerprint": "c6bddc0504e3a647",
+    "fingerprint": "8a51680e6b352b83",
     "lastmod": "2026-10-12"
   },
+  "/litros-a-galones/": {
+    "fingerprint": "abc1149805f4bf8e",
+    "lastmod": "2026-12-02"
+  },
+  "/en/liters-to-gallons/": {
+    "fingerprint": "f4850d49d4d2d6d2",
+    "lastmod": "2026-12-02"
+  },
   "/articulos/": {
-    "fingerprint": "305c8abe1e989dd5",
+    "fingerprint": "0ee1882a85293441",
     "lastmod": "2026-11-23"
   },
   "/en/articles/": {
-    "fingerprint": "0fe130bbea9433bf",
+    "fingerprint": "fa85a27cabff5a58",
     "lastmod": "2026-11-23"
   },
   "/acerca-de/": {
-    "fingerprint": "084d967f3d1dca1f",
+    "fingerprint": "ab152fd4764f2148",
     "lastmod": "2026-11-24"
   },
   "/en/about/": {
-    "fingerprint": "22fdce9f2558c0f4",
+    "fingerprint": "6a16b21e89117ccb",
     "lastmod": "2026-11-24"
   },
   "/1-hectarea/": {

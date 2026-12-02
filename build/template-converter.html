@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+{{HEAD_COMMON}}
+<link rel="canonical" href="{{CANONICAL}}">
+{{HREFLANG}}
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="author" content="David González Diez">
+
+<!-- Open Graph data -->
+<meta property="og:title" content="{{OG_TITLE}}" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="{{CANONICAL}}" />
+<meta property="og:description" content="{{DESCRIPTION}}" />
+<meta property="og:site_name" content="{{SITE_NAME}}" />
+{{OG_IMAGE_TAGS}}
+<meta property="og:locale" content="{{OG_LOCALE}}" />
+
+<!-- Structured data (schema.org) -->
+<script type="application/ld+json">
+{{JSON_LD}}
+</script>
+<script>var PAGE_LANG = '{{PAGE_LANG}}';</script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+<script type="text/javascript" src="/js/hectareas-utils.js"></script>
+{{TOOL_SCRIPTS}}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477095176837087" crossorigin="anonymous"></script>
+</head>
+<body data-section="{{SECTION}}">
+{{HEADER}}
+<main>
+<section class="hero hero-nomap">
+  <div class="wrap">
+    <div class="hero-head">
+      <h1 class="ans">{{H1}}</h1>
+      <p class="sub">{{SUB}}</p>
+      <div id="converter-tool">
+        <div id="converter-panel">
+{{PANEL}}
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div id="converter-tool" class="converter-results">
+        <table id="{{RESULTS_ID}}" class="equiv-table" aria-live="polite">
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="hero-more">
+{{SHARE_BLOCK}}
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="prose section">
+{{BODY}}
+  </div>
+{{ARTICLES_BLOCK}}
+  <section class="section prose">
+{{FAQ}}
+  </section>
+{{LENSES_BLOCK}}
+</div>
+</main>
+{{FOOTER}}
+</body>
+</html>

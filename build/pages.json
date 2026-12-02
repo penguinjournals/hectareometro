@@ -946,6 +946,20 @@
   },
   {
     "lang": "es",
+    "slug": "litros-a-galones",
+    "path": "/litros-a-galones/",
+    "label": "Conversor de volumen",
+    "title": "Litros a galones: conversor de volumen (l, gal, ml, m³) | Hectareómetro"
+  },
+  {
+    "lang": "en",
+    "slug": "liters-to-gallons",
+    "path": "/en/liters-to-gallons/",
+    "label": "Volume converter",
+    "title": "Liters to gallons: volume converter (L, gal, mL, fl oz) | Hectareometer"
+  },
+  {
+    "lang": "es",
     "slug": "acerca-de",
     "path": "/acerca-de/",
     "label": "Acerca de",

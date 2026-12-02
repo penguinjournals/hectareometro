@@ -139,7 +139,8 @@ const UI = {
     htmlLang: 'es', ogLocale: 'es_ES', siteName: 'Hectareómetro',
     navDistances: 'Distancias', navLiters: 'Litros', navKilos: 'Kilos', navMoney: 'Dinero', navMenu: 'Menú',
     navMeasure: 'Medir una superficie', navMeasureDist: 'Medir distancias',
-    navConverter: 'Conversor de superficies', navLengthConverter: 'Conversor de distancias',
+    navConverter: 'Conversor de superficies', navLengthConverter: 'Conversor de distancias', navVolumeConverter: 'Conversor de volumen',
+    volumeConverterChipLabel: 'Litros a galones',
     converterChipLabel: 'Hectáreas a metros cuadrados',
     areaUnitsChipLabel: 'Las unidades de superficie',
     lengthConverterChipLabel: 'Kilómetros a millas',
@@ -194,6 +195,7 @@ const UI = {
       measureDist: ['Medir distancias', 'Traza un recorrido punto a punto'],
       converter: ['Conversor de superficies', 'Hectáreas a m², acres y km²'],
       lengthConverter: ['Conversor de distancias', 'Kilómetros a millas, pies y yardas'],
+      volumeConverter: ['Conversor de volumen', 'Litros a galones, pintas y m³'],
     },
     subHa: (radius, side) => `Un círculo de ${radius} de radio, o un cuadrado de ${side} de lado. Arrastra el mapa hasta tu ciudad para verlo a escala.`,
     ladderPct: (pct, name) => `El ${pct} % de ${name}`,
@@ -204,7 +206,8 @@ const UI = {
     htmlLang: 'en', ogLocale: 'en_GB', siteName: 'Hectareometer',
     navDistances: 'Distances', navLiters: 'Liters', navKilos: 'Kilos', navMoney: 'Money', navMenu: 'Menu',
     navMeasure: 'Measure an area', navMeasureDist: 'Measure a distance',
-    navConverter: 'Area converter', navLengthConverter: 'Distance converter',
+    navConverter: 'Area converter', navLengthConverter: 'Distance converter', navVolumeConverter: 'Volume converter',
+    volumeConverterChipLabel: 'Liters to gallons',
     converterChipLabel: 'Hectares to square meters',
     areaUnitsChipLabel: 'Area units',
     lengthConverterChipLabel: 'Kilometers to miles',
@@ -259,6 +262,7 @@ const UI = {
       measureDist: ['Measure a distance', 'Trace a route point by point'],
       converter: ['Area converter', 'Hectares to m², acres and km²'],
       lengthConverter: ['Distance converter', 'Kilometres to miles, feet and yards'],
+      volumeConverter: ['Volume converter', 'Litres to gallons, pints and m³'],
     },
     subHa: (radius, side) => `A circle with a ${radius} radius, or a square ${side} on each side. Drag the map to your city to see it to scale.`,
     ladderPct: (pct, name) => `${pct}% of ${name}`,
@@ -526,6 +530,7 @@ function footerHtml(lang) {
     [moneyPath(lang), ui.navMoney],
     [converterPath(lang), ui.navConverter],
     [lengthConverterPath(lang), ui.navLengthConverter],
+    [volumeConverterPath(lang), ui.navVolumeConverter],
     [articlesHubPath(lang), ui.navArticles],
     [aboutPath(lang), ABOUT[lang].footerLabel],
   ];
@@ -556,6 +561,7 @@ function lensesBlockHtml(lang, section) {
     ['measureDist', 'medir-dist', measureDistancePath(lang), 'ruler'],
     ['converter', 'conv-area', converterPath(lang), 'convert'],
     ['lengthConverter', 'conv-dist', lengthConverterPath(lang), 'convert'],
+    ['volumeConverter', 'conv-vol', volumeConverterPath(lang), 'convert'],
   ].filter(([, id]) => id !== section);
   const cards = all.map(([key, , href, icon]) => {
     const [label, example] = ui.lenses[key];
@@ -3934,6 +3940,7 @@ function relatedLiterLinks(lang, currentKey) {
     .map(l => `        <li><a href="${literPathFor(lang, l)}">${escapeHtml(literPage(lang, l).linkLabel)}</a></li>`);
   const toolLabel = lang === 'es' ? 'La herramienta de litros' : 'The liters tool';
   links.push(`        <li><a href="${litersPath(lang)}">${toolLabel}</a></li>`);
+  links.push(`        <li><a href="${volumeConverterPath(lang)}">${escapeHtml(UI[lang].volumeConverterChipLabel)}</a></li>`);
   return links.join('\n');
 }
 
@@ -10318,6 +10325,376 @@ function buildHubJsonLd(lang, articles, crumbs) {
   }, null, 2);
 }
 
+// ---- volume converter (/litros-a-galones/, /en/liters-to-gallons/) ----------
+//
+// Phase 0c of the series «El origen de las unidades» (slot 2026-11-23). Unlike
+// the area and distance converters, which are hand pages, this one is
+// GENERATED: every figure in the copy is computed with js/volume-converter.js
+// from the exact factors in js/volume-converter-data.js, and the chrome can
+// never drift. The visible FAQ and the FAQPage JSON-LD come from the same
+// `faqs` array (the JSON-LD gets the answers with the tags stripped).
+// Fuel economy: l/100 km = 235,2146 / mpg (US) = 282,4809 / mpg (imperial),
+// which is just 100 × litres per gallon / kilometres per mile.
+const TEMPLATE_CONVERTER = fs.readFileSync(path.join(__dirname, 'template-converter.html'), 'utf8');
+const volumeLib = require('../js/volume-converter.js');
+
+function volumeConverterPath(lang) {
+  return lang === 'es' ? '/litros-a-galones/' : '/en/liters-to-gallons/';
+}
+
+function volumeConverterContent(lang) {
+  const es = lang === 'es';
+  const self = volumeConverterPath(lang);
+  const tool = litersPath(lang);
+  const locale = es ? 'es-ES' : 'en-GB';
+  // n units of `from` expressed in `to`, with the converter's own rounding.
+  const c = (n, from, to) => {
+    const v = volumeLib.convertVolume(n, from, to);
+    return v.toLocaleString(locale, { maximumFractionDigits: volumeLib.volumeDecimals(v), useGrouping: 'always' });
+  };
+  const n0 = v => v.toLocaleString(locale, { maximumFractionDigits: 2, useGrouping: 'always' });
+  const fix = (v, d) => v.toLocaleString(locale, { minimumFractionDigits: d, maximumFractionDigits: d });
+  const KM_PER_MILE = 1.609344;
+  const l100 = (mpg, galId) => fix(100 * volumeLib.volumeUnitById(galId).l / (mpg * KM_PER_MILE), 1);
+  const unit = id => volumeLib.volumeUnitById(id)[lang];
+  const options = (es ? ['l', 'gal', 'galuk', 'ml', 'm3', 'hm3', 'pt', 'ptuk', 'floz', 'flozuk', 'bbl']
+    : ['gal', 'l', 'galuk', 'floz', 'flozuk', 'pt', 'ptuk', 'ml', 'm3', 'hm3', 'bbl'])
+    .map((id, i) => `            <option value="${id}"${i === 0 ? ' selected' : ''}>${escapeHtml(unit(id).many)}</option>`).join('\n');
+  const panel = `          <label for="volume-value">${es ? '¿Cuánto son' : 'How much is'}</label>
+          <input type="text" id="volume-value" class="customizable-parameter" inputmode="decimal" autocomplete="off" maxlength="15">
+          <select id="volume-unit" aria-label="${es ? 'Unidad de volumen' : 'Volume unit'}">
+${options}
+          </select>
+          <label for="volume-value">?</label>`;
+  const row1 = id => `          <tr><td><b>${c(1, es ? 'l' : 'gal', id)}</b> ${unit(id).symbol}</td><td>${unit(id).many}</td></tr>`;
+
+  if (es) {
+    const litres = [1, 5, 10, 20, 50, 100, 1000];
+    const gallons = [1, 5, 10, 15, 42, 100, 1000];
+    const body = `      <p>
+        Un litro son <b>${c(1, 'l', 'gal')} galones de Estados Unidos</b> y un galón de Estados Unidos son
+        <b>${c(1, 'gal', 'l')} litros</b>. Ojo, porque hay dos galones: el <b>imperial</b>, el del Reino
+        Unido, tiene <b>${c(1, 'galuk', 'l')} litros</b>, un 20 % más. Con el conversor de arriba puedes pasar
+        cualquier cantidad entre litros, galones, mililitros, metros cúbicos, pintas, onzas
+        líquidas, barriles de petróleo y hectómetros cúbicos, en los dos sentidos. Y si quieres
+        <i>ver</i> cuánto es esa cantidad, la <a href="${tool}">herramienta de litros</a> la dibuja
+        en bidones, bañeras, camiones cisterna o piscinas olímpicas.
+      </p>
+
+      <h2>Tabla de equivalencias: ¿cuánto es un litro?</h2>
+      <table class="equiv-table">
+        <thead><tr><th>1 litro equivale a</th><th>Unidad</th></tr></thead>
+        <tbody>
+${['gal', 'galuk', 'pt', 'ptuk', 'floz', 'flozuk', 'ml', 'm3'].map(row1).join('\n')}
+        </tbody>
+      </table>
+
+      <h2>Tabla de litros a galones</h2>
+      <p>Las conversiones más buscadas, ya calculadas. Pincha en cualquier cantidad para verla dibujada:</p>
+      <table class="equiv-table">
+        <thead><tr><th>Litros</th><th>Galones de EE. UU.</th><th>Galones imperiales</th></tr></thead>
+        <tbody>
+${litres.map(n => `          <tr><td><a href="${tool}?l=${n}">${n0(n)} ${n === 1 ? 'litro' : 'litros'}</a></td><td>${c(n, 'l', 'gal')}</td><td>${c(n, 'l', 'galuk')}</td></tr>`).join('\n')}
+        </tbody>
+      </table>
+
+      <h2>Tabla de galones a litros</h2>
+      <table class="equiv-table">
+        <thead><tr><th>Galones</th><th>Litros (galón de EE. UU.)</th><th>Litros (galón imperial)</th></tr></thead>
+        <tbody>
+${gallons.map(n => `          <tr><td><a href="${tool}?l=${n}&u=gal">${n0(n)} ${n === 1 ? 'galón' : 'galones'}</a>${n === 42 ? ' (un barril de petróleo)' : ''}</td><td>${c(n, 'gal', 'l')}</td><td>${c(n, 'galuk', 'l')}</td></tr>`).join('\n')}
+        </tbody>
+      </table>
+
+      <h2>Por qué hay dos galones</h2>
+      <p>
+        Porque son dos unidades distintas que comparten nombre. El <b>galón de Estados Unidos</b>
+        se define como 231 pulgadas cúbicas exactas, que son ${c(1, 'gal', 'l')} litros. El
+        <b>galón imperial</b>, el del Reino Unido, Canadá e Irlanda, son ${c(1, 'galuk', 'l')} litros exactos.
+        La diferencia no es pequeña: el imperial es un <b>20 % mayor</b>, así que un coche que
+        hace 40 millas por galón en Londres hace solo 33 en Nueva York con la misma gasolina.
+      </p>
+      <p>
+        Lo mismo pasa con sus divisiones, y aquí el orden se invierte. La <b>pinta</b> imperial
+        (${c(1, 'ptuk', 'ml')} ml) es mayor que la estadounidense (${c(1, 'pt', 'ml')} ml), pero la <b>onza
+        líquida</b> imperial (${c(1, 'flozuk', 'ml')} ml) es menor que la estadounidense
+        (${c(1, 'floz', 'ml')} ml), porque el galón imperial se reparte en 160 onzas y el de Estados
+        Unidos en 128.
+      </p>
+
+      <h2>Consumo de un coche: de millas por galón a litros a los 100</h2>
+      <p>
+        En Estados Unidos y el Reino Unido el consumo se da al revés que aquí: no en litros cada
+        100 km, sino en millas por galón (mpg). Cuanto más alto el número, menos gasta. Y como
+        cada país usa su galón, la misma cifra no significa lo mismo:
+      </p>
+      <table class="equiv-table">
+        <thead><tr><th>Millas por galón</th><th>l/100 km (EE. UU.)</th><th>l/100 km (Reino Unido)</th></tr></thead>
+        <tbody>
+${[20, 30, 40, 50, 60].map(m => `          <tr><td>${m} mpg</td><td>${l100(m, 'gal')}</td><td>${l100(m, 'galuk')}</td></tr>`).join('\n')}
+        </tbody>
+      </table>
+
+      <h2>Metros cúbicos, hectómetros cúbicos y barriles</h2>
+      <p>
+        Un <b>metro cúbico</b> son exactamente 1.000 litros: es la unidad de la factura del agua.
+        Un <a href="/cuanto-es-un-hectometro-cubico/"><b>hectómetro cúbico</b></a> son mil
+        millones de litros, un cubo de 100 metros de lado, y es la unidad en la que se miden los
+        embalses. Y el <b>barril de petróleo</b> son 42 galones de Estados Unidos:
+        ${c(1, 'bbl', 'l')} litros.
+      </p>
+
+      <h2>Ejemplos de conversiones</h2>
+      <p>Pincha en cualquiera de estas conversiones y la verás calculada arriba:</p>
+      <ul class="examples-list">
+        <li><a href="${self}?l=1&u=gal">1 galón de EE. UU. en litros</a></li>
+        <li><a href="${self}?l=1&u=galuk">1 galón imperial en litros</a></li>
+        <li><a href="${self}?l=1&u=ptuk">1 pinta imperial en mililitros</a></li>
+        <li><a href="${self}?l=12&u=floz">12 onzas líquidas (una lata) en mililitros</a></li>
+        <li><a href="${self}?l=1&u=bbl">1 barril de petróleo en litros</a></li>
+        <li><a href="${self}?l=1&u=m3">1 metro cúbico en litros y galones</a></li>
+      </ul>
+      <div class="chip-group">
+        <span class="chip-group-label">Mira estas cantidades dibujadas</span>
+        <ul class="related-links">
+          <li><a href="${tool}?l=1&u=gal">Un galón</a></li>
+          <li><a href="${literPathFor(lang, 1000)}">1.000 litros (un metro cúbico)</a></li>
+          <li><a href="/cuantos-litros-piscina-olimpica/">Una piscina olímpica</a></li>
+          <li><a href="${tool}">La herramienta de litros</a></li>
+          <li><a href="/hectareas-a-metros-cuadrados/">Conversor de superficies</a></li>
+          <li><a href="/kilometros-a-millas/">Conversor de distancias</a></li>
+        </ul>
+      </div>`;
+    const faqs = [
+      { q: '¿Cuántos litros tiene un galón?', a: `Un galón de Estados Unidos tiene <b><a href="${self}?l=1&u=gal">${c(1, 'gal', 'l')} litros</a></b> y un galón imperial, el del Reino Unido, <a href="${self}?l=1&u=galuk">${c(1, 'galuk', 'l')} litros</a>. Los dos valores son exactos por definición.` },
+      { q: '¿Cuántos galones es un litro?', a: `Un litro son ${c(1, 'l', 'gal')} galones de Estados Unidos, o ${c(1, 'l', 'galuk')} galones imperiales. De cabeza: un galón estadounidense son casi cuatro litros, y uno imperial, cuatro y medio.` },
+      { q: '¿Por qué el galón de Estados Unidos y el del Reino Unido son distintos?', a: `Porque son dos unidades diferentes con el mismo nombre. El de Estados Unidos se define como 231 pulgadas cúbicas (${c(1, 'gal', 'l')} litros) y el imperial son ${c(1, 'galuk', 'l')} litros exactos: un 20 % más.` },
+      { q: '¿Cuántos litros tiene un metro cúbico?', a: `Un metro cúbico tiene <a href="${literPathFor(lang, 1000)}">1.000 litros</a> exactos, que son ${c(1, 'm3', 'gal')} galones de Estados Unidos. Un litro es un decímetro cúbico: un cubo de 10 cm de lado.` },
+      { q: '¿Cuántos mililitros tiene una onza líquida?', a: `Una onza líquida de Estados Unidos son ${c(1, 'floz', 'ml')} ml y una imperial, ${c(1, 'flozuk', 'ml')} ml. Una lata de refresco estadounidense de 12 onzas son ${c(12, 'floz', 'ml')} ml.` },
+      { q: '¿Cuántos litros tiene un barril de petróleo?', a: `Un barril de petróleo son 42 galones de Estados Unidos, es decir, <a href="${self}?l=1&u=bbl">${c(1, 'bbl', 'l')} litros</a>. Es una unidad de cuenta: hoy el crudo no viaja en barriles.` },
+    ];
+    const closing = `      <p>
+        ¿Quieres ver una cantidad en lugar de solo convertirla? Prueba la
+        <a href="${tool}">herramienta de litros</a>, que la dibuja en objetos que conoces. También
+        tenemos herramientas de <a href="/">superficies</a>, <a href="/distancias/">distancias</a>
+        y <a href="/kilos/">kilos</a>, un <a href="/hectareas-a-metros-cuadrados/">conversor de
+        superficies</a> y un <a href="/kilometros-a-millas/">conversor de distancias</a>.
+      </p>`;
+    return {
+      title: 'Litros a galones: conversor de volumen (l, gal, ml, m³) | Hectareómetro',
+      ogTitle: 'Litros a galones: conversor de volumen',
+      description: `Un litro son ${c(1, 'l', 'gal')} galones de EE. UU. y un galón son ${c(1, 'gal', 'l')} litros (${c(1, 'galuk', 'l')} el imperial). Convierte al instante litros, galones, mililitros, metros cúbicos, pintas y onzas líquidas.`,
+      h1: 'Litros a galones: conversor de volumen',
+      appName: 'Hectareómetro — Conversor de volumen',
+      appDescription: 'Conversor de unidades de volumen: litros, galones de EE. UU. e imperiales, mililitros, metros cúbicos, hectómetros cúbicos, pintas, onzas líquidas y barriles.',
+      articlesHeading: 'Artículos sobre litros',
+      faqHeading: 'Preguntas frecuentes sobre litros y galones',
+      panel, body, faqs, closing,
+    };
+  }
+
+  const gallons = [1, 5, 10, 15, 20, 42, 100, 1000];
+  const litres = [1, 5, 10, 20, 50, 100, 1000];
+  const body = `      <p>
+        A US gallon is <b>${c(1, 'gal', 'l')} litres</b> and a litre is <b>${c(1, 'l', 'gal')} US gallons</b>.
+        Mind which gallon you mean, though: the <b>imperial</b> gallon used in the UK is
+        <b>${c(1, 'galuk', 'l')} litres</b>, 20% bigger. The converter above turns any amount between
+        litres, gallons, millilitres, cubic metres, pints, fluid ounces, oil barrels and cubic
+        hectometres, in either direction. And if you want to <i>see</i> how much that is, the
+        <a href="${tool}">liters tool</a> draws it in drums, bathtubs, tanker trucks or Olympic
+        pools.
+      </p>
+
+      <h2>Equivalence table: how much is a US gallon?</h2>
+      <table class="equiv-table">
+        <thead><tr><th>1 US gallon equals</th><th>Unit</th></tr></thead>
+        <tbody>
+${['l', 'galuk', 'pt', 'ptuk', 'floz', 'flozuk', 'ml', 'm3'].map(row1).join('\n')}
+        </tbody>
+      </table>
+
+      <h2>Gallons to litres table</h2>
+      <p>The most searched conversions, already worked out. Click any amount to see it drawn:</p>
+      <table class="equiv-table">
+        <thead><tr><th>Gallons</th><th>Litres (US gallon)</th><th>Litres (imperial gallon)</th></tr></thead>
+        <tbody>
+${gallons.map(n => `          <tr><td><a href="${tool}?l=${n}&u=gal">${n0(n)} ${n === 1 ? 'gallon' : 'gallons'}</a>${n === 42 ? ' (one oil barrel)' : ''}</td><td>${c(n, 'gal', 'l')}</td><td>${c(n, 'galuk', 'l')}</td></tr>`).join('\n')}
+        </tbody>
+      </table>
+
+      <h2>Litres to gallons table</h2>
+      <table class="equiv-table">
+        <thead><tr><th>Litres</th><th>US gallons</th><th>Imperial gallons</th></tr></thead>
+        <tbody>
+${litres.map(n => `          <tr><td><a href="${tool}?l=${n}&u=l">${n0(n)} ${n === 1 ? 'litre' : 'litres'}</a></td><td>${c(n, 'l', 'gal')}</td><td>${c(n, 'l', 'galuk')}</td></tr>`).join('\n')}
+        </tbody>
+      </table>
+
+      <h2>Why there are two gallons</h2>
+      <p>
+        Because they are two different units that share a name. The <b>US gallon</b> is defined
+        as exactly 231 cubic inches, which is ${c(1, 'gal', 'l')} litres. The <b>imperial gallon</b>,
+        used in the UK, Canada and Ireland, is exactly ${c(1, 'galuk', 'l')} litres. The gap is not
+        small: the imperial one is <b>20% bigger</b>, so a car that does 40 miles per gallon in
+        London does only 33 in New York on the same fuel.
+      </p>
+      <p>
+        The same goes for their subdivisions, and here the order flips. The imperial <b>pint</b>
+        (${c(1, 'ptuk', 'ml')} mL) is bigger than the US one (${c(1, 'pt', 'ml')} mL), but the imperial
+        <b>fluid ounce</b> (${c(1, 'flozuk', 'ml')} mL) is smaller than the US one
+        (${c(1, 'floz', 'ml')} mL), because the imperial gallon is split into 160 ounces and the US
+        gallon into 128.
+      </p>
+
+      <h2>Fuel economy: miles per gallon to litres per 100 km</h2>
+      <p>
+        The US and the UK quote fuel economy the other way round from most of the world: not
+        litres per 100 km, but miles per gallon. The higher the number, the less fuel. And since
+        each country uses its own gallon, the same figure does not mean the same thing:
+      </p>
+      <table class="equiv-table">
+        <thead><tr><th>Miles per gallon</th><th>L/100 km (US mpg)</th><th>L/100 km (UK mpg)</th></tr></thead>
+        <tbody>
+${[20, 30, 40, 50, 60].map(m => `          <tr><td>${m} mpg</td><td>${l100(m, 'gal')}</td><td>${l100(m, 'galuk')}</td></tr>`).join('\n')}
+        </tbody>
+      </table>
+
+      <h2>Cubic metres, cubic hectometres and barrels</h2>
+      <p>
+        A <b>cubic metre</b> is exactly 1,000 litres, or ${c(1, 'm3', 'gal')} US gallons: it is the
+        unit on a water bill in most of the world. A <b>cubic hectometre</b> is a billion litres,
+        a cube 100 metres on each side, and it is how reservoirs are measured in Spain. And the
+        <b>oil barrel</b> is 42 US gallons: ${c(1, 'bbl', 'l')} litres.
+      </p>
+
+      <h2>Example conversions</h2>
+      <p>Click any of these and it is worked out above:</p>
+      <ul class="examples-list">
+        <li><a href="${self}?l=1&u=l">1 litre in gallons</a></li>
+        <li><a href="${self}?l=1&u=galuk">1 imperial gallon in litres</a></li>
+        <li><a href="${self}?l=1&u=ptuk">1 imperial pint in millilitres</a></li>
+        <li><a href="${self}?l=12&u=floz">12 fluid ounces (a can) in millilitres</a></li>
+        <li><a href="${self}?l=1&u=bbl">1 oil barrel in litres and gallons</a></li>
+        <li><a href="${self}?l=1&u=m3">1 cubic metre in litres and gallons</a></li>
+      </ul>
+      <div class="chip-group">
+        <span class="chip-group-label">See these amounts drawn</span>
+        <ul class="related-links">
+          <li><a href="${tool}?l=1&u=gal">One gallon</a></li>
+          <li><a href="${literPathFor(lang, 1000)}">1,000 litres (a cubic metre)</a></li>
+          <li><a href="/en/how-many-litres-in-an-olympic-swimming-pool/">An Olympic swimming pool</a></li>
+          <li><a href="${tool}">The liters tool</a></li>
+          <li><a href="/en/hectares-to-square-meters/">Area converter</a></li>
+          <li><a href="/en/kilometers-to-miles/">Distance converter</a></li>
+        </ul>
+      </div>`;
+  const faqs = [
+    { q: 'How many litres are in a gallon?', a: `A US gallon is <b><a href="${self}?l=1&u=gal">${c(1, 'gal', 'l')} litres</a></b> and an imperial (UK) gallon is <a href="${self}?l=1&u=galuk">${c(1, 'galuk', 'l')} litres</a>. Both values are exact by definition.` },
+    { q: 'How many gallons are in a litre?', a: `A litre is ${c(1, 'l', 'gal')} US gallons, or ${c(1, 'l', 'galuk')} imperial gallons. As a rule of thumb, a US gallon is almost four litres and an imperial gallon four and a half.` },
+    { q: 'Why are the US gallon and the UK gallon different?', a: `Because they are two different units with the same name. The US gallon is defined as 231 cubic inches (${c(1, 'gal', 'l')} litres) and the imperial gallon is exactly ${c(1, 'galuk', 'l')} litres: 20% more.` },
+    { q: 'How many litres are in a cubic metre?', a: `A cubic metre is exactly <a href="${literPathFor(lang, 1000)}">1,000 litres</a>, which is ${c(1, 'm3', 'gal')} US gallons. A litre is a cubic decimetre: a cube 10 cm on each side.` },
+    { q: 'How many millilitres are in a fluid ounce?', a: `A US fluid ounce is ${c(1, 'floz', 'ml')} mL and an imperial one is ${c(1, 'flozuk', 'ml')} mL. A 12-ounce US soda can is ${c(12, 'floz', 'ml')} mL.` },
+    { q: 'How many litres are in a barrel of oil?', a: `An oil barrel is 42 US gallons, that is, <a href="${self}?l=1&u=bbl">${c(1, 'bbl', 'l')} litres</a>. It is a unit of account: crude oil no longer travels in barrels.` },
+  ];
+  const closing = `      <p>
+        Want to see an amount instead of just converting it? Try the
+        <a href="${tool}">liters tool</a>, which draws it in things you know. We also have tools
+        for <a href="/en/">areas</a>, <a href="/en/distances/">distances</a> and
+        <a href="/en/kilos/">weights</a>, an <a href="/en/hectares-to-square-meters/">area
+        converter</a> and a <a href="/en/kilometers-to-miles/">distance converter</a>.
+      </p>`;
+  return {
+    title: 'Liters to gallons: volume converter (L, gal, mL, fl oz) | Hectareometer',
+    ogTitle: 'Liters to gallons: volume converter',
+    description: `A US gallon is ${c(1, 'gal', 'l')} litres and a litre is ${c(1, 'l', 'gal')} US gallons (an imperial gallon is ${c(1, 'galuk', 'l')} litres). Convert litres, gallons, millilitres, cubic metres, pints and fluid ounces instantly.`,
+    h1: 'Liters to gallons: volume converter',
+    appName: 'Hectareometer — Volume converter',
+    appDescription: 'Volume unit converter: litres, US and imperial gallons, millilitres, cubic metres, cubic hectometres, pints, fluid ounces and oil barrels.',
+    articlesHeading: 'Articles about litres',
+    faqHeading: 'Frequently asked questions about litres and gallons',
+    panel, body, faqs, closing,
+  };
+}
+
+function writeVolumeConverter(lang) {
+  const ui = UI[lang];
+  const p = volumeConverterContent(lang);
+  const other = lang === 'es' ? 'en' : 'es';
+  const url = BASE_URL + volumeConverterPath(lang);
+  const plain = html => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const hreflang = LANGS.map(lg => `<link rel="alternate" hreflang="${lg}" href="${BASE_URL + volumeConverterPath(lg)}">`)
+    .concat(`<link rel="alternate" hreflang="x-default" href="${BASE_URL + volumeConverterPath('es')}">`).join('\n');
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebApplication',
+        'name': p.appName,
+        'url': url,
+        'description': p.appDescription,
+        'applicationCategory': 'UtilitiesApplication',
+        'operatingSystem': 'Web',
+        'inLanguage': lang,
+        'image': BASE_URL + '/images/logo.png',
+        'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': lang === 'es' ? 'EUR' : 'USD' },
+        'author': { '@type': 'Person', 'name': 'David González Diez' },
+      },
+      {
+        '@type': 'FAQPage',
+        'mainEntity': p.faqs.map(f => ({
+          '@type': 'Question',
+          'name': f.q,
+          'acceptedAnswer': { '@type': 'Answer', 'text': plain(f.a) },
+        })),
+      },
+    ],
+  }, null, 2);
+  const articles = articlesForLang(lang).filter(a => a.family === 'litros');
+  const articlesBlock = articles.length ? `  <section class="section prose">
+      <h2>${escapeHtml(p.articlesHeading)}</h2>
+      <div class="card-grid">
+${articles.map(a => buildArticleCard(a, lang)).join('\n')}
+      </div>
+      <p><a href="${articlesHubPath(lang)}">${escapeHtml(ui.allArticles)}</a></p>
+  </section>` : '';
+  const faq = `      <h2>${escapeHtml(p.faqHeading)}</h2>
+      <dl class="faq">
+${p.faqs.map(f => `        <dt>${escapeHtml(f.q)}</dt>\n        <dd>${f.a}</dd>`).join('\n\n')}
+      </dl>
+${p.closing}`;
+  const repl = {
+    LANG: ui.htmlLang,
+    PAGE_LANG: lang,
+    HREFLANG: hreflang,
+    CANONICAL: url,
+    TITLE: escapeHtml(p.title),
+    OG_TITLE: escapeHtml(p.ogTitle),
+    DESCRIPTION: escapeHtml(p.description),
+    SITE_NAME: ui.siteName,
+    OG_LOCALE: ui.ogLocale,
+    JSON_LD: jsonLd,
+    OG_IMAGE_TAGS: ogImageTags({ lang, slug: 'volume-converter' }),
+    TOOL_SCRIPTS: '<script type="text/javascript" src="/js/volume-converter-data.js"></script>\n<script type="text/javascript" src="/js/volume-converter.js"></script>',
+    H1: escapeHtml(p.h1),
+    SUB: escapeHtml(p.description),
+    PANEL: p.panel,
+    RESULTS_ID: 'volume-results',
+    BODY: p.body,
+    ARTICLES_BLOCK: articlesBlock,
+    FAQ: faq,
+    ...chromeFor(lang, 'conv-vol', `<a href="${volumeConverterPath(other)}" hreflang="${other}">${ui.switchLabel}</a>`, false),
+  };
+  let out = TEMPLATE_CONVERTER;
+  Object.keys(repl).forEach(k => {
+    out = out.split('{{' + k + '}}').join(repl[k]);
+  });
+  const dir = path.join(ROOT, volumeConverterPath(lang).replace(/^\/+|\/+$/g, ''));
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), out);
+  console.log(`generated ${volumeConverterPath(lang)}`);
+  return { lang, slug: lang === 'es' ? 'litros-a-galones' : 'liters-to-gallons', path: volumeConverterPath(lang), label: ui.navVolumeConverter, title: p.title };
+}
+
 // ---- about page (/acerca-de/, /en/about/) -----------------------------------
 //
 // Text approved by David on 2026-11-24. It is a disclosure, so keep it true:
@@ -10780,6 +11157,7 @@ function writeSitemap() {
   LANGS.forEach(lang => add(moneyPath(lang)));
   LANGS.forEach(lang => add(converterPath(lang)));
   LANGS.forEach(lang => add(lengthConverterPath(lang)));
+  LANGS.forEach(lang => add(volumeConverterPath(lang)));
   LANGS.forEach(lang => add(articlesHubPath(lang)));
   LANGS.forEach(lang => add(aboutPath(lang)));
   LANGS.forEach(lang => KEYS.forEach(key => add(pathFor(lang, key), buildPage(lang, key))));
@@ -10796,7 +11174,7 @@ function writeSitemap() {
   const today = buildDate();
   const sectionHomes = new Set([].concat(...LANGS.map(lang => [
     measurePath(lang), measureDistancePath(lang), distancesPath(lang), litersPath(lang),
-    kilosPath(lang), moneyPath(lang), converterPath(lang), lengthConverterPath(lang), articlesHubPath(lang),
+    kilosPath(lang), moneyPath(lang), converterPath(lang), lengthConverterPath(lang), volumeConverterPath(lang), articlesHubPath(lang),
   ])));
   let changed = 0;
   const warnings = [];
@@ -10916,6 +11294,7 @@ function main() {
     console.log(`generated ${page.path}`);
   });
   LANGS.forEach(lang => manifest.push(writeArticlesHub(lang)));
+  LANGS.forEach(lang => manifest.push(writeVolumeConverter(lang)));
   LANGS.forEach(lang => manifest.push(writeAboutPage(lang)));
   fs.writeFileSync(path.join(__dirname, 'pages.json'), JSON.stringify(manifest, null, 2));
   writeSitemap();
