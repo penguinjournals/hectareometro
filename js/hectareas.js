@@ -12,7 +12,9 @@ var baseAmount = null;
 var baseUnit = 'ha';
 var iframeWidth = 400;
 var iframeHeight = 400;
-var baseUrl = 'https://hectareometro.com/';
+// Shared links open the home in the page's own language (the English pages
+// used to send people to the Spanish home).
+var baseUrl = (typeof SITE_LANG !== 'undefined' && SITE_LANG === 'en') ? 'https://hectareometro.com/en/' : 'https://hectareometro.com/';
 var iframeBaseUrl = 'https://hectareometro.com/iframe.html';
 var facebookName = 'Comprueba lo que ocupa una hectárea en el mundo real.';
 var facebookDescription = 'Nunca te has preguntado a qué equivalen las hectáreas que arden en un incendio cuando lo escuchas en las noticias. Aquí podrás comprobarlo sobre un mapa que podrás mover hasta un sitio que conozcas.';
