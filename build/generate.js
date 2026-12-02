@@ -36,6 +36,7 @@ const kilosLib = require('../js/kilos.js');
 const kilosData = require('../js/kilos-data.js');
 const moneyLib = require('../js/money.js');
 const moneyData = require('../js/money-data.js');
+const areaData = require('../js/area-converter-data.js');
 
 const LANGS = ['es', 'en'];
 // Round figures plus the ones the press actually uses when reporting wildfires
@@ -187,6 +188,8 @@ const UI = {
     footerTagline: 'Cantidades difíciles de imaginar, dibujadas a escala.',
     lenses: {
       hectares: ['Hectáreas', '¿Cuánto son 1.000 hectáreas? Míralo sobre un mapa'],
+      fires: ['Incendios hoy', 'Cada incendio forestal, dibujado a escala'],
+      places: ['El tamaño real de los países', 'España, Groenlandia o Central Park sobre tu ciudad'],
       distances: ['Distancias', '¿Hasta dónde llegan 10 km?'],
       liters: ['Litros', '¿Cuánto es un millón de litros?'],
       kilos: ['Kilos', '¿Cuánto pesan 40.000 kilos?'],
@@ -254,6 +257,8 @@ const UI = {
     footerTagline: 'Hard-to-picture quantities, drawn to scale.',
     lenses: {
       hectares: ['Hectares', 'How big are 1,000 hectares? See it on a map'],
+      fires: ['Wildfires today', 'Every wildfire, drawn to scale'],
+      places: ['True size of countries', 'Texas, Greenland or Central Park over your city'],
       distances: ['Distances', 'How far is 10 km?'],
       liters: ['Liters', 'How much is a million litres?'],
       kilos: ['Kilos', 'How heavy is 40,000 kg?'],
@@ -292,6 +297,8 @@ const ICONS = {
   city: SVG('<path d="M3 21h18M5 21V9l4-3 4 3v12M13 21V11l6-3v13"/>'),
   grid: SVG('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/>'),
   ha: SVG('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/>'),
+  fire: SVG('<path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 2 4 1-2 1-5 1-8z"/>'),
+  globe: SVG('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),
   dist: SVG('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'),
   drop: SVG('<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>'),
   weight: SVG('<path d="M6 21h12l1-12H5l1 12z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/>'),
@@ -327,6 +334,10 @@ const LADDER_REFS = {
     { ha: 60450, one: 'Madrid', many: 'Madrids', d: '60.450 ha, el municipio', icon: 'city' },
     { ha: 156000, one: 'Gran Canaria', many: 'Gran Canarias', d: '156.000 ha', icon: 'city' },
     { ha: 802800, one: 'Comunidad de Madrid', many: 'Comunidades de Madrid', d: '802.800 ha', icon: 'city' },
+    { ha: 9222520, one: 'Portugal', many: 'veces Portugal', about: 'Como Portugal', d: '92.225 km² (DGT)', icon: 'city', only: [1e6, 1e12], pct: p => `El ${p} % de Portugal` },
+    { ha: 50605000, one: 'España', many: 'veces España', about: 'Como España', d: '506.050 km² (INE)', icon: 'city', only: [1e6, 1e12], pct: p => `El ${p} % de España` },
+    { ha: 196437500, one: 'México', many: 'veces México', about: 'Como México', d: '1.964.375 km² (INEGI)', icon: 'city', only: [1e6, 1e12], pct: p => `El ${p} % de México` },
+    { ha: 983351700, one: 'Estados Unidos', many: 'veces Estados Unidos', about: 'Como Estados Unidos', d: '9.833.517 km² (Census)', icon: 'city', only: [1e6, 1e12], pct: p => `El ${p} % de Estados Unidos` },
   ],
   en: [
     { ha: 1.8, one: 'Sydney Opera House', many: 'Sydney Opera Houses', d: '1.8 ha', icon: 'city', only: [2, 60], pct: p => `${p}% of the Sydney Opera House` },
@@ -340,6 +351,10 @@ const LADDER_REFS = {
     { ha: 38000, one: 'Isle of Wight', many: 'Isles of Wight', d: '38,000 ha', icon: 'city' },
     { ha: 157200, one: 'Greater London', many: 'Greater Londons', d: '157,200 ha', icon: 'city' },
     { ha: 258600, one: 'Luxembourg', many: 'Luxembourgs', d: '258,600 ha, the country', icon: 'city' },
+    { ha: 2121800, one: 'Wales', many: 'times Wales', about: 'About the size of Wales', d: '21,218 km² (ONS)', icon: 'city', only: [1e6, 1e12], pct: p => `${p}% of Wales` },
+    { ha: 24437600, one: 'the UK', many: 'times the UK', about: 'About the size of the UK', d: '244,376 km² (ONS)', icon: 'city', only: [1e6, 1e12], pct: p => `${p}% of the UK` },
+    { ha: 196437500, one: 'Mexico', many: 'times Mexico', about: 'About the size of Mexico', d: '1,964,375 km² (INEGI)', icon: 'city', only: [1e6, 1e12], pct: p => `${p}% of Mexico` },
+    { ha: 983351700, one: 'the United States', many: 'times the United States', about: 'About the size of the US', d: '9,833,517 km² (Census)', icon: 'city', only: [1e6, 1e12], pct: p => `${p}% of the United States` },
   ],
 };
 
@@ -423,7 +438,7 @@ function ogTargets() {
     out.push({
       name: ogNameFor(page), lang: page.lang, lat, lon, zoom,
       radiusM: Math.sqrt((ha * 10000) / Math.PI), outline: false,
-      title: page.h1, sub: page.path ? page.description : `≈ ${ffText} ${fields} · ${acres(ha, page.lang)} acres`,
+      title: page.h1, sub: page.ogSub || (page.path ? page.description : `≈ ${ffText} ${fields} · ${acres(ha, page.lang)} acres`),
     });
   };
   LANGS.forEach(lang => KEYS.forEach(key => {
@@ -432,7 +447,7 @@ function ogTargets() {
     const p = parsePresets(page);
     pushHa(page, p.lat || DEFAULT_MAP_LAT, p.lon || DEFAULT_MAP_LON, p.zoom || zoomForHa(page.ha));
   }));
-  ARTICLES.forEach(page => {
+  ARTICLES.concat(LANDINGS_WITH_PATH().filter(p => !p.noOg)).forEach(page => {
     const p = parsePresets(page);
     if (page.ha && p.zoom) pushHa(page, p.lat || DEFAULT_MAP_LAT, p.lon || DEFAULT_MAP_LON, p.zoom);
   });
@@ -522,6 +537,8 @@ function footerHtml(lang) {
   const ui = UI[lang];
   const links = [
     [homePath(lang), ui.siteName],
+    [FIRES_PATHS[lang], ui.lenses.fires[0]],
+    [PLACES_HUB[lang].path, ui.lenses.places[0]],
     [measurePath(lang), ui.navMeasure],
     [measureDistancePath(lang), ui.navMeasureDist],
     [distancesPath(lang), ui.navDistances],
@@ -553,6 +570,8 @@ function lensesBlockHtml(lang, section) {
   const ui = UI[lang];
   const all = [
     ['hectares', 'hectareas', homePath(lang), 'ha'],
+    ['fires', 'incendios', FIRES_PATHS[lang], 'fire'],
+    ['places', 'lugares', PLACES_HUB[lang].path, 'globe'],
     ['distances', 'distancias', distancesPath(lang), 'dist'],
     ['liters', 'litros', litersPath(lang), 'drop'],
     ['kilos', 'kilos', kilosPath(lang), 'weight'],
@@ -610,7 +629,8 @@ function ladderHtml(page) {
   const ha = page.ha;
   const n = fmt(ha, 0, lang);
   const ff = (ha * 10000) / FOOTBALL_FIELD_M2;
-  const ffText = ff < 10 ? fmt(ff, 1, lang) : fmt(Math.round(ff), 0, lang);
+  const big = v => lang === 'es' ? `${fmt(v / 1e6, v < 1e8 ? 1 : 0, 'es')} millones de` : `${fmt(v / 1e6, v < 1e8 ? 1 : 0, 'en')} million`;
+  const ffText = ff < 10 ? fmt(ff, 1, lang) : ff >= 1e6 ? big(ff) : fmt(Math.round(ff), 0, lang);
   const ffLabel = lang === 'es'
     ? (ff >= 0.95 && ff < 1.05 ? 'campo de fútbol' : 'campos de fútbol')
     : (ff >= 0.95 && ff < 1.05 ? 'football pitch' : 'football pitches');
@@ -621,7 +641,7 @@ function ladderHtml(page) {
   const refs = LADDER_REFS[lang]
     .filter(r => !r.only || (ha >= r.only[0] && ha <= r.only[1]))
     .map(r => ({ r, ratio: ha / r.ha }))
-    .filter(x => x.ratio >= 0.08 && x.ratio <= 400)
+    .filter(x => x.ratio >= 0.08 && x.ratio <= 400 && Math.abs(x.ratio - 1) > 0.01)
     .sort((a, b) => Math.abs(Math.log10(a.ratio) - 0.7) - Math.abs(Math.log10(b.ratio) - 0.7))
     .slice(0, 3)
     .sort((a, b) => a.r.ha - b.r.ha);
@@ -630,7 +650,7 @@ function ladderHtml(page) {
     if (ratio >= 1.5) {
       label = `${ratio < 10 ? fmt(ratio, 1, lang) : fmt(Math.round(ratio), 0, lang)} ${r.many}`;
     } else if (ratio >= 0.95) {
-      label = ui.ladderAbout(r.one);
+      label = r.about || ui.ladderAbout(r.one);
     } else {
       const pct = fmt(Math.round(ratio * 100), 0, lang);
       label = r.pct ? r.pct(pct) : ui.ladderPct(pct, r.one);
@@ -638,13 +658,33 @@ function ladderHtml(page) {
     rungs.push(`      <div class="rung"><span class="ic">${ICONS[r.icon]}</span><span class="t"><span class="n">${escapeHtml(label)}</span><span class="d">${escapeHtml(r.d)}</span></span></div>`);
   });
   const m2 = fmt(ha * 10000, 0, lang);
-  const km2 = fmt(ha / 100, ha % 100 === 0 ? 0 : 2, lang);
-  const ac = acres(ha, lang);
-  rungs.push(`      <a class="rung" href="${converterPath(lang)}?a=${ha}&amp;u=ha"><span class="ic">${ICONS.grid}</span><span class="t"><span class="n">${m2} m²</span><span class="d">${km2} km² · ${ac} ${lang === 'es' ? 'acres' : 'acres'}</span></span><span class="go">›</span></a>`);
-  return `      <h2 class="eyebrow">${n} ${lang === 'es' ? (ha === 1 ? 'hectárea' : 'hectáreas') : (ha === 1 ? 'hectare' : 'hectares')} ${lang === 'es' ? 'en cosas conocidas' : 'in familiar things'}</h2>
+  const km2 = fmt(ha / 100, ha % 100 === 0 || ha >= 1e5 ? 0 : 2, lang);
+  const ac = ha * ACRES_PER_HECTARE >= 1e6 ? big(ha * ACRES_PER_HECTARE).replace(/ de$/, '') : acres(ha, lang);
+  const lastN = ha >= 1e6 ? `${km2} km²` : `${m2} m²`;
+  const lastD = ha >= 1e6 ? `${big(ha).replace(/ de$/, '')} ha · ${ac} acres` : `${km2} km² · ${ac} acres`;
+  rungs.push(`      <a class="rung" href="${converterPath(lang)}?a=${Number(ha.toPrecision(8))}&amp;u=ha"><span class="ic">${ICONS.grid}</span><span class="t"><span class="n">${lastN}</span><span class="d">${lastD}</span></span><span class="go">›</span></a>`);
+  const heading = page.ladderName
+    ? `${escapeHtml(page.ladderName)} ${lang === 'es' ? 'en cosas conocidas' : 'in familiar things'}`
+    : `${n} ${lang === 'es' ? (ha === 1 ? 'hectárea' : 'hectáreas') : (ha === 1 ? 'hectare' : 'hectares')} ${lang === 'es' ? 'en cosas conocidas' : 'in familiar things'}`;
+  return `      <h2 class="eyebrow">${heading}</h2>
       <div class="ladder">
 ${rungs.join('\n')}
       </div>`;
+}
+
+// Unit selector of the hectares tool (#hectareas-unit, read by js/hectareas.js).
+// Ids and factors come from js/area-converter-data.js; labels are kept short
+// so the control card stays on one line on a phone.
+const AREA_TOOL_UNITS = {
+  es: [['ha', 'hectáreas'], ['km2', 'km²'], ['m2', 'm²'], ['acre', 'acres'], ['mi2', 'millas²'], ['ft2', 'pies²']],
+  en: [['ha', 'hectares'], ['acre', 'acres'], ['mi2', 'sq miles'], ['km2', 'km²'], ['ft2', 'sq feet'], ['m2', 'm²']],
+};
+
+function areaUnitSelectHtml(lang, selected = 'ha') {
+  const known = new Set(areaData.AREA_UNITS.map(u => u.id).concat('ha'));
+  const opts = AREA_TOOL_UNITS[lang].filter(([id]) => known.has(id))
+    .map(([id, label]) => `<option value="${id}"${id === selected ? ' selected' : ''}>${label}</option>`).join('');
+  return `<select id="hectareas-unit" aria-label="${lang === 'es' ? 'Unidad de superficie' : 'Area unit'}">${opts}</select>`;
 }
 
 // Everything a template needs that is not page-specific. `langSwitch` is the
@@ -3052,15 +3092,15 @@ function acreArticle(lang) {
         <thead><tr><th>Acres</th><th>Hectares</th><th>To picture it</th></tr></thead>
         <tbody>
           <tr><td><a href="${conv}?a=1&u=acre">1 acre</a></td><td>0.40 ha</td><td>A little over half a football pitch</td></tr>
-          <tr><td>5 acres</td><td>2.02 ha</td><td>Like <a href="/en/2-hectares/">2 hectares</a></td></tr>
-          <tr><td>10 acres</td><td>4.05 ha</td><td>Like <a href="/en/4-hectares/">4 hectares</a></td></tr>
+          <tr><td><a href="/en/5-acres/">5 acres</a></td><td>2.02 ha</td><td>Like <a href="/en/2-hectares/">2 hectares</a></td></tr>
+          <tr><td><a href="/en/10-acres/">10 acres</a></td><td>4.05 ha</td><td>Like <a href="/en/4-hectares/">4 hectares</a></td></tr>
           <tr><td>50 acres</td><td>20.2 ha</td><td>Like <a href="/en/20-hectares/">20 hectares</a></td></tr>
-          <tr><td><a href="/en/?ha=40.47">100 acres</a></td><td>40.5 ha</td><td>Winnie-the-Pooh's wood</td></tr>
+          <tr><td><a href="/en/100-acres/">100 acres</a></td><td>40.5 ha</td><td>Winnie-the-Pooh's wood</td></tr>
           <tr><td>160 acres</td><td>64.7 ha</td><td>A Homestead Act claim</td></tr>
           <tr><td>250 acres</td><td>101 ha</td><td>Like <a href="/en/100-hectares/">100 hectares</a></td></tr>
           <tr><td>500 acres</td><td>202 ha</td><td>Like <a href="/en/200-hectares/">200 hectares</a>: almost all of Monaco</td></tr>
           <tr><td><a href="${conv}?a=1&u=mi2">640 acres</a></td><td>259 ha</td><td>Exactly one square mile</td></tr>
-          <tr><td>1,000 acres</td><td>405 ha</td><td>Like <a href="/en/400-hectares/">400 hectares</a></td></tr>
+          <tr><td><a href="/en/1000-acres/">1,000 acres</a></td><td>405 ha</td><td>Like <a href="/en/400-hectares/">400 hectares</a></td></tr>
           <tr><td>2,500 acres</td><td>1,012 ha</td><td>Like <a href="/en/1000-hectares/">1,000 hectares</a></td></tr>
         </tbody>
       </table>
@@ -3192,7 +3232,7 @@ function acreArticle(lang) {
       </p>`;
   return {
     key: 'cuanto-es-un-acre', lang: 'en', ha: 0.4047,
-    family: 'hectareas', published: '2026-10-24', modified: '2026-11-13',
+    family: 'hectareas', published: '2026-10-24', modified: '2026-12-02',
     slug: 'how-big-is-an-acre',
     path: ACRE_ALTERNATES.en, alternates: ACRE_ALTERNATES,
     presetExtra: ' var PRESET_ZOOM = 18; var PRESET_LAT = 51.55603; var PRESET_LON = -0.27959;',
@@ -4360,7 +4400,1137 @@ function hectareOriginArticle(lang) {
   };
 }
 
-const ARTICLES = [burnedAreaArticle(), awsAragonArticle(), eclipseArticle(), solarPlantArticle(), areaUnitsArticle('es'), areaUnitsArticle('en'), acreArticle('es'), acreArticle('en'), fanegaArticle(), hectareOriginArticle('es'), hectareOriginArticle('en'), gta6MapArticle('es'), gta6MapArticle('en')];
+// ---- acre landings (/en/half-an-acre/, /en/5-acres/…) ------------------------
+//
+// English-only by design (the acre is the reader's unit there; Spanish pages
+// keep hectares): «how big is N acres» is searched ~20 times more than «how big
+// is N hectares» in the US (Semrush, 2026-12-02: 5 acres 2.400/mo, 10 acres
+// 1.900, 100 acres 1.900, 2 and 40 acres 1.600, 20 acres 1.300, half an acre
+// 1.000, 1.000 acres 720). One acre has its own article (/en/how-big-is-an-acre/),
+// so it is not repeated here. The tool opens in acres (PRESET_UNIT) over Times
+// Square, and the ladder counts AMERICAN football fields, which is what "a
+// football field" means to this reader.
+// Comparisons, checked 2026-11-11 / 2026-12-02: American football field with
+// end zones 360 × 160 ft = 57.600 ft² (NFL Rule 1); NBA court 94 × 50 ft;
+// tennis doubles court 78 × 36 ft; Sydney Opera House 1,8 ha (4,4 acres);
+// Colosseum footprint 2,4 ha (6 acres); MCG playing field ~2 ha; Tower of
+// London almost 12 acres; Windsor Castle grounds 13 acres; White House grounds
+// 18 acres; Pentagon 28,7 acres; Buckingham Palace garden 39 acres (Royal
+// Collection Trust); Taj Mahal complex 42 acres; Disneyland Park about 100
+// acres; Vatican City 44 ha (109 acres); Central Park 843 acres; Hyde Park 350
+// acres; Monaco 208 ha (514 acres).
+const ACRE_M2 = 4046.8564224;
+const US_FIELD_FT2 = 57600;
+const FT2_M2 = 0.09290304;
+const ACRE_CENTER = { lat: 40.758, lon: -73.9855 }; // Times Square
+const ACRE_QUANTITIES = [
+  { n: 0.5, slug: 'half-an-acre', label: 'Half an acre', examples: [
+    'about 38% of an American football field, end zones included (57,600 sq ft)',
+    'four and a half NBA basketball courts (94 × 50 ft each)',
+    'almost eight tennis courts (78 × 36 ft each, doubles)',
+  ] },
+  { n: 2, examples: [
+    'one and a half American football fields, end zones included',
+    'almost half the Sydney Opera House site (4.4 acres)',
+    'about a third of the Colosseum\'s footprint in Rome (6 acres)',
+  ] },
+  { n: 5, examples: [
+    'almost four American football fields, end zones included',
+    'the playing field of the Melbourne Cricket Ground (about 5 acres)',
+    'a little less than the Colosseum\'s footprint in Rome (6 acres)',
+  ] },
+  { n: 10, examples: [
+    'seven and a half American football fields, end zones included',
+    'a little less than the Tower of London (almost 12 acres)',
+    'three quarters of the grounds of Windsor Castle (13 acres)',
+  ] },
+  { n: 20, examples: [
+    'fifteen American football fields, end zones included',
+    'a little more than the White House grounds (18 acres)',
+    'two-thirds of the Pentagon building\'s footprint (29 acres)',
+  ] },
+  { n: 40, examples: [
+    'thirty American football fields, end zones included',
+    'the garden of Buckingham Palace (39 acres)',
+    'almost the whole Taj Mahal complex (42 acres)',
+    'the "forty acres and a mule" promised to freed families in 1865',
+  ] },
+  { n: 100, examples: [
+    'seventy-six American football fields, end zones included',
+    'Disneyland Park in Anaheim (about 100 acres)',
+    'almost all of Vatican City (109 acres)',
+  ] },
+  { n: 1000, examples: [
+    'a little more than Central Park in New York (843 acres)',
+    'almost three Hyde Parks in London (350 acres each)',
+    'almost twice the whole of Monaco (514 acres)',
+  ] },
+];
+
+function acreSlug(q) {
+  return q.slug || `${q.n}-acres`;
+}
+
+function acrePath(q) {
+  return `/en/${acreSlug(q)}/`;
+}
+
+function acreLabel(q) {
+  return q.label || `${fmt(q.n, 0, 'en')} acres`;
+}
+
+function zoomForHaAt(ha, lat) {
+  const diameter = 2 * Math.sqrt((ha * 10000) / Math.PI);
+  const mppAtZoom0 = 156543.03392 * Math.cos((lat * Math.PI) / 180);
+  const zoom = Math.floor(Math.log2((MAP_MIN_WIDTH_PX * mppAtZoom0) / diameter));
+  return Math.max(2, Math.min(18, zoom));
+}
+
+// Comparison ladder for the acre landings: American football fields first,
+// then the same sourced references as the hectare landings, then the figure
+// in square feet and hectares (linking to the area converter).
+function acreLadderHtml(q) {
+  const ha = q.n * ACRE_M2 / 10000;
+  const ft2 = q.n * 43560;
+  const fields = ft2 / US_FIELD_FT2;
+  const fieldsText = fields < 10 ? fmt(fields, 1, 'en') : fmt(Math.round(fields), 0, 'en');
+  const fieldsLabel = fields >= 0.95 && fields < 1.05 ? 'American football field' : 'American football fields';
+  const squares = Math.min(40, Math.floor(fields));
+  const half = fields - Math.floor(fields) >= 0.3 && squares < 40 ? '<i class="half"></i>' : '';
+  const pict = fields >= 1 ? `<span class="pict" aria-hidden="true">${'<i></i>'.repeat(squares)}${half}</span>` : '';
+  const rungs = [`      <a class="rung" href="/en/how-big-is-a-football-field/"><span class="ic">${ICONS.field}</span><span class="t"><span class="n">${fieldsText} ${fieldsLabel}</span><span class="d">360 × 160 ft each, end zones included</span>${pict}</span><span class="go">›</span></a>`];
+  const ui = UI.en;
+  LADDER_REFS.en
+    .filter(r => !r.only || ha <= r.only[1])
+    .map(r => ({ r, ratio: ha / r.ha }))
+    .filter(x => x.ratio >= 0.08 && x.ratio <= 400)
+    .sort((a, b) => Math.abs(Math.log10(a.ratio) - 0.7) - Math.abs(Math.log10(b.ratio) - 0.7))
+    .slice(0, 3)
+    .sort((a, b) => a.r.ha - b.r.ha)
+    .forEach(({ r, ratio }) => {
+      const pct = fmt(Math.round(ratio * 100), 0, 'en');
+      const label = ratio >= 1.5 ? `${ratio < 10 ? fmt(ratio, 1, 'en') : fmt(Math.round(ratio), 0, 'en')} ${r.many}`
+        : ratio >= 0.95 ? (r.about || ui.ladderAbout(r.one))
+        : (r.pct ? r.pct(pct) : ui.ladderPct(pct, r.one));
+      rungs.push(`      <div class="rung"><span class="ic">${ICONS[r.icon]}</span><span class="t"><span class="n">${escapeHtml(label)}</span><span class="d">${escapeHtml(r.d)}</span></span></div>`);
+    });
+  const haText = ha < 10 ? fmt(ha, 2, 'en') : fmt(Math.round(ha), 0, 'en');
+  rungs.push(`      <a class="rung" href="${converterPath('en')}?a=${q.n}&amp;u=acre"><span class="ic">${ICONS.grid}</span><span class="t"><span class="n">${fmt(ft2, 0, 'en')} sq ft</span><span class="d">${haText} hectares · ${fmt(q.n * ACRE_M2, 0, 'en')} m²</span></span><span class="go">›</span></a>`);
+  return `      <h2 class="eyebrow">${escapeHtml(acreLabel(q))} in familiar things</h2>
+      <div class="ladder">
+${rungs.join('\n')}
+      </div>`;
+}
+
+function acreRelatedHtml(current) {
+  return ['        <li><a href="/en/how-big-is-an-acre/">1 acre</a></li>']
+    .concat(ACRE_QUANTITIES.filter(q => q !== current).map(q => `        <li><a href="${acrePath(q)}">${escapeHtml(acreLabel(q))}</a></li>`))
+    .concat('        <li><a href="/en/how-big-is-a-football-field/">How big is a football field?</a></li>')
+    .concat(`        <li><a href="${converterPath('en')}?a=1&amp;u=acre">Acres to hectares</a></li>`)
+    .join('\n');
+}
+
+function acrePage(q) {
+  const n = q.n;
+  const ha = n * ACRE_M2 / 10000;
+  const m2 = n * ACRE_M2;
+  const ft2 = n * 43560;
+  const fields = ft2 / US_FIELD_FT2;
+  const sideFt = Math.sqrt(ft2);
+  const sideM = Math.sqrt(m2);
+  const radiusFt = Math.sqrt(ft2 / Math.PI);
+  const radiusM = Math.sqrt(m2 / Math.PI);
+  const label = acreLabel(q);
+  const lower = q.label ? 'half an acre' : label;
+  const verb = q.label ? 'is' : 'is';
+  const haText = ha < 10 ? fmt(ha, 2, 'en') : fmt(Math.round(ha), 0, 'en');
+  const fieldsText = fields < 10 ? fmt(fields, 1, 'en') : fmt(Math.round(fields), 0, 'en');
+  const sqft = fmt(ft2, 0, 'en');
+  const len = (ft, m) => `${fmt(Math.round(ft), 0, 'en')} feet (${fmt(Math.round(m), 0, 'en')} m)`;
+  const zoom = zoomForHaAt(ha, ACRE_CENTER.lat);
+  const intro = `      <p>
+        <b>${label} ${verb} ${sqft} square feet</b>, or ${haText} hectares (${fmt(Math.round(m2), 0, 'en')} m²).
+        That is about <b>${fieldsText} American football ${fields >= 0.95 && fields < 1.05 ? 'field' : 'fields'}</b>, counting
+        the end zones. A figure like that is hard to picture, so the map above draws it to scale over
+        Times Square: drag it to your own street, or type another number of acres.
+      </p>
+      <p>To picture it, <b>${lower}</b> ${verb} roughly the same as:</p>
+      <ul class="examples-list">
+${q.examples.map(e => '        <li>' + e + '</li>').join('\n')}
+      </ul>
+      <table class="equiv-table">
+        <thead><tr><th>${escapeHtml(label)} equals</th><th>Unit</th></tr></thead>
+        <tbody>
+          <tr><td><b>${sqft}</b></td><td>square feet</td></tr>
+          <tr><td><b>${fmt(Math.round(n * 4840), 0, 'en')}</b></td><td>square yards</td></tr>
+          <tr><td><b>${fmt(Math.round(m2), 0, 'en')}</b></td><td>square metres</td></tr>
+          <tr><td><b>${haText}</b></td><td><a href="/en/1-hectare/">hectares</a></td></tr>
+          <tr><td><b>${fmt(n / 640, n >= 640 ? 2 : 4, 'en')}</b></td><td>square miles</td></tr>
+          <tr><td><b>${fieldsText}</b></td><td><a href="/en/how-big-is-a-football-field/">American football fields</a> (with end zones)</td></tr>
+          <tr><td><b>${fmt(m2 / FOOTBALL_FIELD_M2, m2 / FOOTBALL_FIELD_M2 < 10 ? 1 : 0, 'en')}</b></td><td><a href="/en/hectare-football-field/">soccer pitches</a> (105 × 68 m)</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Where does the odd number come from? An acre was the land a team of oxen could plough in a
+        day, one furlong by one chain: the whole story is in <a href="/en/how-big-is-an-acre/">how big
+        is an acre</a>. To convert any amount, use the
+        <a href="${converterPath('en')}?a=${n}&amp;u=acre">area converter</a>; to measure a plot you
+        know, <a href="${measurePath('en')}">draw it on the map</a>.
+      </p>`;
+  const faqs = [
+    { q: `How big is ${lower}?`, a: `${label} ${verb} ${sqft} square feet, ${haText} hectares or ${fmt(Math.round(m2), 0, 'en')} square metres: about ${fieldsText} American football fields, end zones included.` },
+    { q: `How many football fields ${verb} ${lower}?`, a: `About ${fieldsText} American football fields counting the end zones (each field is 360 × 160 ft, 57,600 sq ft or 1.32 acres), or ${fmt(m2 / FOOTBALL_FIELD_M2, m2 / FOOTBALL_FIELD_M2 < 10 ? 1 : 0, 'en')} soccer pitches of 105 × 68 m.` },
+    { q: `How long is each side of ${lower}?`, a: `As a square, ${lower} measures ${len(sideFt, sideM)} on each side. Drawn as a circle, which is what the map does, it has a radius of ${len(radiusFt, radiusM)}.` },
+  ];
+  const title = q.label
+    ? `How big is half an acre? ${sqft} sq ft, drawn on a map | Hectareometer`
+    : `How big is ${label}? ${sqft} sq ft, drawn on a map | Hectareometer`;
+  return {
+    key: `acres-${n}`, lang: 'en', ha, unit: 'acre',
+    landingPath: acrePath(q), slug: acreSlug(q),
+    title,
+    description: `${label} ${verb} ${sqft} square feet, ${haText} hectares or about ${fieldsText} American football fields. See it drawn to scale on a real map, over your own town.`,
+    h1: `${label} ${verb} ${sqft} square feet`,
+    h1Html: `${label} ${verb} <span class="u">${sqft} sq ft</span>`,
+    sub: `A square ${len(sideFt, sideM)} on each side, or a circle with a ${len(radiusFt, radiusM)} radius. Drag the map to your street to see it to scale.`,
+    intro, faqs,
+    question: faqs[0].q, answer: faqs[0].a,
+    linkLabel: label,
+    ladderOverride: acreLadderHtml(q),
+    relatedHeading: 'See other amounts of acres',
+    relatedHtml: acreRelatedHtml(q),
+    presetExtra: ` var PRESET_UNIT = 'acre'; var PRESET_AMOUNT = ${n}; var PRESET_ZOOM = ${zoom}; var PRESET_LAT = ${ACRE_CENTER.lat}; var PRESET_LON = ${ACRE_CENTER.lon};`,
+  };
+}
+
+const ACRE_PAGES = ACRE_QUANTITIES.map(acrePage);
+
+// How big is a football field? English-only article (the American field is
+// the reader's unit of size: «how many acres is a football field» 14.800/mo,
+// «how big is a football field» 8.100). Preset: the 1,32-acre field drawn over
+// Lambeau Field, Green Bay.
+// Sources (checked 2026-11-11 / 2026-12-02): NFL Rule 1, field 360 × 160 ft
+// including end zones (https://en.wikipedia.org/wiki/American_football_field);
+// the playing field between the goal lines is 300 × 160 ft = 1,10 acres;
+// college and high-school fields have the same dimensions; soccer: the Laws of
+// the Game allow 90-120 × 45-90 m and FIFA recommends 105 × 68 m.
+function footballFieldArticle() {
+  const conv = converterPath('en');
+  const lambeau = 'lat=44.5014&lon=-88.06221&z=18';
+  const intro = `      <p>
+        <b>An American football field is 360 feet long and 160 feet wide</b>, end zones included:
+        <b>57,600 square feet, or 1.32 acres</b>. Without the end zones, the 100 yards between the goal
+        lines are 300 × 160 feet: 48,000 square feet, or 1.10 acres. In metric, the whole field is
+        5,351 m², just over half a hectare.
+      </p>
+      <p>
+        The circle on the map is <b><a href="/en/?a=1.32&amp;u=acre&amp;${lambeau}">1.32 acres</a></b> drawn on
+        Lambeau Field, in Green Bay. Drag it to your neighbourhood, or type any number of acres to
+        compare. If you want the full story of the acre itself, read
+        <a href="/en/how-big-is-an-acre/">how big is an acre</a>.
+      </p>
+
+      <h2>Football field dimensions, at a glance</h2>
+      <table class="equiv-table">
+        <thead><tr><th>Field</th><th>Size</th><th>Area</th></tr></thead>
+        <tbody>
+          <tr><td>American football, end zones included</td><td>120 × 53⅓ yards (360 × 160 ft)</td><td>57,600 sq ft · <a href="${conv}?a=1.32&amp;u=acre">1.32 acres</a> · 0.54 ha</td></tr>
+          <tr><td>American football, goal line to goal line</td><td>100 × 53⅓ yards (300 × 160 ft)</td><td>48,000 sq ft · 1.10 acres · 0.45 ha</td></tr>
+          <tr><td>Each end zone</td><td>10 × 53⅓ yards (30 × 160 ft)</td><td>4,800 sq ft · 0.11 acres</td></tr>
+          <tr><td>Soccer pitch (FIFA recommended)</td><td>105 × 68 m (115 × 74 yd)</td><td>7,140 m² · 1.76 acres · <a href="/en/hectare-football-field/">0.71 ha</a></td></tr>
+        </tbody>
+      </table>
+      <p>
+        NFL, college and high-school fields all share the same 360 × 160 ft rectangle; what changes
+        are the hash marks and the goalposts, not the area. A soccer pitch is a third bigger, and
+        it is not even a fixed size: the Laws of the Game allow anything from 90 to 120 metres long
+        and 45 to 90 metres wide.
+      </p>
+
+      <h2>How many acres is a football field?</h2>
+      <p>
+        <b>1.32 acres</b> if you count the end zones, which is what most comparisons mean, and
+        <b>1.10 acres</b> if you only count the 100 yards of play. Going the other way, <b>one acre is
+        about three quarters of a football field</b> (76%), or 91% of the field without its end zones.
+      </p>
+      <table class="equiv-table">
+        <thead><tr><th>Acres</th><th>Football fields (with end zones)</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/en/half-an-acre/">Half an acre</a></td><td>0.38</td></tr>
+          <tr><td><a href="/en/how-big-is-an-acre/">1 acre</a></td><td>0.76</td></tr>
+          <tr><td><a href="/en/5-acres/">5 acres</a></td><td>3.8</td></tr>
+          <tr><td><a href="/en/10-acres/">10 acres</a></td><td>7.6</td></tr>
+          <tr><td><a href="/en/40-acres/">40 acres</a></td><td>30</td></tr>
+          <tr><td><a href="/en/100-acres/">100 acres</a></td><td>76</td></tr>
+          <tr><td><a href="/en/1000-acres/">1,000 acres</a></td><td>756</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Football fields as a unit of size</h2>
+      <p>
+        News reports love the football field because everybody has seen one. Here is how it holds
+        up against a few famous places: Central Park, at 843 acres, is about <b>640 football
+        fields</b>; the White House grounds, at 18 acres, are about <b>14</b>; and Vatican City, at
+        109 acres, is about <b>82</b>. In the rest of the world the same trick is done with
+        <a href="/en/hectare-football-field/">soccer pitches and hectares</a>: one hectare is 1.4
+        soccer pitches, or 1.9 American football fields.
+      </p>
+
+      <h2>Frequently asked questions about football field size</h2>
+      <dl class="faq">
+        <dt>How big is a football field?</dt>
+        <dd>An American football field is 360 feet long and 160 feet wide including the end zones:
+          57,600 square feet, <a href="${conv}?a=1.32&amp;u=acre">1.32 acres</a> or 5,351 square
+          metres. Between the goal lines it is 300 × 160 feet, 1.10 acres.</dd>
+
+        <dt>How many acres is a football field?</dt>
+        <dd>1.32 acres with the end zones and 1.10 acres without them. One acre is about three
+          quarters of a football field.</dd>
+
+        <dt>How many football fields are in an acre?</dt>
+        <dd>About 0.76 of a football field with end zones, or 0.91 of the field between the goal
+          lines. An acre is 43,560 square feet; a full field is 57,600.</dd>
+
+        <dt>How many square feet is a football field?</dt>
+        <dd>57,600 square feet including the end zones (360 × 160 ft), or 48,000 square feet for the
+          100 yards between the goal lines (300 × 160 ft).</dd>
+
+        <dt>Is a soccer field bigger than a football field?</dt>
+        <dd>Yes. A soccer pitch of 105 × 68 metres, the size FIFA recommends, is 7,140 square metres or
+          1.76 acres, about a third bigger than an American football field with its end zones.</dd>
+
+        <dt>Are NFL and college football fields the same size?</dt>
+        <dd>Yes. NFL, college and high-school fields are all 360 × 160 feet including the end zones.
+          The differences are in the hash marks and the goalposts, not the area.</dd>
+      </dl>
+      <p>
+        Want to compare any area? Type it in acres in the <a href="/en/?a=1.32&amp;u=acre">Hectareometer</a>
+        and it is drawn over your town, or <a href="${measurePath('en')}">measure a field yourself</a>
+        by drawing it on the map.
+      </p>`;
+  return {
+    key: 'football-field', lang: 'en', ha: 0.5351, unit: 'acre',
+    family: 'hectareas', published: '2026-12-02', modified: '2026-12-02',
+    slug: 'how-big-is-a-football-field',
+    path: '/en/how-big-is-a-football-field/',
+    presetExtra: ' var PRESET_UNIT = \'acre\'; var PRESET_AMOUNT = 1.32; var PRESET_ZOOM = 18; var PRESET_LAT = 44.5014; var PRESET_LON = -88.06221;',
+    title: 'How big is a football field? 1.32 acres (57,600 sq ft), drawn on a map | Hectareometer',
+    description: 'An American football field is 360 × 160 ft with the end zones: 57,600 sq ft or 1.32 acres (1.10 acres without them). Acres to football fields table, soccer pitch comparison and the field drawn to scale.',
+    h1: 'A football field is 1.32 acres: 57,600 square feet with the end zones',
+    intro,
+    question: 'How big is a football field?',
+    answer: 'An American football field is 360 feet long and 160 feet wide including the end zones: 57,600 square feet, 1.32 acres or 5,351 square metres. Between the goal lines it is 300 × 160 feet, 1.10 acres.',
+    faqs: [
+      { q: 'How big is a football field?', a: 'An American football field is 360 feet long and 160 feet wide including the end zones: 57,600 square feet, 1.32 acres or 5,351 square metres. Between the goal lines it is 300 × 160 feet, 1.10 acres.' },
+      { q: 'How many acres is a football field?', a: '1.32 acres with the end zones and 1.10 acres without them. One acre is about three quarters of a football field.' },
+      { q: 'How many football fields are in an acre?', a: 'About 0.76 of a football field with end zones, or 0.91 of the field between the goal lines. An acre is 43,560 square feet; a full field is 57,600.' },
+      { q: 'How many square feet is a football field?', a: '57,600 square feet including the end zones (360 × 160 ft), or 48,000 square feet for the 100 yards between the goal lines (300 × 160 ft).' },
+      { q: 'Is a soccer field bigger than a football field?', a: 'Yes. A soccer pitch of 105 × 68 metres, the size FIFA recommends, is 7,140 square metres or 1.76 acres, about a third bigger than an American football field with its end zones.' },
+      { q: 'Are NFL and college football fields the same size?', a: 'Yes. NFL, college and high-school fields are all 360 × 160 feet including the end zones. The differences are in the hash marks and the goalposts, not the area.' },
+    ],
+    linkLabel: 'How big is a football field?',
+  };
+}
+
+
+// ---- place pages: «How big is Texas?», «¿Cuánto mide España?» ---------------
+//
+// Strategy of 2026-12-02 (phase 2): a named place drawn to scale over the
+// reader's own city. Demand checked in Semrush the same day (US: how many acres
+// is central park 6.600, greenland / amazon rainforest 6.600, texas / alaska /
+// rhode island / yellowstone 5.400, disney world 3.600…; Spain: cuánto mide
+// España 1.000, central park / el amazonas 390, madrid 320…). Every area is
+// sourced (one URL per place below, checked 2026-12-02); when sources disagree
+// the copy says so. EN shows US units (acres for parks, square miles for the
+// rest), ES shows hectares or km². The tool opens in that unit over a reference
+// city (New York in English, Madrid in Spanish, unless the place is there).
+const SQMI_KM2 = 2.589988110336;
+const PLACE_CITIES = {
+  en: [
+    { id: 'nyc', name: 'New York', lat: 40.758, lon: -73.9855 },
+    { id: 'london', name: 'London', lat: 51.5074, lon: -0.1278 },
+    { id: 'la', name: 'Los Angeles', lat: 34.0522, lon: -118.2437 },
+    { id: 'chicago', name: 'Chicago', lat: 41.8781, lon: -87.6298 },
+    { id: 'toronto', name: 'Toronto', lat: 43.6532, lon: -79.3832 },
+    { id: 'sydney', name: 'Sydney', lat: -33.8688, lon: 151.2093 },
+  ],
+  es: [
+    { id: 'madrid', name: 'Madrid', lat: 40.4169, lon: -3.7033 },
+    { id: 'barcelona', name: 'Barcelona', lat: 41.3874, lon: 2.1686 },
+    { id: 'cdmx', name: 'Ciudad de México', lat: 19.4326, lon: -99.1332 },
+    { id: 'baires', name: 'Buenos Aires', lat: -34.6037, lon: -58.3816 },
+    { id: 'bogota', name: 'Bogotá', lat: 4.711, lon: -74.0721 },
+    { id: 'santiago', name: 'Santiago de Chile', lat: -33.4489, lon: -70.6693 },
+  ],
+};
+const PLACE_EXTRA_OVER = {
+  paris: { name: 'París', lat: 48.8566, lon: 2.3522 },
+  texas: { name: 'Texas', lat: 31.4347, lon: -99.2818 },
+};
+
+// km2: the area drawn. kind: country|state|city|park|island|nature|resort.
+// en/es: only the languages that get a page. over: default city (id above or
+// PLACE_EXTRA_OVER). approx: the figure is a definition-dependent estimate.
+const PLACES = [
+  { id: 'central-park', km2: 3.4115, acres: 843, lat: 40.7822, lon: -73.9653, kind: 'park', src: 'https://www.centralparknyc.org/about',
+    en: { slug: 'how-big-is-central-park', name: 'Central Park', unit: 'acre', over: 'london',
+      fact: 'Central Park covers 843 acres (341 hectares) in the middle of Manhattan: 2.5 miles long and half a mile wide.' },
+    es: { slug: 'cuanto-mide-central-park', name: 'Central Park', unit: 'ha', over: 'madrid',
+      fact: 'Central Park ocupa 341 hectáreas (843 acres) en mitad de Manhattan: unos 4 km de largo por 800 metros de ancho.' } },
+  { id: 'texas', km2: 695662, mi2: 268596, lat: 31.4347, lon: -99.2818, kind: 'state', src: 'https://www.census.gov/geographies/reference-files/2010/geo/state-area.html',
+    en: { slug: 'how-big-is-texas', name: 'Texas', unit: 'mi2',
+      fact: 'Texas covers 268,596 square miles including its lakes and rivers (261,232 of land), the largest US state after Alaska.' } },
+  { id: 'alaska', km2: 1723337, mi2: 665384, lat: 63.3462, lon: -152.8371, kind: 'state', src: 'https://www.census.gov/geographies/reference-files/2010/geo/state-area.html',
+    en: { slug: 'how-big-is-alaska', name: 'Alaska', unit: 'mi2',
+      fact: 'Alaska covers 665,384 square miles with its water (570,641 of land): two and a half times Texas.' } },
+  { id: 'rhode-island', km2: 4001, mi2: 1545, lat: 41.5978, lon: -71.5253, kind: 'state', src: 'https://www.census.gov/geographies/reference-files/2010/geo/state-area.html',
+    en: { slug: 'how-big-is-rhode-island', name: 'Rhode Island', unit: 'mi2',
+      fact: 'Rhode Island covers 1,545 square miles, but a third of that is water, mostly Narragansett Bay: its land is only 1,034 square miles, the smallest of any US state.' } },
+  { id: 'yellowstone', km2: 8991, mi2: 3472, lat: 44.6, lon: -110.5, kind: 'park', src: 'https://www.nps.gov/yell/planyourvisit/parkfacts.htm',
+    en: { slug: 'how-big-is-yellowstone', name: 'Yellowstone National Park', short: 'Yellowstone', unit: 'mi2',
+      fact: 'Yellowstone covers 2,221,766 acres (3,472 square miles) across Wyoming, Montana and Idaho. The Park Service itself notes that its area figures have never been scientifically verified.' } },
+  { id: 'disney-world', km2: 101.17, acres: 25000, lat: 28.3853, lon: -81.5639, kind: 'resort', src: 'https://www.sec.gov/Archives/edgar/data/1744489/000174448925000155/dis-20250927.htm',
+    en: { slug: 'how-big-is-disney-world', name: 'Walt Disney World', unit: 'acre',
+      fact: 'Walt Disney World covers about 25,000 acres near Orlando, according to Disney\'s annual report: some 39 square miles holding four theme parks, two water parks, hotels and conservation land.' } },
+  { id: 'disneyland', km2: 0.405, acres: 100, lat: 33.8121, lon: -117.919, kind: 'resort', approx: true, src: 'https://en.wikipedia.org/wiki/Disneyland',
+    en: { slug: 'how-big-is-disneyland', name: 'Disneyland Park', short: 'Disneyland', unit: 'acre',
+      fact: 'Disneyland Park, the original park in Anaheim, covers about 100 acres. Disney does not publish an official figure for the park alone, and some counts go as low as 85 acres.' } },
+  { id: 'greenland', km2: 2166086, mi2: 836330, lat: 72, lon: -40, kind: 'country', src: 'https://stat.gl/publ/en/SA/201002/content/Geography.htm', polar: true,
+    en: { slug: 'how-big-is-greenland', name: 'Greenland', unit: 'mi2',
+      fact: 'Greenland covers 836,330 square miles (2,166,086 km²), and about four-fifths of it lies under the ice sheet.' },
+    es: { slug: 'cuanto-mide-groenlandia', name: 'Groenlandia', unit: 'km2',
+      fact: 'Groenlandia mide 2.166.086 km², y unas cuatro quintas partes están bajo el hielo.' } },
+  { id: 'amazon', km2: 5500000, lat: -3.4653, lon: -62.2159, kind: 'nature', approx: true, src: 'https://en.wikipedia.org/wiki/Amazon_rainforest',
+    en: { slug: 'how-big-is-the-amazon-rainforest', name: 'the Amazon rainforest', unit: 'mi2',
+      fact: 'The Amazon rainforest covers about 2.1 million square miles (5.5 million km²) across nine countries; the whole Amazon basin is closer to 2.7 million (7 million km²), so the answer depends on where you draw the line.' },
+    es: { slug: 'cuanto-mide-el-amazonas', name: 'la selva amazónica', unit: 'km2',
+      fact: 'La selva amazónica ocupa unos 5,5 millones de km² repartidos entre nueve países; la cuenca entera del Amazonas ronda los 7 millones, así que la cifra depende de dónde se trace el límite.' } },
+  { id: 'russia', km2: 17098246, mi2: 6601670, lat: 61.524, lon: 105.3188, kind: 'country', src: 'https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area', polar: true,
+    en: { slug: 'how-big-is-russia', name: 'Russia', unit: 'mi2',
+      fact: 'Russia covers 6,601,670 square miles (17,098,246 km²), the largest country on Earth, spread across eleven time zones.' },
+    es: { slug: 'cuanto-mide-rusia', name: 'Rusia', unit: 'km2',
+      fact: 'Rusia mide 17.098.246 km², el país más grande del mundo, repartido en once husos horarios.' } },
+  { id: 'japan', km2: 377974.87, mi2: 145937, lat: 36.2048, lon: 138.2529, kind: 'country', src: 'https://www.japan.go.jp/japan/',
+    en: { slug: 'how-big-is-japan', name: 'Japan', unit: 'mi2',
+      fact: 'Japan covers 145,937 square miles (377,975 km²) spread over more than 14,000 islands.' } },
+  { id: 'australia', km2: 7688287, mi2: 2968464, lat: -25.2744, lon: 133.7751, kind: 'country', src: 'https://ga.gov.au/scientific-topics/national-location-information/dimensions/area-of-australia-states-and-territories',
+    en: { slug: 'how-big-is-australia', name: 'Australia', unit: 'mi2',
+      fact: 'Australia covers 2,968,464 square miles (7,688,287 km²): the mainland plus its islands, without the external territories.' },
+    es: { slug: 'cuanto-mide-australia', name: 'Australia', unit: 'km2',
+      fact: 'Australia mide 7.688.287 km² sumando el continente y sus islas, sin los territorios exteriores.' } },
+  { id: 'monaco', km2: 2.08, acres: 514, lat: 43.7384, lon: 7.4246, kind: 'country', src: 'https://www.imsee.mc/Publications/Monaco-en-chiffres-edition-2025',
+    en: { slug: 'how-big-is-monaco', name: 'Monaco', unit: 'acre',
+      fact: 'Monaco covers 208 hectares (514 acres) since Mareterra, the district reclaimed from the sea, opened in December 2024; before that it was 202.' },
+    es: { slug: 'cuanto-mide-monaco', name: 'Mónaco', unit: 'ha',
+      fact: 'Mónaco mide 208 hectáreas desde que en diciembre de 2024 abrió Mareterra, el barrio ganado al mar; antes eran 202.' } },
+  { id: 'lake-michigan', km2: 57800, mi2: 22300, lat: 44, lon: -87, kind: 'nature', src: 'https://www.epa.gov/greatlakes/physical-features-great-lakes',
+    en: { slug: 'how-big-is-lake-michigan', name: 'Lake Michigan', unit: 'mi2',
+      fact: 'Lake Michigan\'s surface covers 22,300 square miles (57,800 km²), and it is the only Great Lake entirely inside the United States.' } },
+  { id: 'manhattan', km2: 58.68, mi2: 22.7, lat: 40.7831, lon: -73.9712, kind: 'city', src: 'https://en.wikipedia.org/wiki/Manhattan',
+    en: { slug: 'how-big-is-manhattan', name: 'Manhattan', unit: 'mi2', over: 'london',
+      fact: 'Manhattan\'s land covers 22.7 square miles (58.7 km²): about 13.4 miles long and 2.3 miles wide at its widest.' } },
+  { id: 'grand-canyon', km2: 4931, mi2: 1904, lat: 36.0553, lon: -112.1219, kind: 'park', src: 'https://www.nps.gov/grca/learn/management/statistics.htm',
+    en: { slug: 'how-big-is-the-grand-canyon', name: 'Grand Canyon National Park', short: 'the Grand Canyon', unit: 'mi2',
+      fact: 'Grand Canyon National Park covers 1,218,375 acres (1,904 square miles); the canyon itself runs for 277 river miles.' } },
+  { id: 'singapore', km2: 745.1, mi2: 287.7, lat: 1.3521, lon: 103.8198, kind: 'country', src: 'https://www.singstat.gov.sg/find-data/explore-data-themes/society/environment/latest-news-data',
+    en: { slug: 'how-big-is-singapore', name: 'Singapore', unit: 'mi2',
+      fact: 'Singapore covers 287.7 square miles (745.1 km²) as of June 2026, and it keeps growing: the often-quoted 735 km² is out of date because land is still being reclaimed from the sea.' } },
+  { id: 'new-york-city', km2: 778.18, mi2: 300.5, lat: 40.7128, lon: -74.006, kind: 'city', src: 'https://en.wikipedia.org/wiki/New_York_City',
+    en: { slug: 'how-big-is-new-york-city', name: 'New York City', unit: 'mi2', over: 'london',
+      fact: 'New York City\'s five boroughs cover 300.5 square miles of land (778 km²); counting the water inside the city limits, 472.4.' } },
+  { id: 'ireland', km2: 84421, mi2: 32595, lat: 53.4129, lon: -8.2439, kind: 'country', src: 'https://en.wikipedia.org/wiki/Ireland',
+    en: { slug: 'how-big-is-ireland', name: 'Ireland', unit: 'mi2',
+      fact: 'The island of Ireland covers 32,595 square miles (84,421 km²); the Republic of Ireland alone, 27,133 (70,273 km²).' } },
+  { id: 'iceland', km2: 103000, mi2: 39770, lat: 64.9631, lon: -19.0208, kind: 'country', src: 'https://px.hagstofa.is/pxen/sq/ef99292e-610e-4519-a4cc-2e5be0228601', polar: true,
+    en: { slug: 'how-big-is-iceland', name: 'Iceland', unit: 'mi2',
+      fact: 'Iceland covers about 39,770 square miles (103,000 km²), roughly a tenth of it under glaciers.' } },
+  { id: 'los-angeles', km2: 1214.9, mi2: 469.1, lat: 34.0522, lon: -118.2437, kind: 'city', src: 'https://en.wikipedia.org/wiki/Los_Angeles',
+    en: { slug: 'how-big-is-los-angeles', name: 'Los Angeles', unit: 'mi2',
+      fact: 'The City of Los Angeles covers 469.1 square miles of land (1,214.9 km²), or 498.3 counting its water.' } },
+  { id: 'vatican', km2: 0.44, acres: 109, lat: 41.9029, lon: 12.4534, kind: 'country', src: 'https://en.wikipedia.org/wiki/Geography_of_Vatican_City',
+    en: { slug: 'how-big-is-vatican-city', name: 'Vatican City', unit: 'acre',
+      fact: 'Vatican City covers 44 hectares (109 acres), the smallest country in the world; some atlases give 49 hectares.' },
+    es: { slug: 'cuanto-mide-el-vaticano', name: 'la Ciudad del Vaticano', unit: 'ha',
+      fact: 'La Ciudad del Vaticano mide 44 hectáreas, el país más pequeño del mundo; algunos atlas le dan 49.' } },
+  { id: 'florida', km2: 170312, mi2: 65758, lat: 28.4574, lon: -82.4091, kind: 'state', src: 'https://www.census.gov/geographies/reference-files/2010/geo/state-area.html',
+    en: { slug: 'how-big-is-florida', name: 'Florida', unit: 'mi2',
+      fact: 'Florida covers 65,758 square miles including its water (53,625 of land).' } },
+  { id: 'sahara', km2: 8600000, lat: 23.4162, lon: 25.6628, kind: 'nature', approx: true, src: 'https://www.britannica.com/place/Sahara-desert-Africa',
+    en: { slug: 'how-big-is-the-sahara-desert', name: 'the Sahara', unit: 'mi2',
+      fact: 'The Sahara covers about 3.3 million square miles (8.6 million km²) by Britannica\'s count; other definitions stretch it to 9.4 million km².' } },
+  { id: 'new-zealand', km2: 268021, mi2: 103500, lat: -40.9006, lon: 174.886, kind: 'country', src: 'https://en.wikipedia.org/wiki/Geography_of_New_Zealand',
+    en: { slug: 'how-big-is-new-zealand', name: 'New Zealand', unit: 'mi2',
+      fact: 'New Zealand covers about 103,500 square miles (268,021 km²) across two main islands and hundreds of smaller ones.' } },
+  { id: 'spain', km2: 506050, lat: 40.4637, lon: -3.7492, kind: 'country', src: 'https://www.ine.es/prodyser/espa_cifras/21_ANEXO.pdf',
+    es: { slug: 'cuanto-mide-espana', name: 'España', unit: 'km2', over: 'texas',
+      fact: 'España mide 506.050 km² sumando la península, Baleares, Canarias, Ceuta y Melilla, según el INE.' } },
+  { id: 'madrid', km2: 604.45, lat: 40.4169, lon: -3.7033, kind: 'city', src: 'https://es.wikipedia.org/wiki/Madrid',
+    es: { slug: 'cuanto-mide-madrid', name: 'Madrid', unit: 'km2', over: 'paris',
+      fact: 'El término municipal de Madrid mide 604,45 km², mucho más que la ciudad que uno imagina: dentro están el monte de El Pardo y la Casa de Campo.' } },
+  { id: 'barcelona', km2: 101.37, lat: 41.3874, lon: 2.1686, kind: 'city', src: 'https://ajuntament.barcelona.cat/estadistica/angles/Anuaris/Anuari/Anuari2022.pdf',
+    es: { slug: 'cuanto-mide-barcelona', name: 'Barcelona', unit: 'km2', over: 'madrid',
+      fact: 'El término municipal de Barcelona mide 101,4 km², encajado entre el mar, la sierra de Collserola y los ríos Llobregat y Besòs.' } },
+  { id: 'retiro', km2: 1.18, lat: 40.4153, lon: -3.6845, kind: 'park', src: 'https://www.madrid.es/UnidadWeb/Contenidos/Publicaciones/TemaMedioAmbiente/Memoria2013/Ficheros/04ZonasVerdes.pdf',
+    es: { slug: 'cuanto-mide-el-retiro', name: 'el Parque del Retiro', short: 'el Retiro', unit: 'ha', over: 'barcelona',
+      fact: 'El Parque del Retiro ocupa 118 hectáreas según el Ayuntamiento de Madrid; otras fuentes dan 125 o más, según por dónde se trace el perímetro.' } },
+  { id: 'tenerife', km2: 2034.38, lat: 28.2916, lon: -16.6291, kind: 'island', src: 'https://agenergia.iter.es/wp-content/uploads/2018/05/1235062756_Canarias_en_cifras07_08.pdf',
+    es: { slug: 'cuanto-mide-tenerife', name: 'Tenerife', unit: 'km2',
+      fact: 'Tenerife mide 2.034 km², la mayor isla de Canarias.' } },
+  { id: 'gran-canaria', km2: 1560.1, lat: 27.9202, lon: -15.5474, kind: 'island', src: 'https://agenergia.iter.es/wp-content/uploads/2018/05/1235062756_Canarias_en_cifras07_08.pdf',
+    es: { slug: 'cuanto-mide-gran-canaria', name: 'Gran Canaria', unit: 'km2',
+      fact: 'Gran Canaria mide 1.560 km², la tercera isla más grande de Canarias, después de Tenerife y Fuerteventura.' } },
+  { id: 'mallorca', km2: 3620.42, lat: 39.6953, lon: 3.0176, kind: 'island', src: 'https://www.caib.es/ibfiles//content/publicaciones/source/les_balears_catala_angl_2005.pdf',
+    es: { slug: 'cuanto-mide-mallorca', name: 'Mallorca', unit: 'km2',
+      fact: 'Mallorca mide 3.620 km², la mayor isla de España.' } },
+  { id: 'andorra', km2: 468, lat: 42.5063, lon: 1.5218, kind: 'country', src: 'https://creand.ad/en/private-banking/why-andorra/a-calm-and-stable-country/',
+    es: { slug: 'cuanto-mide-andorra', name: 'Andorra', unit: 'km2',
+      fact: 'Andorra mide 468 km², según su Departamento de Estadística.' } },
+];
+
+// Reference areas for the comparisons on the place pages (and, the big ones,
+// for the ladder). Sources checked 2026-12-02: ONS SAM (England 132.932 km²,
+// Wales 21.218), ONS/UNSD (UK 244.376), INSEE cadastral area (mainland France
+// 543.940), Destatis (Germany 357.683), Istat (Italy 302.068), DGT (Portugal
+// 92.225), INEGI (Mexico 1.964.375), UNSD (Argentina 2.780.400), US Census
+// (United States 9.833.517).
+const PLACE_REFS = [
+  { km2: 105.4, en: 'Paris', es: 'París' },
+  { km2: 380, en: 'the Isle of Wight', es: 'la isla de Wight' },
+  { km2: 1572, en: 'Greater London', es: 'el Gran Londres' },
+  { km2: 2586, en: 'Luxembourg', es: 'Luxemburgo' },
+  { km2: 8028, es: 'la Comunidad de Madrid' },
+  { km2: 21218, en: 'Wales', es: 'Gales' },
+  { km2: 92225, en: 'Portugal', es: 'Portugal' },
+  { km2: 132932, en: 'England', es: 'Inglaterra' },
+  { km2: 244376, en: 'the United Kingdom', es: 'el Reino Unido' },
+  { km2: 302068, en: 'Italy', es: 'Italia' },
+  { km2: 357683, en: 'Germany', es: 'Alemania' },
+  { km2: 543940, en: 'mainland France', es: 'la Francia metropolitana' },
+  { km2: 1964375, en: 'Mexico', es: 'México' },
+  { km2: 2780400, en: 'Argentina', es: 'Argentina' },
+  { km2: 9833517, en: 'the United States', es: 'Estados Unidos' },
+];
+
+function placesFor(lang) {
+  return PLACES.filter(p => p[lang]);
+}
+
+function placePath(place, lang) {
+  return (lang === 'es' ? '/' : '/en/') + place[lang].slug + '/';
+}
+
+const PLACES_HUB = {
+  es: { path: '/tamano-real-de-los-paises/', slug: 'tamano-real-de-los-paises', label: 'El tamaño real de los países' },
+  en: { path: '/en/true-size-of-countries/', slug: 'true-size-of-countries', label: 'True size of countries' },
+};
+
+function capFirst(s) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+// Big figures read better in words: 2,123,562 → "2.1 million".
+function bigNum(v, lang, digits = 0) {
+  if (v >= 1e6) {
+    const m = v / 1e6;
+    return lang === 'es' ? `${fmt(m, m < 100 ? 1 : 0, 'es')} millones` : `${fmt(m, m < 100 ? 1 : 0, 'en')} million`;
+  }
+  return fmt(v, digits, lang);
+}
+
+// The area in the page's own unit: [amount for the tool, text for the copy].
+function placeAmount(place, lang) {
+  const unit = place[lang].unit;
+  const km2 = place.km2;
+  const sig3 = v => Number(v.toPrecision(3));
+  if (unit === 'acre') {
+    const ac = km2 * 1e6 / ACRE_M2;
+    const v = place.acres || (ac < 1000 ? Math.round(ac) : Math.round(ac / 100) * 100);
+    return [v, `${place.approx ? 'about ' : ''}${fmt(v, 0, 'en')} acres`, 'acres'];
+  }
+  if (unit === 'mi2') {
+    const mi = place.mi2 || km2 / SQMI_KM2;
+    const v = place.mi2 || (place.approx ? sig3(mi) : (mi < 100 ? Number(mi.toFixed(1)) : Math.round(mi)));
+    const t = mi >= 1e6 ? bigNum(v, 'en') : fmt(v, Number.isInteger(v) ? 0 : 1, 'en');
+    return [v, `${place.approx ? 'about ' : ''}${t} square miles`, 'square miles'];
+  }
+  if (unit === 'ha') {
+    const v = Math.round(km2 * 100);
+    return [v, `${fmt(v, 0, lang)} ${lang === 'es' ? 'hectáreas' : 'hectares'}`, lang === 'es' ? 'hectáreas' : 'hectares'];
+  }
+  const v = place.approx ? sig3(km2) : (km2 < 1000 ? Number(km2.toFixed(km2 < 100 ? 2 : 1)) : Math.round(km2));
+  const t = km2 >= 1e6 ? bigNum(v, lang) + ' de km²' : `${fmt(v, km2 < 100 ? 2 : km2 < 1000 ? 1 : 0, lang)} km²`;
+  const approx = place.approx ? (lang === 'es' ? 'unos ' : 'about ') : '';
+  return [v, approx + (lang === 'es' ? t : t.replace(' de km²', ' km²')), 'km²'];
+}
+
+// Up to four comparisons with other places and reference areas: two bigger,
+// two smaller, as close to ×3 and ×1/3 as the pool allows.
+function placeComparisons(place, lang) {
+  const pool = placesFor(lang).filter(p => p !== place)
+    .map(p => ({ km2: p.km2, name: p[lang].short || p[lang].name, href: placePath(p, lang) }))
+    .concat(PLACE_REFS.filter(r => r[lang]).map(r => ({ km2: r.km2, name: r[lang] })));
+  const withRatio = pool.map(o => ({ ...o, r: place.km2 / o.km2 })).filter(o => o.r >= 1 / 60 && o.r <= 60 && Math.abs(Math.log10(o.r)) > 0.04);
+  const bigger = withRatio.filter(o => o.r < 1).sort((a, b) => Math.abs(Math.log10(a.r) + 0.5) - Math.abs(Math.log10(b.r) + 0.5)).slice(0, 2);
+  const smaller = withRatio.filter(o => o.r > 1).sort((a, b) => Math.abs(Math.log10(a.r) - 0.5) - Math.abs(Math.log10(b.r) - 0.5)).slice(0, 2);
+  const subject = capFirst(place[lang].short || place[lang].name);
+  return smaller.concat(bigger).map(o => {
+    const link = o.href ? `<a href="${o.href}">${o.name}</a>` : o.name;
+    let rel;
+    if (o.r >= 1) {
+      const x = o.r < 10 ? fmt(o.r, 1, lang) : fmt(Math.round(o.r), 0, lang);
+      rel = lang === 'es' ? `${x} veces ${link}` : `${x} times ${link}`;
+    } else if (o.r >= 0.1) {
+      rel = lang === 'es' ? `el ${fmt(Math.round(o.r * 100), 0, 'es')} % de ${link}` : `${Math.round(o.r * 100)}% of ${link}`;
+    } else {
+      rel = lang === 'es' ? `${fmt(Math.round(1 / o.r), 0, 'es')} veces más pequeño que ${link}` : `1/${Math.round(1 / o.r)} of ${link}`;
+    }
+    const verb = lang === 'es' ? (o.r < 0.1 ? 'es' : 'es') : 'is';
+    return `        <li>${escapeHtml(subject)} ${verb} ${rel} (${fmt(Math.round(o.km2), 0, lang)} km²).</li>`;
+  });
+}
+
+function placeOver(place, lang) {
+  const want = place[lang].over || (lang === 'es' ? 'madrid' : 'nyc');
+  return PLACE_CITIES[lang].find(c => c.id === want) || PLACE_EXTRA_OVER[want] || PLACE_CITIES[lang].find(c => c.id === want);
+}
+
+function placeToolUrl(place, lang, lat, lon) {
+  const [amount] = placeAmount(place, lang);
+  const unit = place[lang].unit;
+  const home = homePath(lang);
+  const z = zoomForHaAt(place.km2 * 100, lat);
+  const q = unit === 'ha' ? `ha=${amount}` : `a=${amount}&amp;u=${unit}`;
+  return `${home}?${q}&amp;lat=${lat}&amp;lon=${lon}&amp;z=${z}`;
+}
+
+// English ladder: American football fields, sourced references, then square
+// miles and acres. Spanish uses the standard hectare ladder.
+function placeLadderEn(place) {
+  const ha = place.km2 * 100;
+  const m2 = place.km2 * 1e6;
+  const fields = m2 / (US_FIELD_FT2 * FT2_M2);
+  const fieldsText = fields < 10 ? fmt(fields, 1, 'en') : fields >= 1e6 ? bigNum(fields, 'en') : fmt(Math.round(fields), 0, 'en');
+  const squares = Math.min(40, Math.floor(fields));
+  const pict = fields >= 1 ? `<span class="pict" aria-hidden="true">${'<i></i>'.repeat(squares)}</span>` : '';
+  const rungs = [`      <a class="rung" href="/en/how-big-is-a-football-field/"><span class="ic">${ICONS.field}</span><span class="t"><span class="n">${fieldsText} American football fields</span><span class="d">360 × 160 ft each, end zones included</span>${pict}</span><span class="go">›</span></a>`];
+  LADDER_REFS.en
+    .filter(r => !r.only || (ha >= Math.min(r.only[0], 1) && ha <= r.only[1]))
+    .map(r => ({ r, ratio: ha / r.ha }))
+    .filter(x => x.ratio >= 0.08 && x.ratio <= 400)
+    .sort((a, b) => Math.abs(Math.log10(a.ratio) - 0.7) - Math.abs(Math.log10(b.ratio) - 0.7))
+    .slice(0, 3)
+    .sort((a, b) => a.r.ha - b.r.ha)
+    .forEach(({ r, ratio }) => {
+      const pct = fmt(Math.round(ratio * 100), 0, 'en');
+      const label = ratio >= 1.5 ? `${ratio < 10 ? fmt(ratio, 1, 'en') : fmt(Math.round(ratio), 0, 'en')} ${r.many}`
+        : ratio >= 0.95 ? (r.about || UI.en.ladderAbout(r.one))
+        : (r.pct ? r.pct(pct) : UI.en.ladderPct(pct, r.one));
+      rungs.push(`      <div class="rung"><span class="ic">${ICONS[r.icon]}</span><span class="t"><span class="n">${escapeHtml(label)}</span><span class="d">${escapeHtml(r.d)}</span></span></div>`);
+    });
+  const mi = place.mi2 || place.km2 / SQMI_KM2;
+  const ac = place.acres || m2 / ACRE_M2;
+  const miText = mi >= 1e6 ? bigNum(mi, 'en') : fmt(mi, mi < 10 ? 2 : mi < 100 ? 1 : 0, 'en');
+  const acText = ac >= 1e6 ? bigNum(ac, 'en') : fmt(Math.round(ac), 0, 'en');
+  rungs.push(`      <a class="rung" href="${converterPath('en')}?a=${Number(place.km2.toPrecision(6))}&amp;u=km2"><span class="ic">${ICONS.grid}</span><span class="t"><span class="n">${miText} sq mi</span><span class="d">${acText} acres · ${place.km2 >= 1e6 ? bigNum(place.km2, 'en') : fmt(place.km2, place.km2 < 10 ? 2 : place.km2 < 1000 ? 1 : 0, 'en')} km²</span></span><span class="go">›</span></a>`);
+  return `      <h2 class="eyebrow">${escapeHtml(capFirst(place.en.short || place.en.name))} in familiar things</h2>
+      <div class="ladder">
+${rungs.join('\n')}
+      </div>`;
+}
+
+function placeRelatedHtml(place, lang) {
+  const hub = PLACES_HUB[lang];
+  return [`        <li><a href="${hub.path}">${escapeHtml(hub.label)}</a></li>`]
+    .concat(placesFor(lang).filter(p => p !== place)
+      .map(p => `        <li><a href="${placePath(p, lang)}">${escapeHtml(capFirst(p[lang].short || p[lang].name))}</a></li>`))
+    .join('\n');
+}
+
+function placePage(place, lang) {
+  const L = place[lang];
+  const es = lang === 'es';
+  const name = L.name;
+  const Name = capFirst(name);
+  const short = L.short || name;
+  const [amount, amountText] = placeAmount(place, lang);
+  const ha = place.km2 * 100;
+  const over = placeOver(place, lang);
+  const zoom = zoomForHaAt(ha, over.lat);
+  const radiusKm = Math.sqrt(place.km2 / Math.PI);
+  const sideKm = Math.sqrt(place.km2);
+  const lenText = km => es
+    ? (km >= 1 ? `${fmt(km, km < 10 ? 1 : 0, 'es')} km` : `${fmt(Math.round(km * 1000), 0, 'es')} metros`)
+    : (km >= 1.609 ? `${fmt(km / 1.609344, km < 16 ? 1 : 0, 'en')} miles (${fmt(km, km < 10 ? 1 : 0, 'en')} km)` : `${fmt(Math.round(km * 3280.84), 0, 'en')} feet (${fmt(Math.round(km * 1000), 0, 'en')} m)`);
+  const kmText = place.km2 >= 1e6 ? (es ? `${bigNum(place.km2, 'es')} de km²` : `${bigNum(place.km2, 'en')} km²`)
+    : `${fmt(place.km2, place.km2 < 10 ? 2 : place.km2 < 1000 ? 1 : 0, lang)} km²`;
+  const others = PLACE_CITIES[lang].filter(c => Math.abs(c.lat - over.lat) > 0.01)
+    .map(c => `<a href="${placeToolUrl(place, lang, c.lat, c.lon)}">${c.name}</a>`);
+  const realHere = `<a href="${placeToolUrl(place, lang, place.lat, place.lon)}">${es ? 'en su sitio real' : 'where it really is'}</a>`;
+  const comparisons = placeComparisons(place, lang);
+  const fieldsSoccer = place.km2 * 1e6 / FOOTBALL_FIELD_M2;
+  const fieldsUs = place.km2 * 1e6 / (US_FIELD_FT2 * FT2_M2);
+  const num = v => v >= 1e6 ? bigNum(v, lang) : fmt(Math.round(v), 0, lang);
+  const numOf = (v, noun) => es && v >= 1e6 ? `${bigNum(v, 'es')} de ${noun}` : `${num(v)} ${noun}`;
+  const hub = PLACES_HUB[lang];
+  const polarEs = place.polar ? `
+      <p>
+        Fíjate en una cosa al arrastrarlo. Los mapas como este estiran todo lo que está cerca de los
+        polos, así que en ellos ${name} parece mucho mayor de lo que es. El círculo, en cambio, está
+        dibujado sobre la esfera real: si lo llevas hacia el ecuador verás cómo encoge en pantalla,
+        aunque su superficie no cambia. Es el mismo efecto que explica
+        <a href="${hub.path}">el tamaño real de los países</a>.
+      </p>` : '';
+  const polarEn = place.polar ? `
+      <p>
+        Notice one thing as you drag it. Maps like this one stretch everything near the poles, so
+        ${name} looks far bigger on them than it is. The circle, though, is drawn on the real globe:
+        drag it towards the equator and watch it shrink on screen, while its area stays the same.
+        It is the same effect behind <a href="${hub.path}">the true size of countries</a>.
+      </p>` : '';
+  const intro = es ? `      <p>
+        <b>${capFirst(L.fact)}</b> Para que te hagas una idea, el mapa de arriba dibuja un círculo con
+        esa misma superficie sobre ${over.name}. Arrástralo hasta tu ciudad, o míralo sobre
+        ${others.join(', ')} o ${realHere}.
+      </p>${polarEs}
+
+      <h2>${escapeHtml(capFirst(short))} en otras unidades</h2>
+      <table class="equiv-table">
+        <thead><tr><th>${escapeHtml(Name)} mide</th><th>Unidad</th></tr></thead>
+        <tbody>
+          <tr><td><b>${kmText}</b></td><td>kilómetros cuadrados</td></tr>
+          <tr><td><b>${num(ha)}</b></td><td><a href="/1-hectarea/">hectáreas</a></td></tr>
+          <tr><td><b>${num(fieldsSoccer)}</b></td><td><a href="/hectarea-campo-de-futbol/">campos de fútbol</a> (105 × 68 m)</td></tr>
+          <tr><td><b>${num(place.km2 * 1e6 / ACRE_M2)}</b></td><td><a href="/cuanto-es-un-acre/">acres</a></td></tr>
+          <tr><td><b>${lenText(sideKm)}</b></td><td>de lado, como un cuadrado</td></tr>
+          <tr><td><b>${lenText(radiusKm)}</b></td><td>de radio, como un círculo</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Comparación con otros lugares</h2>
+      <ul class="examples-list">
+${comparisons.join('\n')}
+      </ul>
+      <p>
+        Fuente de la superficie: <a href="${place.src}" rel="noopener">${new URL(place.src).hostname.replace(/^www\./, '')}</a>.
+        Más lugares dibujados a escala en <a href="${hub.path}">el tamaño real de los países</a>; para
+        medir una finca o un barrio, <a href="${measurePath('es')}">dibújalo tú en el mapa</a>.
+      </p>` : `      <p>
+        <b>${capFirst(L.fact)}</b> To picture it, the map above draws a circle of exactly that area
+        over ${over.name}. Drag it to your own city, or see it over ${others.join(', ')} or ${realHere}.
+      </p>${polarEn}
+
+      <h2>${escapeHtml(Name)} in other units</h2>
+      <table class="equiv-table">
+        <thead><tr><th>${escapeHtml(Name)} is</th><th>Unit</th></tr></thead>
+        <tbody>
+          <tr><td><b>${(() => { const mi = place.mi2 || place.km2 / SQMI_KM2; return mi >= 1e6 ? bigNum(mi, 'en') : fmt(mi, mi < 10 ? 2 : mi < 100 ? 1 : 0, 'en'); })()}</b></td><td>square miles</td></tr>
+          <tr><td><b>${kmText}</b></td><td>square kilometres</td></tr>
+          <tr><td><b>${num(place.acres || place.km2 * 1e6 / ACRE_M2)}</b></td><td><a href="/en/how-big-is-an-acre/">acres</a></td></tr>
+          <tr><td><b>${num(ha)}</b></td><td><a href="/en/1-hectare/">hectares</a></td></tr>
+          <tr><td><b>${num(fieldsUs)}</b></td><td><a href="/en/how-big-is-a-football-field/">American football fields</a></td></tr>
+          <tr><td><b>${lenText(sideKm)}</b></td><td>on each side, as a square</td></tr>
+          <tr><td><b>${lenText(radiusKm)}</b></td><td>radius, as a circle</td></tr>
+        </tbody>
+      </table>
+
+      <h2>${escapeHtml(Name)} compared with other places</h2>
+      <ul class="examples-list">
+${comparisons.join('\n')}
+      </ul>
+      <p>
+        Source for the area: <a href="${place.src}" rel="noopener">${new URL(place.src).hostname.replace(/^www\./, '')}</a>.
+        More places drawn to scale in <a href="${hub.path}">the true size of countries</a>; to measure a
+        plot or a neighbourhood, <a href="${measurePath('en')}">draw it on the map yourself</a>.
+      </p>`;
+  const plainComparisons = comparisons.slice(0, 2).map(c => c.replace(/<[^>]+>/g, '').replace(/^\s+/, '').replace(/\.$/, ''));
+  const faqs = es ? [
+    { q: `¿Cuánto mide ${short}?`, a: `${capFirst(L.fact)}` },
+    { q: `¿Cuántas hectáreas tiene ${short}?`, a: `${capFirst(short)} tiene ${numOf(ha, 'hectáreas')}, que son ${kmText} o unos ${numOf(fieldsSoccer, 'campos de fútbol')} de 105 × 68 metros.` },
+    { q: `¿Cómo de grande es ${short} en comparación con otros sitios?`, a: plainComparisons.length ? `${plainComparisons.join('; ')}.` : `${Name} mide ${kmText}.` },
+    { q: `¿Cómo veo ${short} sobre mi ciudad?`, a: `Arrastra el mapa de esta página hasta tu ciudad: el círculo tiene exactamente la superficie de ${name} y conserva su tamaño real allí donde lo pongas.` },
+  ] : [
+    { q: `How big is ${short}?`, a: `${capFirst(L.fact)}` },
+    { q: L.unit === 'acre' ? `How many acres is ${name}?` : `How many square miles is ${name}?`, a: L.unit === 'acre'
+      ? `${Name} is ${amountText}, which is ${kmText} or about ${num(fieldsUs)} American football fields.`
+      : `${Name} is ${amountText} (${kmText}), or ${num(place.km2 * 1e6 / ACRE_M2)} acres.` },
+    { q: `How big is ${name} compared with other places?`, a: plainComparisons.length ? `${plainComparisons.join('; ')}.` : `${Name} is ${kmText}.` },
+    { q: `How do I see ${name} over my city?`, a: `Drag the map on this page to your city: the circle has exactly the area of ${name}, and it keeps its true size wherever you put it.` },
+  ];
+  const alternates = place.es && place.en ? { es: placePath(place, 'es'), en: placePath(place, 'en') } : null;
+  const unitAmount = L.unit === 'ha' ? '' : ` var PRESET_UNIT = '${L.unit}'; var PRESET_AMOUNT = ${amount};`;
+  return {
+    key: `place-${place.id}`, lang, section: 'lugares', ha, unit: L.unit,
+    landingPath: placePath(place, lang), slug: L.slug,
+    alternates, otherLangHref: PLACES_HUB[es ? 'en' : 'es'].path,
+    crumbParent: { name: hub.label, url: BASE_URL + hub.path },
+    title: es
+      ? `¿Cuánto mide ${short}? ${capFirst(amountText)}, a escala sobre tu ciudad | Hectareómetro`
+      : `How big is ${short}? ${capFirst(amountText)}, drawn over your city | Hectareometer`,
+    description: es
+      ? `${capFirst(L.fact)} Compárala con tu ciudad: un círculo de la misma superficie, a escala sobre el mapa.`
+      : `${capFirst(L.fact)} See ${name} drawn to scale over your own city, over ${over.name} or anywhere else.`,
+    h1: es ? `${capFirst(short)} mide ${amountText}` : `${capFirst(short)} is ${amountText}`,
+    h1Html: es ? `${escapeHtml(capFirst(short))} mide <span class="u">${escapeHtml(amountText)}</span>` : `${escapeHtml(capFirst(short))} is <span class="u">${escapeHtml(amountText)}</span>`,
+    sub: es
+      ? `Como un círculo, tendría ${lenText(radiusKm)} de radio. Arrastra el mapa hasta tu ciudad para verlo a escala.`
+      : `Drawn as a circle it would have a radius of ${lenText(radiusKm)}. Drag the map to your city to see it to scale.`,
+    intro, faqs,
+    question: faqs[0].q, answer: faqs[0].a,
+    linkLabel: capFirst(short),
+    ladderOverride: es ? undefined : placeLadderEn(place),
+    ladderName: capFirst(short),
+    relatedHeading: es ? 'Más lugares dibujados a escala' : 'More places drawn to scale',
+    relatedHtml: placeRelatedHtml(place, lang),
+    ogSub: es ? `${kmText} · ${numOf(ha, 'hectáreas')} · a escala sobre ${over.name}` : `${kmText} · ${num(place.km2 * 1e6 / ACRE_M2)} acres · drawn over ${over.name}`,
+    presetExtra: `${unitAmount} var PRESET_ZOOM = ${zoom}; var PRESET_LAT = ${over.lat}; var PRESET_LON = ${over.lon};`,
+  };
+}
+
+// The hubs: «the true size of countries», the classic Mercator lesson told
+// with our circle. Preset: Greenland's area drawn over Greenland, which looks
+// as huge as Greenland on the map; drag it to Africa and it shrinks.
+// Africa ≈ 30,37 million km² (https://en.wikipedia.org/wiki/Africa), 14 times
+// Greenland.
+function placesHubPage(lang) {
+  const es = lang === 'es';
+  const hub = PLACES_HUB[lang];
+  const greenland = PLACES.find(p => p.id === 'greenland');
+  const toolGreenlandAfrica = placeToolUrl(greenland, lang, 2, 20);
+  const kindLabels = es
+    ? { country: 'Países', state: 'Estados de EE. UU.', city: 'Ciudades', island: 'Islas', park: 'Parques', nature: 'Naturaleza', resort: 'Parques temáticos' }
+    : { country: 'Countries', state: 'US states', city: 'Cities', island: 'Islands', park: 'Parks', nature: 'Nature', resort: 'Theme parks' };
+  const order = ['country', 'state', 'island', 'city', 'nature', 'park', 'resort'];
+  const groups = order.map(kind => {
+    const list = placesFor(lang).filter(p => p.kind === kind).sort((a, b) => b.km2 - a.km2);
+    if (!list.length) return '';
+    const rows = list.map(p => {
+      const [, amountText] = placeAmount(p, lang);
+      return `          <tr><td><a href="${placePath(p, lang)}">${escapeHtml(capFirst(p[lang].short || p[lang].name))}</a></td><td>${escapeHtml(amountText)}</td><td><a href="${placeToolUrl(p, lang, PLACE_CITIES[lang][0].lat, PLACE_CITIES[lang][0].lon)}">${es ? 'sobre Madrid' : 'over New York'}</a></td></tr>`;
+    }).join('\n');
+    return `      <h2>${kindLabels[kind]}</h2>
+      <table class="equiv-table">
+        <thead><tr><th>${es ? 'Lugar' : 'Place'}</th><th>${es ? 'Superficie' : 'Area'}</th><th>${es ? 'Verlo' : 'See it'}</th></tr></thead>
+        <tbody>
+${rows}
+        </tbody>
+      </table>`;
+  }).filter(Boolean).join('\n\n');
+  const refRows = PLACE_REFS.filter(r => r[lang] && r.km2 >= 20000).sort((a, b) => b.km2 - a.km2).map(r => {
+    const c = PLACE_CITIES[lang][0];
+    const z = zoomForHaAt(r.km2 * 100, c.lat);
+    const ha = Math.round(r.km2 * 100);
+    return `          <tr><td>${escapeHtml(capFirst(r[lang]))}</td><td>${fmt(r.km2, 0, lang)} km²</td><td><a href="${homePath(lang)}?ha=${ha}&amp;lat=${c.lat}&amp;lon=${c.lon}&amp;z=${z}">${es ? 'sobre Madrid' : 'over New York'}</a></td></tr>`;
+  }).join('\n');
+  const intro = es ? `      <p>
+        <b>Los mapas mienten sobre el tamaño de los países.</b> El mapa que usamos todos, el de
+        Mercator, estira lo que está cerca de los polos: en él Groenlandia parece tan grande como
+        África, cuando África es <b>14 veces mayor</b> (30,4 frente a 2,2 millones de km²). Aquí lo
+        arreglamos con un círculo: cada lugar se dibuja con su superficie real sobre la esfera, y la
+        conserva allí donde lo arrastres.
+      </p>
+      <p>
+        El círculo de arriba tiene exactamente la superficie de <a href="${placePath(greenland, 'es')}">Groenlandia</a>
+        y está sobre Groenlandia. Allí ya parece más pequeño que la isla, porque el mapa infla todavía
+        más el norte de Groenlandia, cerca del polo. <b>Arrástralo hacia el ecuador</b> y verás cómo
+        sigue encogiendo, o salta directamente a
+        <a href="${toolGreenlandAfrica}">Groenlandia sobre África</a>. Cada lugar de la lista tiene su
+        página con la cifra, su fuente y comparaciones, y puedes dibujarlo sobre tu ciudad.
+      </p>
+
+${groups}
+
+      <h2>Más países para comparar</h2>
+      <table class="equiv-table">
+        <thead><tr><th>País</th><th>Superficie</th><th>Verlo</th></tr></thead>
+        <tbody>
+${refRows}
+        </tbody>
+      </table>
+      <p>
+        ¿Quieres comparar dos sitios cualesquiera? Escribe la superficie en el
+        <a href="/">Hectareómetro</a>, en hectáreas o en km², y arrastra el círculo donde quieras.
+      </p>` : `      <p>
+        <b>Maps lie about the size of countries.</b> The map we all use, Mercator's, stretches
+        everything near the poles: on it Greenland looks as big as Africa, when Africa is
+        <b>14 times bigger</b> (11.7 against 0.8 million square miles). Here we fix that with a
+        circle: each place is drawn with its true area on the globe, and it keeps it wherever you drag it.
+      </p>
+      <p>
+        The circle above has exactly the area of <a href="${placePath(greenland, 'en')}">Greenland</a> and
+        sits over Greenland. Even there it looks smaller than the island, because the map inflates
+        Greenland's far north, close to the pole, even more. <b>Drag it towards the equator</b> and
+        watch it keep shrinking, or jump straight to
+        <a href="${toolGreenlandAfrica}">Greenland over Africa</a>. Every place in the list has its own
+        page with the figure, its source and comparisons, and you can draw it over your city.
+      </p>
+
+${groups}
+
+      <h2>More countries to compare</h2>
+      <table class="equiv-table">
+        <thead><tr><th>Country</th><th>Area</th><th>See it</th></tr></thead>
+        <tbody>
+${refRows}
+        </tbody>
+      </table>
+      <p>
+        Want to compare any two places? Type the area into the <a href="/en/">Hectareometer</a>, in
+        acres, square miles or km², and drag the circle wherever you like.
+      </p>`;
+  const faqs = es ? [
+    { q: '¿Por qué los países parecen más grandes cerca de los polos?', a: 'Porque casi todos los mapas usan la proyección de Mercator, que estira los paralelos para conservar las formas y, a cambio, exagera la superficie cuanto más lejos del ecuador está un país. Groenlandia o Rusia parecen mucho mayores de lo que son.' },
+    { q: '¿Cuánto mide de verdad Groenlandia?', a: 'Groenlandia mide 2.166.086 km². África mide unos 30,4 millones, así que es 14 veces mayor, aunque en el mapa de Mercator parezcan del mismo tamaño.' },
+    { q: '¿El círculo conserva su tamaño al moverlo?', a: 'Sí. El círculo se dibuja sobre la esfera terrestre con la superficie exacta del lugar, así que mide lo mismo allí donde lo pongas, aunque en pantalla parezca mayor cerca de los polos.' },
+    { q: '¿Cómo comparo el tamaño de dos países?', a: 'Abre la página de uno de ellos y arrastra el círculo hasta el otro, o escribe su superficie en km² en el Hectareómetro y muévelo donde quieras.' },
+  ] : [
+    { q: 'Why do countries near the poles look bigger on maps?', a: 'Because most maps use the Mercator projection, which stretches the map to keep shapes right and, in exchange, inflates areas the further a country is from the equator. Greenland and Russia look far bigger than they are.' },
+    { q: 'How big is Greenland really?', a: 'Greenland covers 836,330 square miles (2,166,086 km²). Africa covers about 11.7 million square miles, so it is 14 times bigger, even though they look about the same size on a Mercator map.' },
+    { q: 'Does the circle keep its size when I move it?', a: 'Yes. The circle is drawn on the globe with the exact area of the place, so it measures the same wherever you put it, even if it looks bigger on screen near the poles.' },
+    { q: 'How do I compare the size of two countries?', a: 'Open the page of one of them and drag the circle over the other, or type its area into the Hectareometer in square miles or km² and move it wherever you like.' },
+  ];
+  const [amount] = placeAmount(greenland, lang);
+  return {
+    key: `places-hub`, lang, section: 'lugares', ha: greenland.km2 * 100, unit: greenland[lang].unit,
+    landingPath: hub.path, slug: hub.slug,
+    alternates: { es: PLACES_HUB.es.path, en: PLACES_HUB.en.path },
+    title: es
+      ? 'El tamaño real de los países: compáralos dibujados sobre tu ciudad | Hectareómetro'
+      : 'True size of countries: compare them drawn over your own city | Hectareometer',
+    description: es
+      ? 'Los mapas exageran los países cercanos a los polos: Groenlandia parece tan grande como África, que es 14 veces mayor. Dibuja el tamaño real de países, islas, ciudades y parques sobre tu ciudad.'
+      : 'Maps inflate countries near the poles: Greenland looks as big as Africa, which is 14 times bigger. Draw the true size of countries, states, cities and parks over your own city.',
+    h1: es ? 'El tamaño real de los países, dibujado sobre tu ciudad' : 'The true size of countries, drawn over your city',
+    sub: es
+      ? 'Cada lugar con su superficie real, como un círculo que no se deforma. Arrástralo hacia el ecuador y mira cómo encoge Groenlandia.'
+      : 'Every place with its true area, as a circle that never stretches. Drag it towards the equator and watch Greenland shrink.',
+    intro, faqs,
+    question: faqs[0].q, answer: faqs[0].a,
+    linkLabel: hub.label,
+    ladderOverride: '',
+    relatedHeading: es ? 'Lugares dibujados a escala' : 'Places drawn to scale',
+    relatedHtml: placesFor(lang).map(p => `        <li><a href="${placePath(p, lang)}">${escapeHtml(capFirst(p[lang].short || p[lang].name))}</a></li>`).join('\n'),
+    ogSub: es ? 'Groenlandia sobre Groenlandia: arrástrala al ecuador y encoge' : 'Greenland over Greenland: drag it to the equator and it shrinks',
+    presetExtra: ` var PRESET_UNIT = '${greenland[lang].unit}'; var PRESET_AMOUNT = ${amount}; var PRESET_ZOOM = 2; var PRESET_LAT = ${greenland.lat}; var PRESET_LON = ${greenland.lon};`,
+  };
+}
+
+const PLACE_PAGES = []
+  .concat(...LANGS.map(lang => placesFor(lang).map(p => placePage(p, lang))))
+  .concat(LANGS.map(placesHubPage));
+
+
+// ---- wildfires today (/incendios-forestales-hoy/, /en/wildfires-today/) -----
+//
+// Phase 3 of the strategy of 2026-12-02: every fire drawn as a circle of its
+// burnt area at its own location, plus a free embed code for newsrooms (the
+// cheapest way for this domain to earn links). Data: data/fires.json, a daily
+// snapshot written by build/fires.js (EFFIS for Europe, NIFC for the US) and
+// committed by .github/workflows/fires.yml, which then regenerates the site.
+// The copy only states what the data says; no og:image (it would go stale).
+const FIRES_DATA_PATH = path.join(ROOT, 'data', 'fires.json');
+const FIRES_PATHS = { es: '/incendios-forestales-hoy/', en: '/en/wildfires-today/' };
+const COUNTRY_NAMES = {
+  es: { ES: 'España', PT: 'Portugal', FR: 'Francia', IT: 'Italia', GR: 'Grecia', HR: 'Croacia', CY: 'Chipre', AL: 'Albania', MK: 'Macedonia del Norte', BG: 'Bulgaria', RO: 'Rumanía', TR: 'Turquía', DZ: 'Argelia', TN: 'Túnez', MA: 'Marruecos', UA: 'Ucrania', ME: 'Montenegro', BA: 'Bosnia y Herzegovina', RS: 'Serbia', SY: 'Siria', LB: 'Líbano', IL: 'Israel', DE: 'Alemania', UK: 'Reino Unido', GB: 'Reino Unido', IE: 'Irlanda', SE: 'Suecia', FI: 'Finlandia', NO: 'Noruega', PL: 'Polonia', HU: 'Hungría', AT: 'Austria', SI: 'Eslovenia', SK: 'Eslovaquia', CZ: 'Chequia', LV: 'Letonia', LT: 'Lituania', EE: 'Estonia', XK: 'Kosovo', GE: 'Georgia', AM: 'Armenia', AZ: 'Azerbaiyán', LY: 'Libia', EG: 'Egipto', JO: 'Jordania', IQ: 'Irak', IR: 'Irán', RU: 'Rusia', US: 'Estados Unidos' },
+  en: { ES: 'Spain', PT: 'Portugal', FR: 'France', IT: 'Italy', GR: 'Greece', HR: 'Croatia', CY: 'Cyprus', AL: 'Albania', MK: 'North Macedonia', BG: 'Bulgaria', RO: 'Romania', TR: 'Turkey', DZ: 'Algeria', TN: 'Tunisia', MA: 'Morocco', UA: 'Ukraine', ME: 'Montenegro', BA: 'Bosnia and Herzegovina', RS: 'Serbia', SY: 'Syria', LB: 'Lebanon', IL: 'Israel', DE: 'Germany', UK: 'United Kingdom', GB: 'United Kingdom', IE: 'Ireland', SE: 'Sweden', FI: 'Finland', NO: 'Norway', PL: 'Poland', HU: 'Hungary', AT: 'Austria', SI: 'Slovenia', SK: 'Slovakia', CZ: 'Czechia', LV: 'Latvia', LT: 'Lithuania', EE: 'Estonia', XK: 'Kosovo', GE: 'Georgia', AM: 'Armenia', AZ: 'Azerbaijan', LY: 'Libya', EG: 'Egypt', JO: 'Jordan', IQ: 'Iraq', IR: 'Iran', RU: 'Russia', US: 'United States' },
+};
+
+function loadFires() {
+  try {
+    return JSON.parse(fs.readFileSync(FIRES_DATA_PATH, 'utf8'));
+  } catch (e) {
+    return { fetchedAt: null, year: new Date().getUTCFullYear(), es: { recent: [], top: [] }, eu: { top: [] }, us: { active: [], top: [] } };
+  }
+}
+
+function fireWhere(f, lang, withCountry) {
+  const country = (COUNTRY_NAMES[lang][f.cc] || f.country || '');
+  const parts = [f.name, f.place && f.place !== f.name ? f.place : ''].filter(Boolean);
+  if (withCountry || !parts.length) parts.push(country);
+  return parts.join(', ');
+}
+
+function fireRows(list, lang, opts = {}) {
+  const es = lang === 'es';
+  const home = homePath(lang);
+  return list.map(f => {
+    const z = zoomForHaAt(f.ha, f.lat);
+    const where = fireWhere(f, lang, opts.withCountry);
+    const fields = f.ha * 1e4 / (opts.usFields ? US_FIELD_FT2 * FT2_M2 : FOOTBALL_FIELD_M2);
+    const fieldsTxt = fields < 10 ? fmt(fields, 1, lang) : fmt(Math.round(fields), 0, lang);
+    const size = f.acres && !es
+      ? `<b>${fmt(f.acres, 0, 'en')} acres</b><br><small>${fmt(f.ha, 0, 'en')} ha · ≈ ${fieldsTxt} ${opts.usFields ? 'American football fields' : 'football pitches'}</small>`
+      : `<b>${fmt(f.ha, 0, lang)} ha</b><br><small>≈ ${fieldsTxt} ${es ? 'campos de fútbol' : 'football pitches'}${f.acres ? ` · ${fmt(f.acres, 0, lang)} acres` : ''}</small>`;
+    const contained = f.contained !== undefined && f.contained !== null ? `<br><small>${f.contained} % ${es ? 'controlado' : 'contained'}</small>`.replace(' %', es ? ' %' : '%') : '';
+    const mapHref = f.acres && !es
+      ? `${home}?a=${f.acres}&amp;u=acre&amp;lat=${f.lat}&amp;lon=${f.lon}&amp;z=${z}`
+      : `${home}?ha=${f.ha}&amp;lat=${f.lat}&amp;lon=${f.lon}&amp;z=${z}`;
+    const title = es ? `Incendio de ${where}: ${fmt(f.ha, 0, 'es')} ha` : `${where} fire: ${f.acres ? fmt(f.acres, 0, 'en') + ' acres' : fmt(f.ha, 0, 'en') + ' ha'}`;
+    const embed = `<iframe src="https://hectareometro.com/iframe.html?ha=${f.ha}&lat=${f.lat}&lon=${f.lon}&z=${z}&w=600&h=400" width="600" height="400" frameborder="0" loading="lazy" title="${title}"></iframe>\n<p style="font:13px sans-serif">${es ? 'Superficie quemada dibujada a escala por' : 'Burnt area drawn to scale by'} <a href="${BASE_URL}${FIRES_PATHS[lang]}">${es ? 'Hectareómetro' : 'Hectareometer'}</a>. ${es ? 'Datos' : 'Data'}: ${f.cc === 'US' ? 'NIFC' : 'EFFIS (Copernicus)'}.</p>`;
+    return `          <tr><td>${f.date ? formatArticleDate(f.date, lang) : ''}</td><td><b>${escapeHtml(where)}</b>${contained}</td><td>${size}</td><td><a href="${mapHref}">${es ? 'Ver en el mapa' : 'See it on the map'}</a><details class="fire-embed"><summary>${es ? 'Insertar' : 'Embed'}</summary><textarea readonly rows="4" aria-label="${es ? 'Código para insertar' : 'Embed code'}">${escapeHtml(embed)}</textarea></details></td></tr>`;
+  }).join('\n');
+}
+
+function fireTable(list, lang, empty, opts) {
+  if (!list || !list.length) return `      <p><i>${empty}</i></p>`;
+  const es = lang === 'es';
+  return `      <div class="fires-wrap"><table class="equiv-table equiv-table-wide fires-table">
+        <thead><tr><th>${es ? 'Fecha' : 'Date'}</th><th>${es ? 'Dónde' : 'Where'}</th><th>${es ? 'Superficie quemada' : 'Burnt area'}</th><th>${es ? 'Mapa' : 'Map'}</th></tr></thead>
+        <tbody>
+${fireRows(list, lang, opts)}
+        </tbody>
+      </table></div>`;
+}
+
+function firesPage(lang) {
+  const es = lang === 'es';
+  const d = loadFires();
+  const year = d.year;
+  const updated = d.fetchedAt ? formatArticleDate(d.fetchedAt.slice(0, 10), lang) : (es ? 'pendiente' : 'pending');
+  const esRecent = d.es.recent || [];
+  const esTop = d.es.top || [];
+  const euTop = d.eu.top || [];
+  const usActive = d.us.active || [];
+  const usTop = d.us.top || [];
+  // The map opens on the biggest fire that matters most to this reader.
+  const hero = es
+    ? ([...esRecent].sort((a, b) => b.ha - a.ha).find(f => f.ha >= 100) || esTop[0])
+    : ([...usActive].sort((a, b) => b.ha - a.ha)[0] || usTop[0]);
+  const heroHa = hero ? hero.ha : 1000;
+  const heroWhere = hero ? fireWhere(hero, lang, !es && hero.cc !== 'US') : '';
+  const biggestRecent = [...esRecent].sort((a, b) => b.ha - a.ha)[0];
+  const articleLink = es ? '<a href="/hectareas-quemadas-incendios-espana/">lo que arde cada año en España</a>' : '';
+  const intro = es ? `      <p>
+        <b>Datos actualizados el ${updated}.</b> Aquí tienes los incendios forestales detectados por
+        satélite en España en los últimos 30 días y los mayores de ${year}, cada uno con su superficie
+        quemada dibujada a escala en el lugar donde ardió. El mapa de arriba muestra
+        ${hero ? `el de <b>${escapeHtml(heroWhere)}</b>, con ${fmt(heroHa, 0, 'es')} hectáreas` : 'un incendio de mil hectáreas'}:
+        arrástralo hasta tu ciudad para hacerte una idea de lo que supone.
+      </p>
+
+      <h2>Últimos incendios detectados en España</h2>
+      <p>Incendios de más de 10 hectáreas en los últimos 30 días, del más reciente al más antiguo.</p>
+${fireTable(esRecent, 'es', 'En los últimos 30 días no se ha detectado ningún incendio de más de 10 hectáreas en España.')}
+
+      <h2>Los mayores incendios de ${year} en España</h2>
+${fireTable(esTop, 'es', `Todavía no hay datos de ${year}.`)}
+      <p>Para ver la serie de años anteriores, lee ${articleLink}.</p>
+
+      <h2>Los mayores incendios de ${year} fuera de España</h2>
+      <p>En el resto de Europa, Oriente Medio y el norte de África, según el mismo sistema europeo.</p>
+${fireTable(euTop, 'es', `Todavía no hay datos de ${year}.`, { withCountry: true })}
+
+      <h2>Estados Unidos, ahora</h2>
+      <p>Incendios activos de más de 100 acres (40 hectáreas) que aún no están controlados del todo.</p>
+${fireTable(usActive, 'es', 'Ahora mismo no hay ningún incendio activo de más de 100 acres en Estados Unidos.')}
+
+      <h2>Para periodistas: inserta el mapa de un incendio</h2>
+      <p>
+        Cada incendio de las tablas tiene un botón <b>Insertar</b> con el código para poner su mapa en
+        una noticia: el círculo con la superficie quemada sobre el lugar del incendio, que tus lectores
+        pueden arrastrar hasta su ciudad. Es gratis y no hace falta pedir permiso; solo te pedimos que
+        mantengas el enlace que acompaña al mapa. Si prefieres una cifra concreta, escríbela en el
+        <a href="/">Hectareómetro</a> y usa «Compartir o insertar».
+      </p>
+
+      <h2>De dónde salen los datos</h2>
+      <p>
+        Los incendios de Europa salen del <b>Sistema Europeo de Información sobre Incendios Forestales
+        (EFFIS)</b>, del programa Copernicus de la Unión Europea, que cartografía desde satélite la
+        superficie quemada de cada incendio en Europa, Oriente Medio y el norte de África. Sus cifras son
+        provisionales: pueden cambiar en los días siguientes y no siempre coinciden con las oficiales de
+        cada comunidad autónoma, que se miden sobre el terreno. Los de Estados Unidos salen del
+        <b>Centro Nacional Interagencias de Incendios (NIFC)</b>, que publica la superficie de cada
+        incendio en acres y su porcentaje de contención. Esta página se actualiza una vez al día.
+      </p>` : `      <p>
+        <b>Data updated on ${updated}.</b> These are the wildfires burning in the United States right
+        now and the largest of ${year} in the US and in Europe, each with its burnt area drawn to scale
+        where it burned. The map above shows
+        ${hero ? `the <b>${escapeHtml(heroWhere)}</b> fire, at ${hero.acres ? fmt(hero.acres, 0, 'en') + ' acres' : fmt(heroHa, 0, 'en') + ' hectares'}` : 'a 1,000-hectare fire'}:
+        drag it to your own city to get a feel for its size.
+      </p>
+
+      <h2>Active wildfires in the US right now</h2>
+      <p>Wildfires over 100 acres that are not fully contained yet, largest first.</p>
+${fireTable(usActive, 'en', 'There are no active wildfires over 100 acres in the United States right now.', { usFields: true })}
+
+      <h2>The largest US wildfires of ${year}</h2>
+${fireTable(usTop, 'en', `No data for ${year} yet.`, { usFields: true })}
+
+      <h2>The largest wildfires of ${year} in Europe</h2>
+      <p>Mapped by satellite across Europe, the Middle East and North Africa.</p>
+${fireTable(esTop.slice(0, 3).concat(euTop).sort((a, b) => b.ha - a.ha).slice(0, 10), 'en', `No data for ${year} yet.`, { withCountry: true })}
+
+      <h2>For journalists: embed the map of a fire</h2>
+      <p>
+        Every fire in the tables has an <b>Embed</b> button with the code to put its map in a story: a
+        circle with the burnt area over the place where it burned, which your readers can drag to their
+        own town. It is free and needs no permission; we only ask you to keep the link that comes with
+        the map. For any other figure, type it into the <a href="/en/">Hectareometer</a> and use
+        "Share or embed".
+      </p>
+
+      <h2>Where the data comes from</h2>
+      <p>
+        US fires come from the <b>National Interagency Fire Center (NIFC)</b>, which publishes each
+        incident with its size in acres, its containment and its point of origin. European fires come
+        from the <b>European Forest Fire Information System (EFFIS)</b>, part of the EU's Copernicus
+        programme, which maps the burnt area of each fire from satellite. Both are provisional and can
+        change in the following days. This page is updated once a day.
+      </p>`;
+  const faqs = es ? [
+    { q: '¿Cuántos incendios forestales hay hoy en España?', a: esRecent.length
+      ? `En los últimos 30 días el satélite ha detectado ${esRecent.length} ${esRecent.length === 1 ? 'incendio' : 'incendios'} de más de 10 hectáreas en España; el mayor, el de ${fireWhere(biggestRecent, 'es')}, con ${fmt(biggestRecent.ha, 0, 'es')} hectáreas. La lista se actualiza cada día con los datos de EFFIS.`
+      : 'En los últimos 30 días no se ha detectado ningún incendio de más de 10 hectáreas en España. La lista se actualiza cada día con los datos de EFFIS.' },
+    { q: `¿Cuál ha sido el mayor incendio de ${year} en España?`, a: esTop.length
+      ? `Según la cartografía por satélite de EFFIS, el de ${fireWhere(esTop[0], 'es')}, que empezó el ${formatArticleDate(esTop[0].date, 'es')} y quemó ${fmt(esTop[0].ha, 0, 'es')} hectáreas, unos ${fmt(Math.round(esTop[0].ha * 1e4 / FOOTBALL_FIELD_M2), 0, 'es')} campos de fútbol.`
+      : `Todavía no hay datos de ${year}.` },
+    { q: '¿De dónde salen los datos de los incendios?', a: 'De EFFIS, el sistema europeo de información sobre incendios del programa Copernicus, que mide desde satélite la superficie quemada; y, para Estados Unidos, del NIFC. Son cifras provisionales y pueden no coincidir con las oficiales de cada comunidad autónoma.' },
+    { q: '¿Puedo insertar el mapa de un incendio en mi web?', a: 'Sí. Cada incendio tiene un botón Insertar con el código del mapa. Es gratis y no hace falta pedir permiso; solo pedimos mantener el enlace que lo acompaña.' },
+    { q: '¿Por qué un círculo y no la forma del incendio?', a: 'Porque el objetivo es entender su tamaño: el círculo tiene exactamente la superficie quemada y se puede arrastrar hasta tu ciudad para compararla con algo que conoces.' },
+  ] : [
+    { q: 'How many wildfires are burning in the US right now?', a: usActive.length
+      ? `${usActive.length} ${usActive.length === 1 ? 'wildfire' : 'wildfires'} over 100 acres ${usActive.length === 1 ? 'is' : 'are'} not fully contained yet, according to NIFC; the largest is ${fireWhere(usActive[0], 'en')}, at ${fmt(usActive[0].acres, 0, 'en')} acres. The list is updated every day.`
+      : 'No wildfire over 100 acres is active in the United States right now, according to NIFC. The list is updated every day.' },
+    { q: `What was the largest US wildfire of ${year}?`, a: usTop.length
+      ? `According to NIFC, ${fireWhere(usTop[0], 'en')}, discovered on ${formatArticleDate(usTop[0].date, 'en')}, at ${fmt(usTop[0].acres, 0, 'en')} acres (${fmt(usTop[0].ha, 0, 'en')} hectares).`
+      : `No data for ${year} yet.` },
+    { q: 'Where does the wildfire data come from?', a: 'US fires come from the National Interagency Fire Center (NIFC) and European fires from EFFIS, the EU Copernicus fire information system, which maps burnt areas from satellite. Both figures are provisional.' },
+    { q: 'Can I embed the map of a fire on my website?', a: 'Yes. Every fire has an Embed button with the code for its map. It is free and needs no permission; we only ask you to keep the link that comes with it.' },
+    { q: 'Why a circle instead of the shape of the fire?', a: 'Because the point is to understand its size: the circle has exactly the burnt area, and you can drag it to your own city to compare it with a place you know.' },
+  ];
+  const other = es ? 'en' : 'es';
+  const unitAcre = !es && hero && hero.acres;
+  return {
+    key: 'fires', lang, section: 'incendios', ha: heroHa, unit: unitAcre ? 'acre' : 'ha', noOg: true,
+    landingPath: FIRES_PATHS[lang], slug: es ? 'incendios-forestales-hoy' : 'wildfires-today',
+    alternates: { es: FIRES_PATHS.es, en: FIRES_PATHS.en },
+    title: es
+      ? 'Incendios forestales hoy en España: cada incendio, dibujado en el mapa | Hectareómetro'
+      : 'Wildfires today: how big is each fire, drawn on a map | Hectareometer',
+    description: es
+      ? `Los incendios forestales detectados por satélite en España en los últimos 30 días y los mayores de ${year}, con la superficie quemada dibujada a escala. Datos de EFFIS, actualizados cada día.`
+      : `Active US wildfires and the largest of ${year} in the US and Europe, each with its burnt area drawn to scale on a map. NIFC and EFFIS data, updated daily.`,
+    h1: es ? 'Incendios forestales hoy: cada incendio, dibujado a escala' : 'Wildfires today: how big is each fire',
+    sub: es
+      ? `La superficie quemada de cada incendio, sobre el mapa y en hectáreas. Actualizado el ${updated}.`
+      : `The burnt area of each fire, on the map and in acres. Updated on ${updated}.`,
+    intro, faqs,
+    question: faqs[0].q, answer: faqs[0].a,
+    linkLabel: es ? 'Incendios forestales hoy' : 'Wildfires today',
+    ladderOverride: '',
+    relatedHeading: es ? 'Superficies quemadas para comparar' : 'Burnt areas to compare',
+    relatedHtml: (es
+      ? ['/hectareas-quemadas-incendios-espana/|Hectáreas quemadas por año en España', '/1000-hectareas/|1.000 hectáreas', '/10000-hectareas/|10.000 hectáreas', '/100000-hectareas/|100.000 hectáreas', `${PLACES_HUB.es.path}|${PLACES_HUB.es.label}`]
+      : ['/en/1000-hectares/|1,000 hectares', '/en/1000-acres/|1,000 acres', '/en/100000-hectares/|100,000 hectares', '/en/how-big-is-rhode-island/|How big is Rhode Island?', `${PLACES_HUB.en.path}|${PLACES_HUB.en.label}`])
+      .map(x => x.split('|')).map(([href, label]) => `        <li><a href="${href}">${escapeHtml(label)}</a></li>`).join('\n'),
+    presetExtra: `${unitAcre ? ` var PRESET_UNIT = 'acre'; var PRESET_AMOUNT = ${hero.acres};` : ''} var PRESET_ZOOM = ${hero ? zoomForHaAt(heroHa, hero.lat) : 12}; var PRESET_LAT = ${hero ? hero.lat : 40.4169}; var PRESET_LON = ${hero ? hero.lon : -3.7033};`,
+  };
+}
+
+const FIRE_PAGES = LANGS.map(firesPage);
+
+
+const ARTICLES = [burnedAreaArticle(), awsAragonArticle(), eclipseArticle(), solarPlantArticle(), areaUnitsArticle('es'), areaUnitsArticle('en'), acreArticle('es'), acreArticle('en'), fanegaArticle(), hectareOriginArticle('es'), hectareOriginArticle('en'), gta6MapArticle('es'), gta6MapArticle('en'), footballFieldArticle()];
 
 // ---- liters landing pages ------------------------------------------------
 
@@ -9673,7 +10843,7 @@ function footArticle(lang) {
       </p>`;
   return {
     section: 'distancias', lang: 'en', key: 'de-donde-viene-el-pie', ha: 0,
-    family: 'distancias', published: '2026-09-24', modified: '2026-09-24',
+    family: 'distancias', published: '2026-09-24', modified: '2026-12-02',
     slug: 'where-the-foot-comes-from',
     path: FOOT_ALTERNATES.en, alternates: FOOT_ALTERNATES,
     dist: 304.8, distUnit: 'm',
@@ -9688,7 +10858,7 @@ function footArticle(lang) {
       { q: 'How many metres is a foot?', a: 'A foot is exactly 0.3048 metres, or 30.48 centimetres. The other way round, a metre is 3.281 feet. The figure is exact by definition, from the International Yard and Pound Agreement of 1959.' },
       { q: 'Where does the foot come from as a unit?', a: 'From the human foot, like the cubit, the span and the pace. Greeks, Romans and every European kingdom used it, each with a different length: between 250 and 335 millimetres depending on the place. The Roman foot was about 296 mm and the Castilian one 278.6. The 304.8 mm foot we use today is the English one, frozen in metres in 1959.' },
       { q: 'Why does a foot have twelve inches?', a: 'Because the Romans divided the foot into twelve unciae — which is where the word inch comes from — as well as into the sixteen Greek digits, and that is the division England inherited. Twelve divides by 2, 3, 4 and 6; ten only by 2 and 5. To split a board into thirds without a calculator, twelve is the better number.' },
-      { q: 'How long is a real human foot?', a: 'About 15.3% of a person’s height on average. Someone 5 ft 9 in tall has a foot of about 26.8 centimetres, nearly four centimetres shorter than the unit. For your foot to measure exactly one foot you would have to be around 6 ft 6 in tall.' },
+      { q: 'How long is a real human foot?', a: 'About 15.3% of a person\'s height on average. Someone 5 ft 9 in tall has a foot of about 26.8 centimetres, nearly four centimetres shorter than the unit. For your foot to measure exactly one foot you would have to be around 6 ft 6 in tall.' },
       { q: 'How many metres is 6 feet?', a: 'Six feet is 1.8288 metres, one metre and 83 centimetres. It is the height Vitruvius considered perfect, because for him the foot was one sixth of the body, and it is the benchmark novels and films reach for when they say somebody is six foot.' },
       { q: 'Why does aviation measure altitude in feet?', a: 'Because civil aviation grew up in English-speaking countries and ICAO settled on the foot so that everyone uses the same unit. It stays for safety reasons: mixing metres and feet in the same sky causes separation errors between aircraft. China, Mongolia and North Korea still use metres; Russia switched to feet in November 2011.' },
       { q: 'Is the US foot the same as the British foot?', a: 'It is now. Until 1959 the British imperial foot was 0.3047997 m and the American survey foot 0.30480061 m, a difference of about two parts per million. Both were replaced by the international foot of 0.3048 m, although the United States kept the survey foot for land surveying until it was retired on 1 January 2023.' },
@@ -10581,7 +11751,9 @@ function breadcrumbTrail(page, canonical) {
   const ui = UI[lang];
   const items = [{ name: ui.siteName, url: BASE_URL + homePath(lang) }];
   const isArticle = !!page.path;
-  if (isArticle) {
+  if (page.crumbParent) {
+    items.push(page.crumbParent);
+  } else if (isArticle) {
     items.push({ name: ui.navArticles, url: BASE_URL + articlesHubPath(lang) });
   } else if (page.section === 'distancias') {
     items.push({ name: ui.navDistances, url: BASE_URL + distancesPath(lang) });
@@ -11380,7 +12552,25 @@ function render(page, template) {
   const isArticle = !!page.path;
   const other = page.lang === 'es' ? 'en' : 'es';
   let canonical, hreflang, langSwitch;
-  if (isArticle && page.alternates) {
+  if (page.landingPath) {
+    // Landings with a hand-picked URL (acres, places): no Article markup, no
+    // date; hreflang to their sibling when there is one, else own language.
+    canonical = BASE_URL + page.landingPath;
+    if (page.alternates) {
+      const xdef = page.alternates.es || page.alternates[page.lang];
+      hreflang = Object.keys(page.alternates)
+        .map(lg => `<link rel="alternate" hreflang="${lg}" href="${BASE_URL + page.alternates[lg]}">`)
+        .concat(`<link rel="alternate" hreflang="x-default" href="${BASE_URL + xdef}">`)
+        .join('\n');
+      langSwitch = `<a href="${page.alternates[other]}" hreflang="${other}">${UI[page.lang].switchLabel}</a>`;
+    } else {
+      hreflang = [
+        `<link rel="alternate" hreflang="${page.lang}" href="${canonical}">`,
+        `<link rel="alternate" hreflang="x-default" href="${canonical}">`,
+      ].join('\n');
+      langSwitch = `<a href="${page.otherLangHref || homePath(other)}" hreflang="${other}">${UI[page.lang].switchLabel}</a>`;
+    }
+  } else if (isArticle && page.alternates) {
     // Bilingual editorial article: hreflang points each language at its
     // translation (x-default = Spanish); the switch jumps to the sibling.
     canonical = BASE_URL + page.path;
@@ -11460,6 +12650,7 @@ function render(page, template) {
     MONEY_OBJ_HEADING: ui.moneyObjHeading,
     OVERLAY_PRE: ui.overlayPre,
     OVERLAY_POST: ui.overlayPost,
+    AREA_UNIT_SELECT: areaUnitSelectHtml(page.lang, page.unit || 'ha'),
     SHARE_CTA: ui.shareCta,
     SHARE_MORE: ui.shareMore,
     LABEL_LINK: ui.labelLink,
@@ -11468,13 +12659,13 @@ function render(page, template) {
     LABEL_HEIGHT: ui.labelHeight,
     H1: page.h1Html || escapeHtml(page.h1),
     HERO_SUB: escapeHtml(page.sub || page.description || ''),
-    LADDER: ladderHtml(page),
+    LADDER: page.ladderOverride !== undefined ? page.ladderOverride : ladderHtml(page),
     ...chromeFor(page.lang, sectionOf(page), langSwitch),
     ARTICLE_DATE: isArticle ? articleDateHtml(page) : '',
     INTRO: page.intro,
     FAQ_BLOCK: faqBlockHtml(page),
-    RELATED_HEADING: isLiters ? ui.relatedHeadingLiters : isKilos ? ui.relatedHeadingKilos : isMoney ? ui.relatedHeadingMoney : isDistances ? ui.relatedHeadingDistances : ui.relatedHeading,
-    RELATED_LINKS: isLiters ? relatedLiterLinks(page.lang, page.key)
+    RELATED_HEADING: page.relatedHeading ? page.relatedHeading : isLiters ? ui.relatedHeadingLiters : isKilos ? ui.relatedHeadingKilos : isMoney ? ui.relatedHeadingMoney : isDistances ? ui.relatedHeadingDistances : ui.relatedHeading,
+    RELATED_LINKS: page.relatedHtml ? page.relatedHtml : isLiters ? relatedLiterLinks(page.lang, page.key)
       : isKilos ? relatedKiloLinks(page.lang, page.key)
       : isMoney ? relatedMoneyLinks(page.lang, page.key, page.path)
       : isDistances ? relatedDistanceLinks(page.lang, page.path)
@@ -11598,6 +12789,12 @@ function gitDirtyFiles() {
   return GIT_DIRTY;
 }
 
+// Every landing that carries its own URL (landingPath): acre landings now,
+// place pages later. A function so lists defined further down are ready.
+function LANDINGS_WITH_PATH() {
+  return [].concat(ACRE_PAGES, PLACE_PAGES, FIRE_PAGES);
+}
+
 function writeSitemap() {
   const entries = [];
   const add = (urlPath, page) => entries.push({ urlPath, page });
@@ -11622,6 +12819,7 @@ function writeSitemap() {
   LITER_ARTICLES.forEach(page => add(page.path, page));
   DIST_ARTICLES.forEach(page => add(page.path, page));
   MONEY_ARTICLES.forEach(page => add(page.path, page));
+  LANDINGS_WITH_PATH().forEach(page => add(page.landingPath, page));
 
   const remembered = loadLastmodMemory();
   const memory = {};
@@ -11747,6 +12945,13 @@ function main() {
     manifest.push({ lang: page.lang, slug: page.slug, path: page.path, label: page.linkLabel, title: page.title });
     console.log(`generated ${page.path}`);
   });
+  LANDINGS_WITH_PATH().forEach(page => {
+    const dir = path.join(ROOT, page.landingPath.replace(/^\/+|\/+$/g, ''));
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), render(page));
+    manifest.push({ lang: page.lang, slug: page.slug, path: page.landingPath, label: page.linkLabel, title: page.title });
+    console.log(`generated ${page.landingPath}`);
+  });
   LANGS.forEach(lang => manifest.push(writeArticlesHub(lang)));
   LANGS.forEach(lang => manifest.push(writeVolumeConverter(lang)));
   LANGS.forEach(lang => manifest.push(writeAboutPage(lang)));
@@ -11761,4 +12966,4 @@ function ladderFor(lang, ha) {
   return ladderHtml({ lang, ha, key: String(ha) });
 }
 
-module.exports = { LANGS, KEYS, BASE_URL, pathFor, slugFor, buildPage, chromeFor, ladderFor, ogTargets, UI, ICONS, lensesBlockHtml, shareBlockHtml, headerHtml, footerHtml, headCommon };
+module.exports = { areaUnitSelectHtml, LANGS, KEYS, BASE_URL, pathFor, slugFor, buildPage, chromeFor, ladderFor, ogTargets, UI, ICONS, lensesBlockHtml, shareBlockHtml, headerHtml, footerHtml, headCommon };

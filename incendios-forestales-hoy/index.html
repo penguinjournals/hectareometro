@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7KGFGQLBRJ"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7KGFGQLBRJ');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="/css/style.css" rel="stylesheet">
+<script src="/js/site.js" defer></script>
+<link rel="canonical" href="https://hectareometro.com/incendios-forestales-hoy/">
+<link rel="alternate" hreflang="es" href="https://hectareometro.com/incendios-forestales-hoy/">
+<link rel="alternate" hreflang="en" href="https://hectareometro.com/en/wildfires-today/">
+<link rel="alternate" hreflang="x-default" href="https://hectareometro.com/incendios-forestales-hoy/">
+<title>Incendios forestales hoy en España: cada incendio, dibujado en el mapa | Hectareómetro</title>
+<meta name="description" content="Los incendios forestales detectados por satélite en España en los últimos 30 días y los mayores de 2026, con la superficie quemada dibujada a escala. Datos de EFFIS, actualizados cada día.">
+<meta name="author" content="David González Diez">
+
+<!-- Open Graph data -->
+<meta property="og:title" content="Incendios forestales hoy: cada incendio, dibujado a escala" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://hectareometro.com/incendios-forestales-hoy/" />
+<meta property="og:description" content="Los incendios forestales detectados por satélite en España en los últimos 30 días y los mayores de 2026, con la superficie quemada dibujada a escala. Datos de EFFIS, actualizados cada día." />
+<meta property="og:site_name" content="Hectareómetro" />
+<meta property="og:image" content="https://hectareometro.com/images/logo.png" />
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://hectareometro.com/images/logo.png">
+
+<meta property="og:locale" content="es_ES" />
+
+<!-- Structured data (schema.org) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuántos incendios forestales hay hoy en España?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En los últimos 30 días el satélite ha detectado 8 incendios de más de 10 hectáreas en España; el mayor, el de Pollença, Mallorca, con 207 hectáreas. La lista se actualiza cada día con los datos de EFFIS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuál ha sido el mayor incendio de 2026 en España?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Según la cartografía por satélite de EFFIS, el de Niebla, Huelva, que empezó el 7 de agosto de 2026 y quemó 43.702 hectáreas, unos 61.207 campos de fútbol."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿De dónde salen los datos de los incendios?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De EFFIS, el sistema europeo de información sobre incendios del programa Copernicus, que mide desde satélite la superficie quemada; y, para Estados Unidos, del NIFC. Son cifras provisionales y pueden no coincidir con las oficiales de cada comunidad autónoma."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo insertar el mapa de un incendio en mi web?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Cada incendio tiene un botón Insertar con el código del mapa. Es gratis y no hace falta pedir permiso; solo pedimos mantener el enlace que lo acompaña."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué un círculo y no la forma del incendio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porque el objetivo es entender su tamaño: el círculo tiene exactamente la superficie quemada y se puede arrastrar hasta tu ciudad para compararla con algo que conoces."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Hectareómetro",
+          "item": "https://hectareometro.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Incendios forestales hoy",
+          "item": "https://hectareometro.com/incendios-forestales-hoy/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>var PAGE_LANG = 'es'; var PRESET_HECTAREAS = 207; var PRESET_ZOOM = 14; var PRESET_LAT = 39.9375; var PRESET_LON = 3.1622;</script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+<script src="/js/area-converter-data.js"></script>
+<script src="/js/hectareas-utils.js"></script>
+<script src="/js/hectareas.js"></script>
+<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCKseKyzd2GsrgBOT5D1dLbKWVLMUnN2LE&loading=async&callback=initMap"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477095176837087" crossorigin="anonymous"></script>
+</head>
+<body data-section="incendios">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><i></i>Hectareómetro</a>
+    <nav class="site-nav" id="site-nav" aria-label="Menú">
+      <a href="/">Hectáreas</a>
+      <a href="/distancias/">Distancias</a>
+      <a href="/litros/">Litros</a>
+      <a href="/kilos/">Kilos</a>
+      <a href="/dinero/">Dinero</a>
+      <a href="/medir-superficie/">Medir</a>
+      <a href="/articulos/">Artículos</a>
+    </nav>
+    <div class="hdr-actions">
+      <a class="btn-ghost" href="/en/wildfires-today/" hreflang="en">English</a>
+      <button type="button" class="btn-ghost btn-icon nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-head">
+      <nav class="breadcrumb-line" aria-label="Ruta de navegación">
+  <ol>
+    <li><a href="/">Hectareómetro</a></li>
+    <li><span aria-current="page">Incendios forestales hoy</span></li>
+  </ol>
+</nav>
+      <h1 class="ans">Incendios forestales hoy: cada incendio, dibujado a escala</h1>
+      
+      <p class="sub">La superficie quemada de cada incendio, sobre el mapa y en hectáreas. Actualizado el 2 de diciembre de 2026.</p>
+      <div class="ctl">
+        <label for="hectareas">¿Cuánto son</label>
+        <input type="text" id="hectareas" class="customizable-parameter" inputmode="decimal" autocomplete="off">
+        <select id="hectareas-unit" aria-label="Unidad de superficie"><option value="ha" selected>hectáreas</option><option value="km2">km²</option><option value="m2">m²</option><option value="acre">acres</option><option value="mi2">millas²</option><option value="ft2">pies²</option></select>
+      </div>
+      <p id="equivalences" class="ans-line" aria-live="polite"></p>
+    </div>
+    <div class="hero-visual">
+      <div id="map-container">
+        <div id="map"></div>
+
+        <div class="map-pill" id="map-pill"></div>
+        <div class="map-hint">Arrastra el mapa hasta tu ciudad</div>
+      </div>
+    </div>
+    <div class="hero-more">
+
+      <h2 class="eyebrow">Superficies quemadas para comparar</h2>
+      <ul class="related-links">
+        <li><a href="/hectareas-quemadas-incendios-espana/">Hectáreas quemadas por año en España</a></li>
+        <li><a href="/1000-hectareas/">1.000 hectáreas</a></li>
+        <li><a href="/10000-hectareas/">10.000 hectáreas</a></li>
+        <li><a href="/100000-hectareas/">100.000 hectáreas</a></li>
+        <li><a href="/tamano-real-de-los-paises/">El tamaño real de los países</a></li>
+      </ul>
+<details class="share">
+  <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Compartir o insertar</summary>
+  <div class="share-body">
+    <div class="share-icons">
+      <a id="whatsapp-share" href="" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.5-1.8-1-1 .8c-.9-.4-1.8-1.3-2.2-2.2l.8-1-1-1.8z"/></svg></a>
+      <a id="twitter-share" href="" target="_blank" rel="noopener" aria-label="X / Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+      <a id="facebook-share" href="" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v6h4v-6h3l1-4h-4V8z"/></svg></a>
+    </div>
+    <label for="url-share">Link</label>
+    <input type="text" id="url-share" readonly>
+    <label for="iframe-share">Iframe</label>
+    <textarea id="iframe-share" rows="3" readonly></textarea>
+    <div class="share-size">
+      <div><label for="iframe-share-width">Ancho</label><input type="text" id="iframe-share-width" class="customizable-parameter" inputmode="numeric"></div>
+      <div><label for="iframe-share-height">Alto</label><input type="text" id="iframe-share-height" class="customizable-parameter" inputmode="numeric"></div>
+    </div>
+  </div>
+</details>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="prose section">
+      <p>
+        <b>Datos actualizados el 2 de diciembre de 2026.</b> Aquí tienes los incendios forestales detectados por
+        satélite en España en los últimos 30 días y los mayores de 2026, cada uno con su superficie
+        quemada dibujada a escala en el lugar donde ardió. El mapa de arriba muestra
+        el de <b>Pollença, Mallorca</b>, con 207 hectáreas:
+        arrástralo hasta tu ciudad para hacerte una idea de lo que supone.
+      </p>
+
+      <h2>Últimos incendios detectados en España</h2>
+      <p>Incendios de más de 10 hectáreas en los últimos 30 días, del más reciente al más antiguo.</p>
+      <div class="fires-wrap"><table class="equiv-table equiv-table-wide fires-table">
+        <thead><tr><th>Fecha</th><th>Dónde</th><th>Superficie quemada</th><th>Mapa</th></tr></thead>
+        <tbody>
+          <tr><td>22 de noviembre de 2026</td><td><b>Pollença, Mallorca</b></td><td><b>207 ha</b><br><small>≈ 290 campos de fútbol</small></td><td><a href="/?ha=207&amp;lat=39.9375&amp;lon=3.1622&amp;z=14">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=207&amp;lat=39.9375&amp;lon=3.1622&amp;z=14&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Pollença, Mallorca: 207 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>6 de noviembre de 2026</td><td><b>Santa Fe, Granada</b></td><td><b>14 ha</b><br><small>≈ 20 campos de fútbol</small></td><td><a href="/?ha=14&amp;lat=37.2142&amp;lon=-3.7453&amp;z=16">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=14&amp;lat=37.2142&amp;lon=-3.7453&amp;z=16&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Santa Fe, Granada: 14 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>5 de noviembre de 2026</td><td><b>Badajoz</b></td><td><b>22 ha</b><br><small>≈ 31 campos de fútbol</small></td><td><a href="/?ha=22&amp;lat=38.9973&amp;lon=-6.886&amp;z=15">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=22&amp;lat=38.9973&amp;lon=-6.886&amp;z=15&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Badajoz: 22 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>5 de noviembre de 2026</td><td><b>Zaragoza</b></td><td><b>10 ha</b><br><small>≈ 14 campos de fútbol</small></td><td><a href="/?ha=10&amp;lat=41.8743&amp;lon=-1.0652&amp;z=16">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=10&amp;lat=41.8743&amp;lon=-1.0652&amp;z=16&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Zaragoza: 10 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>5 de noviembre de 2026</td><td><b>Mahide, Zamora</b></td><td><b>32 ha</b><br><small>≈ 45 campos de fútbol</small></td><td><a href="/?ha=32&amp;lat=41.8603&amp;lon=-6.3578&amp;z=15">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=32&amp;lat=41.8603&amp;lon=-6.3578&amp;z=15&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Mahide, Zamora: 32 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>3 de noviembre de 2026</td><td><b>Forcarei, Pontevedra</b></td><td><b>36 ha</b><br><small>≈ 50 campos de fútbol</small></td><td><a href="/?ha=36&amp;lat=42.5136&amp;lon=-8.3517&amp;z=15">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=36&amp;lat=42.5136&amp;lon=-8.3517&amp;z=15&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Forcarei, Pontevedra: 36 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>2 de noviembre de 2026</td><td><b>As Neves, Pontevedra</b></td><td><b>10 ha</b><br><small>≈ 14 campos de fútbol</small></td><td><a href="/?ha=10&amp;lat=42.1505&amp;lon=-8.3553&amp;z=16">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=10&amp;lat=42.1505&amp;lon=-8.3553&amp;z=16&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de As Neves, Pontevedra: 10 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>2 de noviembre de 2026</td><td><b>Velefique, Almería</b></td><td><b>45 ha</b><br><small>≈ 63 campos de fútbol</small></td><td><a href="/?ha=45&amp;lat=37.2118&amp;lon=-2.4228&amp;z=15">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=45&amp;lat=37.2118&amp;lon=-2.4228&amp;z=15&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Velefique, Almería: 45 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Los mayores incendios de 2026 en España</h2>
+      <div class="fires-wrap"><table class="equiv-table equiv-table-wide fires-table">
+        <thead><tr><th>Fecha</th><th>Dónde</th><th>Superficie quemada</th><th>Mapa</th></tr></thead>
+        <tbody>
+          <tr><td>7 de agosto de 2026</td><td><b>Niebla, Huelva</b></td><td><b>43.702 ha</b><br><small>≈ 61.207 campos de fútbol</small></td><td><a href="/?ha=43702&amp;lat=37.5375&amp;lon=-6.5182&amp;z=10">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=43702&amp;lat=37.5375&amp;lon=-6.5182&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Niebla, Huelva: 43.702 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>22 de julio de 2026</td><td><b>Navaluenga, Ávila</b></td><td><b>42.458 ha</b><br><small>≈ 59.465 campos de fútbol</small></td><td><a href="/?ha=42458&amp;lat=40.3699&amp;lon=-4.5858&amp;z=10">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=42458&amp;lat=40.3699&amp;lon=-4.5858&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Navaluenga, Ávila: 42.458 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>16 de julio de 2026</td><td><b>La Mierla, Guadalajara</b></td><td><b>33.022 ha</b><br><small>≈ 46.249 campos de fútbol</small></td><td><a href="/?ha=33022&amp;lat=41.1023&amp;lon=-3.0707&amp;z=10">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=33022&amp;lat=41.1023&amp;lon=-3.0707&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de La Mierla, Guadalajara: 33.022 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>23 de julio de 2026</td><td><b>Navas del Rey, Madrid</b></td><td><b>19.939 ha</b><br><small>≈ 27.926 campos de fútbol</small></td><td><a href="/?ha=19939&amp;lat=40.3729&amp;lon=-4.2847&amp;z=10">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=19939&amp;lat=40.3729&amp;lon=-4.2847&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Navas del Rey, Madrid: 19.939 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>10 de agosto de 2026</td><td><b>Las Peñas de Riglos, Huesca</b></td><td><b>18.244 ha</b><br><small>≈ 25.552 campos de fútbol</small></td><td><a href="/?ha=18244&amp;lat=42.4723&amp;lon=-0.7172&amp;z=10">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=18244&amp;lat=42.4723&amp;lon=-0.7172&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Las Peñas de Riglos, Huesca: 18.244 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>15 de julio de 2026</td><td><b>Luesia, Zaragoza</b></td><td><b>15.045 ha</b><br><small>≈ 21.071 campos de fútbol</small></td><td><a href="/?ha=15045&amp;lat=42.3237&amp;lon=-1.0829&amp;z=11">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=15045&amp;lat=42.3237&amp;lon=-1.0829&amp;z=11&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Luesia, Zaragoza: 15.045 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>29 de julio de 2026</td><td><b>Fermoselle, Zamora</b></td><td><b>11.099 ha</b><br><small>≈ 15.545 campos de fútbol</small></td><td><a href="/?ha=11099&amp;lat=41.3522&amp;lon=-6.3008&amp;z=11">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=11099&amp;lat=41.3522&amp;lon=-6.3008&amp;z=11&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Fermoselle, Zamora: 11.099 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>25 de julio de 2026</td><td><b>Nules, Castellón/Castelló</b></td><td><b>9222 ha</b><br><small>≈ 12.916 campos de fútbol</small></td><td><a href="/?ha=9222&amp;lat=39.8913&amp;lon=-0.2558&amp;z=11">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=9222&amp;lat=39.8913&amp;lon=-0.2558&amp;z=11&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Nules, Castellón/Castelló: 9222 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>9 de julio de 2026</td><td><b>Los Gallardos, Almería</b></td><td><b>5400 ha</b><br><small>≈ 7563 campos de fútbol</small></td><td><a href="/?ha=5400&amp;lat=37.1785&amp;lon=-1.998&amp;z=11">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=5400&amp;lat=37.1785&amp;lon=-1.998&amp;z=11&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Los Gallardos, Almería: 5400 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>8 de junio de 2026</td><td><b>San Bartolomé de la Torre, Huelva</b></td><td><b>4595 ha</b><br><small>≈ 6436 campos de fútbol</small></td><td><a href="/?ha=4595&amp;lat=37.4533&amp;lon=-7.0574&amp;z=12">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=4595&amp;lat=37.4533&amp;lon=-7.0574&amp;z=12&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de San Bartolomé de la Torre, Huelva: 4595 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+        </tbody>
+      </table></div>
+      <p>Para ver la serie de años anteriores, lee <a href="/hectareas-quemadas-incendios-espana/">lo que arde cada año en España</a>.</p>
+
+      <h2>Los mayores incendios de 2026 fuera de España</h2>
+      <p>En el resto de Europa, Oriente Medio y el norte de África, según el mismo sistema europeo.</p>
+      <div class="fires-wrap"><table class="equiv-table equiv-table-wide fires-table">
+        <thead><tr><th>Fecha</th><th>Dónde</th><th>Superficie quemada</th><th>Mapa</th></tr></thead>
+        <tbody>
+          <tr><td>22 de julio de 2026</td><td><b>Porge, Gironde, Francia</b></td><td><b>37.191 ha</b><br><small>≈ 52.088 campos de fútbol</small></td><td><a href="/?ha=37191&amp;lat=44.8408&amp;lon=-1.0326&amp;z=10">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=37191&amp;lat=44.8408&amp;lon=-1.0326&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Porge, Gironde, Francia: 37.191 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>25 de agosto de 2026</td><td><b>Argelia</b></td><td><b>20.705 ha</b><br><small>≈ 28.999 campos de fútbol</small></td><td><a href="/?ha=20705&amp;lat=36.7437&amp;lon=6.0524&amp;z=10">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=20705&amp;lat=36.7437&amp;lon=6.0524&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Argelia: 20.705 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>20 de julio de 2026</td><td><b>Argelia</b></td><td><b>19.878 ha</b><br><small>≈ 27.840 campos de fútbol</small></td><td><a href="/?ha=19878&amp;lat=34.5876&amp;lon=-1.4915&amp;z=11">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=19878&amp;lat=34.5876&amp;lon=-1.4915&amp;z=11&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Argelia: 19.878 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>26 de agosto de 2026</td><td><b>Argelia</b></td><td><b>16.989 ha</b><br><small>≈ 23.794 campos de fútbol</small></td><td><a href="/?ha=16989&amp;lat=36.722&amp;lon=6.197&amp;z=11">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=16989&amp;lat=36.722&amp;lon=6.197&amp;z=11&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Argelia: 16.989 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>19 de julio de 2026</td><td><b>Argelia</b></td><td><b>16.465 ha</b><br><small>≈ 23.060 campos de fútbol</small></td><td><a href="/?ha=16465&amp;lat=36.159&amp;lon=3.9118&amp;z=11">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=16465&amp;lat=36.159&amp;lon=3.9118&amp;z=11&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Argelia: 16.465 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>21 de julio de 2026</td><td><b>Kovin, Јужнобанатска област, Serbia</b></td><td><b>15.656 ha</b><br><small>≈ 21.927 campos de fútbol</small></td><td><a href="/?ha=15656&amp;lat=44.8687&amp;lon=21.1651&amp;z=10">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=15656&amp;lat=44.8687&amp;lon=21.1651&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Kovin, Јужнобанатска област, Serbia: 15.656 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>26 de agosto de 2026</td><td><b>Argelia</b></td><td><b>15.144 ha</b><br><small>≈ 21.210 campos de fútbol</small></td><td><a href="/?ha=15144&amp;lat=36.6811&amp;lon=5.8246&amp;z=11">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=15144&amp;lat=36.6811&amp;lon=5.8246&amp;z=11&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Argelia: 15.144 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>17 de julio de 2026</td><td><b>Argelia</b></td><td><b>14.319 ha</b><br><small>≈ 20.055 campos de fútbol</small></td><td><a href="/?ha=14319&amp;lat=36.64&amp;lon=7.1894&amp;z=11">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=14319&amp;lat=36.64&amp;lon=7.1894&amp;z=11&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Argelia: 14.319 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Estados Unidos, ahora</h2>
+      <p>Incendios activos de más de 100 acres (40 hectáreas) que aún no están controlados del todo.</p>
+      <div class="fires-wrap"><table class="equiv-table equiv-table-wide fires-table">
+        <thead><tr><th>Fecha</th><th>Dónde</th><th>Superficie quemada</th><th>Mapa</th></tr></thead>
+        <tbody>
+          <tr><td>21 de octubre de 2026</td><td><b>Bee Haven, Hamilton County, Florida</b><br><small>90 % controlado</small></td><td><b>834 ha</b><br><small>≈ 1168 campos de fútbol · 2060 acres</small></td><td><a href="/?ha=834&amp;lat=30.4953&amp;lon=-82.8578&amp;z=13">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=834&amp;lat=30.4953&amp;lon=-82.8578&amp;z=13&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Bee Haven, Hamilton County, Florida: 834 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>22 de noviembre de 2026</td><td><b>Little Ridge, Highland County, Virginia</b><br><small>77 % controlado</small></td><td><b>610 ha</b><br><small>≈ 854 campos de fútbol · 1507 acres</small></td><td><a href="/?ha=610&amp;lat=38.3136&amp;lon=-79.7914&amp;z=13">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=610&amp;lat=38.3136&amp;lon=-79.7914&amp;z=13&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Little Ridge, Highland County, Virginia: 610 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>1 de noviembre de 2026</td><td><b>Wild River, Coos County, New Hampshire</b><br><small>75 % controlado</small></td><td><b>332 ha</b><br><small>≈ 465 campos de fútbol · 821 acres</small></td><td><a href="/?ha=332&amp;lat=44.3306&amp;lon=-71.0313&amp;z=13">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=332&amp;lat=44.3306&amp;lon=-71.0313&amp;z=13&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Wild River, Coos County, New Hampshire: 332 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>24 de noviembre de 2026</td><td><b>Dugger, Cleburne County, Alabama</b><br><small>80 % controlado</small></td><td><b>229 ha</b><br><small>≈ 321 campos de fútbol · 567 acres</small></td><td><a href="/?ha=229&amp;lat=33.8771&amp;lon=-85.5677&amp;z=14">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=229&amp;lat=33.8771&amp;lon=-85.5677&amp;z=14&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Dugger, Cleburne County, Alabama: 229 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>9 de noviembre de 2026</td><td><b>Kessel Lane, Morgan County, West Virginia</b><br><small>80 % controlado</small></td><td><b>146 ha</b><br><small>≈ 204 campos de fútbol · 360 acres</small></td><td><a href="/?ha=146&amp;lat=39.5261&amp;lon=-78.3147&amp;z=14">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=146&amp;lat=39.5261&amp;lon=-78.3147&amp;z=14&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Kessel Lane, Morgan County, West Virginia: 146 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>30 de noviembre de 2026</td><td><b>Apperson, Osage County, Oklahoma</b><br><small>50 % controlado</small></td><td><b>126 ha</b><br><small>≈ 176 campos de fútbol · 311 acres</small></td><td><a href="/?ha=126&amp;lat=36.7096&amp;lon=-96.7526&amp;z=14">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=126&amp;lat=36.7096&amp;lon=-96.7526&amp;z=14&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de Apperson, Osage County, Oklahoma: 126 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>27 de noviembre de 2026</td><td><b>South Creek, Liberty County, Florida</b></td><td><b>40 ha</b><br><small>≈ 56 campos de fútbol · 100 acres</small></td><td><a href="/?ha=40&amp;lat=30.217&amp;lon=-84.9648&amp;z=15">Ver en el mapa</a><details class="fire-embed"><summary>Insertar</summary><textarea readonly rows="4" aria-label="Código para insertar">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=40&amp;lat=30.217&amp;lon=-84.9648&amp;z=15&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Incendio de South Creek, Liberty County, Florida: 40 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Superficie quemada dibujada a escala por &lt;a href=&quot;https://hectareometro.com/incendios-forestales-hoy/&quot;&gt;Hectareómetro&lt;/a&gt;. Datos: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Para periodistas: inserta el mapa de un incendio</h2>
+      <p>
+        Cada incendio de las tablas tiene un botón <b>Insertar</b> con el código para poner su mapa en
+        una noticia: el círculo con la superficie quemada sobre el lugar del incendio, que tus lectores
+        pueden arrastrar hasta su ciudad. Es gratis y no hace falta pedir permiso; solo te pedimos que
+        mantengas el enlace que acompaña al mapa. Si prefieres una cifra concreta, escríbela en el
+        <a href="/">Hectareómetro</a> y usa «Compartir o insertar».
+      </p>
+
+      <h2>De dónde salen los datos</h2>
+      <p>
+        Los incendios de Europa salen del <b>Sistema Europeo de Información sobre Incendios Forestales
+        (EFFIS)</b>, del programa Copernicus de la Unión Europea, que cartografía desde satélite la
+        superficie quemada de cada incendio en Europa, Oriente Medio y el norte de África. Sus cifras son
+        provisionales: pueden cambiar en los días siguientes y no siempre coinciden con las oficiales de
+        cada comunidad autónoma, que se miden sobre el terreno. Los de Estados Unidos salen del
+        <b>Centro Nacional Interagencias de Incendios (NIFC)</b>, que publica la superficie de cada
+        incendio en acres y su porcentaje de contención. Esta página se actualiza una vez al día.
+      </p>
+
+      <h2>Preguntas frecuentes</h2>
+      <dl class="faq">
+        <dt>¿Cuántos incendios forestales hay hoy en España?</dt>
+        <dd>En los últimos 30 días el satélite ha detectado 8 incendios de más de 10 hectáreas en España; el mayor, el de Pollença, Mallorca, con 207 hectáreas. La lista se actualiza cada día con los datos de EFFIS.</dd>
+
+        <dt>¿Cuál ha sido el mayor incendio de 2026 en España?</dt>
+        <dd>Según la cartografía por satélite de EFFIS, el de Niebla, Huelva, que empezó el 7 de agosto de 2026 y quemó 43.702 hectáreas, unos 61.207 campos de fútbol.</dd>
+
+        <dt>¿De dónde salen los datos de los incendios?</dt>
+        <dd>De EFFIS, el sistema europeo de información sobre incendios del programa Copernicus, que mide desde satélite la superficie quemada; y, para Estados Unidos, del NIFC. Son cifras provisionales y pueden no coincidir con las oficiales de cada comunidad autónoma.</dd>
+
+        <dt>¿Puedo insertar el mapa de un incendio en mi web?</dt>
+        <dd>Sí. Cada incendio tiene un botón Insertar con el código del mapa. Es gratis y no hace falta pedir permiso; solo pedimos mantener el enlace que lo acompaña.</dd>
+
+        <dt>¿Por qué un círculo y no la forma del incendio?</dt>
+        <dd>Porque el objetivo es entender su tamaño: el círculo tiene exactamente la superficie quemada y se puede arrastrar hasta tu ciudad para compararla con algo que conoces.</dd>
+      </dl>
+
+  </div>
+  <section class="section">
+    <h2 class="eyebrow">Artículos</h2>
+    <div class="card-grid">
+        <div class="card card-article">
+          <a href="/cuanto-mide-el-mapa-de-gta-6/">
+            <span class="card-kicker">Hectáreas</span>
+            <h3>El mapa de GTA 6 mide unos 150 km²: así de grande es en el mundo real</h3>
+            <p>El mapa de GTA 6 mide unos 150 km² con el mar y unos 85 de tierra firme, el doble que GTA V. Vice City, entre 13 y 17 km². No hay cifra oficial de Rockstar: míralo a escala sobre Madrid, Barcelona o Miami.</p>
+            <span class="card-cta">Leer →</span>
+          </a>
+        </div>
+        <div class="card card-article">
+          <a href="/origen-de-la-hectarea/">
+            <span class="card-kicker">Hectáreas</span>
+            <h3>Una hectárea son 10.000 m²: la unidad de tierra que se inventó por ley</h3>
+            <p>Una hectárea son 10.000 m², cien áreas. La inventó la Francia revolucionaria dos veces: en 1793 se llamaba «área», y la ley de 1795 que la fijó no escribe la palabra. Cómo llegó a España y por qué no es del Sistema Internacional.</p>
+            <span class="card-cta">Leer →</span>
+          </a>
+        </div>
+        <div class="card card-article">
+          <a href="/cuanto-es-una-fanega/">
+            <span class="card-kicker">Hectáreas</span>
+            <h3>Una fanega de tierra son 6.440 m² en Castilla, 3.424 en Madrid y 831 en Valencia</h3>
+            <p>Una fanega de tierra de marco real son 6.439,56 m², 0,644 hectáreas, pero en Madrid son 3.424 m² y en Valencia 831. Tabla por provincias, fanegas a hectáreas, la fanegada de Colombia y por qué varía tanto.</p>
+            <span class="card-cta">Leer →</span>
+          </a>
+        </div>
+        <div class="card card-article">
+          <a href="/cuanto-es-un-acre/">
+            <span class="card-kicker">Hectáreas</span>
+            <h3>Un acre son 4.047 m²: algo más de medio campo de fútbol</h3>
+            <p>Un acre son 4.046,86 m², 0,4047 hectáreas: algo más de medio campo de fútbol. Tabla de acres a hectáreas, de dónde sale (un día de arado con bueyes) y por qué tiene 43.560 pies cuadrados.</p>
+            <span class="card-cta">Leer →</span>
+          </a>
+        </div>
+        <div class="card card-article">
+          <a href="/unidades-de-superficie/">
+            <span class="card-kicker">Hectáreas</span>
+            <h3>Hectárea, acre y fanega: por qué la tierra se mide en jornadas de trabajo</h3>
+            <p>Una hectárea son 10.000 m², un acre 4.046,86 y una fanega depende de la provincia. La tabla de todas las unidades de superficie y por qué casi todas miden un día de trabajo, menos la hectárea.</p>
+            <span class="card-cta">Leer →</span>
+          </a>
+        </div>
+        <div class="card card-article">
+          <a href="/cuantas-hectareas-ocupa-una-planta-solar/">
+            <span class="card-kicker">Hectáreas</span>
+            <h3>¿Cuánta superficie ocupa una planta solar fotovoltaica?</h3>
+            <p>Una planta solar ocupa unas 2 hectáreas por MW: las macroplantas de 2026 rondan las 275-329 hectáreas, unos 385 campos de fútbol. Míralo dibujado a escala, con cuánto suelo ocupa ya la fotovoltaica en España.</p>
+            <span class="card-cta">Leer →</span>
+          </a>
+        </div>
+        <div class="card card-article">
+          <a href="/las-dimensiones-del-eclipse/">
+            <span class="card-kicker">Hectáreas</span>
+            <h3>Las dimensiones del eclipse</h3>
+            <p>La franja de totalidad del eclipse del 12 de agosto de 2026 cubrió 20.132.325 hectáreas de España, el 39,8 % del país. La superficie, la regla del 400 y la sombra a 17.500 km/h, dibujadas a escala.</p>
+            <span class="card-cta">Leer →</span>
+          </a>
+        </div>
+        <div class="card card-article">
+          <a href="/cuanto-ocupan-centros-datos-aws-aragon/">
+            <span class="card-kicker">Hectáreas</span>
+            <h3>¿Cuánta superficie ocupan los centros de datos de AWS en Aragón?</h3>
+            <p>Amazon (AWS) invertirá 33.700 millones y ocupará unas 800 hectáreas con sus centros de datos en Aragón: unos 1.120 campos de fútbol. Míralo dibujado a escala, con su consumo de agua y electricidad.</p>
+            <span class="card-cta">Leer →</span>
+          </a>
+        </div>
+        <div class="card card-article">
+          <a href="/hectareas-quemadas-incendios-espana/">
+            <span class="card-kicker">Hectáreas</span>
+            <h3>¿Cuánta superficie se ha quemado en España en incendios forestales?</h3>
+            <p>Entre 2020 y 2025 ardieron en España 916.817 hectáreas en incendios forestales, más que toda la Comunidad de Madrid. Míralo dibujado a escala sobre un mapa real.</p>
+            <span class="card-cta">Leer →</span>
+          </a>
+        </div>
+    </div>
+    <p><a href="/articulos/">Todos los artículos →</a></p>
+  </section>
+  <section class="section lenses-block">
+    <h2 class="eyebrow">¿Cuánto es…?</h2>
+    <div class="lenses">
+      <a class="lens" href="/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></svg>Hectáreas</span><span class="e">¿Cuánto son 1.000 hectáreas? Míralo sobre un mapa</span></a>
+      <a class="lens" href="/tamano-real-de-los-paises/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>El tamaño real de los países</span><span class="e">España, Groenlandia o Central Park sobre tu ciudad</span></a>
+      <a class="lens" href="/distancias/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Distancias</span><span class="e">¿Hasta dónde llegan 10 km?</span></a>
+      <a class="lens" href="/litros/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>Litros</span><span class="e">¿Cuánto es un millón de litros?</span></a>
+      <a class="lens" href="/kilos/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21h12l1-12H5l1 12z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>Kilos</span><span class="e">¿Cuánto pesan 40.000 kilos?</span></a>
+      <a class="lens" href="/dinero/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 10h6M9 14h6M12 7v10"/></svg>Dinero</span><span class="e">¿Cuánto es un millón de euros?</span></a>
+      <a class="lens" href="/medir-superficie/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 12h16M12 4v16"/></svg>Medir una superficie</span><span class="e">Dibuja sobre el mapa y te decimos cuántas hectáreas son</span></a>
+      <a class="lens" href="/medir-distancias/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"/><path d="M14 6l1.5 1.5M11 9l1.5 1.5M8 12l1.5 1.5"/></svg>Medir distancias</span><span class="e">Traza un recorrido punto a punto</span></a>
+      <a class="lens" href="/hectareas-a-metros-cuadrados/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>Conversor de superficies</span><span class="e">Hectáreas a m², acres y km²</span></a>
+      <a class="lens" href="/kilometros-a-millas/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>Conversor de distancias</span><span class="e">Kilómetros a millas, pies y yardas</span></a>
+      <a class="lens" href="/litros-a-galones/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>Conversor de volumen</span><span class="e">Litros a galones, pintas y m³</span></a>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/"><i></i>Hectareómetro</a>
+      <p>Cantidades difíciles de imaginar, dibujadas a escala.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="/">Hectareómetro</a></li>
+      <li><a href="/incendios-forestales-hoy/">Incendios hoy</a></li>
+      <li><a href="/tamano-real-de-los-paises/">El tamaño real de los países</a></li>
+      <li><a href="/medir-superficie/">Medir una superficie</a></li>
+      <li><a href="/medir-distancias/">Medir distancias</a></li>
+      <li><a href="/distancias/">Distancias</a></li>
+      <li><a href="/litros/">Litros</a></li>
+      <li><a href="/kilos/">Kilos</a></li>
+      <li><a href="/dinero/">Dinero</a></li>
+      <li><a href="/hectareas-a-metros-cuadrados/">Conversor de superficies</a></li>
+      <li><a href="/kilometros-a-millas/">Conversor de distancias</a></li>
+      <li><a href="/litros-a-galones/">Conversor de volumen</a></li>
+      <li><a href="/articulos/">Artículos</a></li>
+      <li><a href="/acerca-de/">Acerca de · Hecho con IA</a></li>
+    </ul>
+    <p>by Penguinjournals and <a href="https://twitter.com/buzzkomarketing">@BuzzkoMarketing</a></p>
+  </div>
+</footer>
+</body>
+</html>

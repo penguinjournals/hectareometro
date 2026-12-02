@@ -1,0 +1,63 @@
+# Daily wildfire snapshot for /incendios-forestales-hoy/ and /en/wildfires-today/.
+# build/fires.js downloads EFFIS (Europe) and NIFC (US) open data into
+# data/fires.json; build/generate.js re-renders the site; if anything changed,
+# the bot commits to master and GitHub Pages publishes it. To switch it off,
+# disable this workflow in the repository's Actions tab (or delete this file).
+name: Wildfire data
+
+on:
+  schedule:
+    - cron: '17 6 * * *'   # every day at 06:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'build/fires.js'
+      - '.github/workflows/fires.yml'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: wildfire-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Download today's wildfire data
+        run: node build/fires.js
+      - name: Regenerate the site
+        run: node build/generate.js > /dev/null
+      - name: Commit and push if something changed
+        id: commit
+        run: |
+          if git diff --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Incendios: datos del $(date -u +%F) (EFFIS + NIFC)"
+          git pull --rebase origin master
+          git push origin HEAD:master
+          echo "pushed=1" >> "$GITHUB_OUTPUT"
+      - name: Ask GitHub Pages to publish
+        if: steps.commit.outputs.pushed == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" || echo "Pages build request failed (the push may already have triggered it)."

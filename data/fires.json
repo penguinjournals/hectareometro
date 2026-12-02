@@ -1,0 +1,486 @@
+{
+  "fetchedAt": "2026-12-02T11:39:01.619Z",
+  "year": 2026,
+  "es": {
+    "recent": [
+      {
+        "name": "Pollença",
+        "place": "Mallorca",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-11-22",
+        "ha": 207,
+        "lat": 39.9375,
+        "lon": 3.1622
+      },
+      {
+        "name": "Santa Fe",
+        "place": "Granada",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-11-06",
+        "ha": 14,
+        "lat": 37.2142,
+        "lon": -3.7453
+      },
+      {
+        "name": "Badajoz",
+        "place": "Badajoz",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-11-05",
+        "ha": 22,
+        "lat": 38.9973,
+        "lon": -6.886
+      },
+      {
+        "name": "Zaragoza",
+        "place": "Zaragoza",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-11-05",
+        "ha": 10,
+        "lat": 41.8743,
+        "lon": -1.0652
+      },
+      {
+        "name": "Mahide",
+        "place": "Zamora",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-11-05",
+        "ha": 32,
+        "lat": 41.8603,
+        "lon": -6.3578
+      },
+      {
+        "name": "Forcarei",
+        "place": "Pontevedra",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-11-03",
+        "ha": 36,
+        "lat": 42.5136,
+        "lon": -8.3517
+      },
+      {
+        "name": "As Neves",
+        "place": "Pontevedra",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-11-02",
+        "ha": 10,
+        "lat": 42.1505,
+        "lon": -8.3553
+      },
+      {
+        "name": "Velefique",
+        "place": "Almería",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-11-02",
+        "ha": 45,
+        "lat": 37.2118,
+        "lon": -2.4228
+      }
+    ],
+    "top": [
+      {
+        "name": "Niebla",
+        "place": "Huelva",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-08-07",
+        "ha": 43702,
+        "lat": 37.5375,
+        "lon": -6.5182
+      },
+      {
+        "name": "Navaluenga",
+        "place": "Ávila",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-07-22",
+        "ha": 42458,
+        "lat": 40.3699,
+        "lon": -4.5858
+      },
+      {
+        "name": "La Mierla",
+        "place": "Guadalajara",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-07-16",
+        "ha": 33022,
+        "lat": 41.1023,
+        "lon": -3.0707
+      },
+      {
+        "name": "Navas del Rey",
+        "place": "Madrid",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-07-23",
+        "ha": 19939,
+        "lat": 40.3729,
+        "lon": -4.2847
+      },
+      {
+        "name": "Las Peñas de Riglos",
+        "place": "Huesca",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-08-10",
+        "ha": 18244,
+        "lat": 42.4723,
+        "lon": -0.7172
+      },
+      {
+        "name": "Luesia",
+        "place": "Zaragoza",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-07-15",
+        "ha": 15045,
+        "lat": 42.3237,
+        "lon": -1.0829
+      },
+      {
+        "name": "Fermoselle",
+        "place": "Zamora",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-07-29",
+        "ha": 11099,
+        "lat": 41.3522,
+        "lon": -6.3008
+      },
+      {
+        "name": "Nules",
+        "place": "Castellón/Castelló",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-07-25",
+        "ha": 9222,
+        "lat": 39.8913,
+        "lon": -0.2558
+      },
+      {
+        "name": "Los Gallardos",
+        "place": "Almería",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-07-09",
+        "ha": 5400,
+        "lat": 37.1785,
+        "lon": -1.998
+      },
+      {
+        "name": "San Bartolomé de la Torre",
+        "place": "Huelva",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-06-08",
+        "ha": 4595,
+        "lat": 37.4533,
+        "lon": -7.0574
+      }
+    ]
+  },
+  "eu": {
+    "top": [
+      {
+        "name": "Porge",
+        "place": "Gironde",
+        "country": "France",
+        "cc": "FR",
+        "date": "2026-07-22",
+        "ha": 37191,
+        "lat": 44.8408,
+        "lon": -1.0326
+      },
+      {
+        "name": "",
+        "place": "",
+        "country": "Algeria",
+        "cc": "DZ",
+        "date": "2026-08-25",
+        "ha": 20705,
+        "lat": 36.7437,
+        "lon": 6.0524
+      },
+      {
+        "name": "",
+        "place": "",
+        "country": "Algeria",
+        "cc": "DZ",
+        "date": "2026-07-20",
+        "ha": 19878,
+        "lat": 34.5876,
+        "lon": -1.4915
+      },
+      {
+        "name": "",
+        "place": "",
+        "country": "Algeria",
+        "cc": "DZ",
+        "date": "2026-08-26",
+        "ha": 16989,
+        "lat": 36.722,
+        "lon": 6.197
+      },
+      {
+        "name": "",
+        "place": "",
+        "country": "Algeria",
+        "cc": "DZ",
+        "date": "2026-07-19",
+        "ha": 16465,
+        "lat": 36.159,
+        "lon": 3.9118
+      },
+      {
+        "name": "Kovin",
+        "place": "Јужнобанатска област",
+        "country": "Srbija/Сpбија",
+        "cc": "RS",
+        "date": "2026-07-21",
+        "ha": 15656,
+        "lat": 44.8687,
+        "lon": 21.1651
+      },
+      {
+        "name": "",
+        "place": "",
+        "country": "Algeria",
+        "cc": "DZ",
+        "date": "2026-08-26",
+        "ha": 15144,
+        "lat": 36.6811,
+        "lon": 5.8246
+      },
+      {
+        "name": "",
+        "place": "",
+        "country": "Algeria",
+        "cc": "DZ",
+        "date": "2026-07-17",
+        "ha": 14319,
+        "lat": 36.64,
+        "lon": 7.1894
+      }
+    ]
+  },
+  "us": {
+    "active": [
+      {
+        "name": "Bee Haven",
+        "place": "Hamilton County, Florida",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-10-21",
+        "acres": 2060,
+        "ha": 834,
+        "contained": 90,
+        "lat": 30.4953,
+        "lon": -82.8578
+      },
+      {
+        "name": "Little Ridge",
+        "place": "Highland County, Virginia",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-11-22",
+        "acres": 1507,
+        "ha": 610,
+        "contained": 77,
+        "lat": 38.3136,
+        "lon": -79.7914
+      },
+      {
+        "name": "Wild River",
+        "place": "Coos County, New Hampshire",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-11-01",
+        "acres": 821,
+        "ha": 332,
+        "contained": 75,
+        "lat": 44.3306,
+        "lon": -71.0313
+      },
+      {
+        "name": "Dugger",
+        "place": "Cleburne County, Alabama",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-11-24",
+        "acres": 567,
+        "ha": 229,
+        "contained": 80,
+        "lat": 33.8771,
+        "lon": -85.5677
+      },
+      {
+        "name": "Kessel Lane",
+        "place": "Morgan County, West Virginia",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-11-09",
+        "acres": 360,
+        "ha": 146,
+        "contained": 80,
+        "lat": 39.5261,
+        "lon": -78.3147
+      },
+      {
+        "name": "Apperson",
+        "place": "Osage County, Oklahoma",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-11-30",
+        "acres": 311,
+        "ha": 126,
+        "contained": 50,
+        "lat": 36.7096,
+        "lon": -96.7526
+      },
+      {
+        "name": "South Creek",
+        "place": "Liberty County, Florida",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-11-27",
+        "acres": 100,
+        "ha": 40,
+        "contained": null,
+        "lat": 30.217,
+        "lon": -84.9648
+      }
+    ],
+    "top": [
+      {
+        "name": "Crosswhite",
+        "place": "Wheeler County, Oregon",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-07-16",
+        "acres": 342923,
+        "ha": 138776,
+        "contained": 100,
+        "lat": 44.8033,
+        "lon": -120.1992
+      },
+      {
+        "name": "Aspen Acres",
+        "place": "Custer County, Colorado",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-06-29",
+        "acres": 102007,
+        "ha": 41281,
+        "contained": 96,
+        "lat": 38.0193,
+        "lon": -105.0713
+      },
+      {
+        "name": "Grasshopper",
+        "place": "Wasco County, Oregon",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-07-24",
+        "acres": 93972,
+        "ha": 38029,
+        "contained": 98,
+        "lat": 45.253,
+        "lon": -121.5101
+      },
+      {
+        "name": "Porcupine Ridge",
+        "place": "Gilliam County, Oregon",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-07-16",
+        "acres": 79200,
+        "ha": 32051,
+        "contained": 100,
+        "lat": 45.1889,
+        "lon": -120.3503
+      },
+      {
+        "name": "Brewer",
+        "place": "Jefferson County, Oregon",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-07-15",
+        "acres": 70821,
+        "ha": 28660,
+        "contained": 100,
+        "lat": 44.5886,
+        "lon": -120.9071
+      },
+      {
+        "name": "Hagen",
+        "place": "Umatilla County, Oregon",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-07-16",
+        "acres": 61380,
+        "ha": 24840,
+        "contained": 99,
+        "lat": 45.707,
+        "lon": -118.269
+      },
+      {
+        "name": "Wrights Spring",
+        "place": "Klamath County, Oregon",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-08-05",
+        "acres": 55134,
+        "ha": 22312,
+        "contained": 100,
+        "lat": 42.4695,
+        "lon": -121.7287
+      },
+      {
+        "name": "Hoag",
+        "place": "Gilliam County, Oregon",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-07-16",
+        "acres": 50224,
+        "ha": 20325,
+        "contained": 100,
+        "lat": 45.5622,
+        "lon": -120.4051
+      },
+      {
+        "name": "Snyder",
+        "place": "Grand County, Utah",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-06-27",
+        "acres": 18124,
+        "ha": 7334,
+        "contained": 100,
+        "lat": 39.0079,
+        "lon": -109.0585
+      },
+      {
+        "name": "Cottonwood",
+        "place": "Gilliam County, Oregon",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-07-23",
+        "acres": 15658,
+        "ha": 6337,
+        "contained": 100,
+        "lat": 45.4534,
+        "lon": -120.4264
+      }
+    ]
+  },
+  "effisOk": true,
+  "nifcOk": true
+}

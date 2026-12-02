@@ -152,6 +152,7 @@
 
 <script>var PAGE_LANG = 'es'; var PRESET_HECTAREAS = 20132325; var PRESET_ZOOM = 6; var PRESET_LAT = 41.6; var PRESET_LON = -3.2;</script>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+<script src="/js/area-converter-data.js"></script>
 <script src="/js/hectareas-utils.js"></script>
 <script src="/js/hectareas.js"></script>
 <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCKseKyzd2GsrgBOT5D1dLbKWVLMUnN2LE&loading=async&callback=initMap"></script>
@@ -193,7 +194,7 @@
       <div class="ctl">
         <label for="hectareas">¿Cuánto son</label>
         <input type="text" id="hectareas" class="customizable-parameter" inputmode="decimal" autocomplete="off">
-        <span class="ctl-unit">hectáreas</span>
+        <select id="hectareas-unit" aria-label="Unidad de superficie"><option value="ha" selected>hectáreas</option><option value="km2">km²</option><option value="m2">m²</option><option value="acre">acres</option><option value="mi2">millas²</option><option value="ft2">pies²</option></select>
       </div>
       <p id="equivalences" class="ans-line" aria-live="polite"></p>
     </div>
@@ -580,6 +581,8 @@
   <section class="section lenses-block">
     <h2 class="eyebrow">¿Cuánto es…?</h2>
     <div class="lenses">
+      <a class="lens" href="/incendios-forestales-hoy/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 2 4 1-2 1-5 1-8z"/></svg>Incendios hoy</span><span class="e">Cada incendio forestal, dibujado a escala</span></a>
+      <a class="lens" href="/tamano-real-de-los-paises/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>El tamaño real de los países</span><span class="e">España, Groenlandia o Central Park sobre tu ciudad</span></a>
       <a class="lens" href="/distancias/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Distancias</span><span class="e">¿Hasta dónde llegan 10 km?</span></a>
       <a class="lens" href="/litros/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>Litros</span><span class="e">¿Cuánto es un millón de litros?</span></a>
       <a class="lens" href="/kilos/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21h12l1-12H5l1 12z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>Kilos</span><span class="e">¿Cuánto pesan 40.000 kilos?</span></a>
@@ -601,6 +604,8 @@
     </div>
     <ul class="footer-links">
       <li><a href="/">Hectareómetro</a></li>
+      <li><a href="/incendios-forestales-hoy/">Incendios hoy</a></li>
+      <li><a href="/tamano-real-de-los-paises/">El tamaño real de los países</a></li>
       <li><a href="/medir-superficie/">Medir una superficie</a></li>
       <li><a href="/medir-distancias/">Medir distancias</a></li>
       <li><a href="/distancias/">Distancias</a></li>

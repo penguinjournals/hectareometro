@@ -109,6 +109,7 @@
 
 <script>var PAGE_LANG = 'en'; var PRESET_HECTAREAS = 1;</script>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+<script src="/js/area-converter-data.js"></script>
 <script src="/js/hectareas-utils.js"></script>
 <script src="/js/hectareas.js"></script>
 <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCKseKyzd2GsrgBOT5D1dLbKWVLMUnN2LE&loading=async&callback=initMap"></script>
@@ -149,7 +150,7 @@
       <div class="ctl">
         <label for="hectareas">How big are</label>
         <input type="text" id="hectareas" class="customizable-parameter" inputmode="decimal" autocomplete="off">
-        <span class="ctl-unit">hectares</span>
+        <select id="hectareas-unit" aria-label="Area unit"><option value="ha" selected>hectares</option><option value="acre">acres</option><option value="mi2">sq miles</option><option value="km2">km²</option><option value="ft2">sq feet</option><option value="m2">m²</option></select>
       </div>
       <p id="equivalences" class="ans-line" aria-live="polite"></p>
     </div>
@@ -287,6 +288,14 @@
     <h2 class="eyebrow">Articles</h2>
     <div class="card-grid">
         <div class="card card-article">
+          <a href="/en/how-big-is-a-football-field/">
+            <span class="card-kicker">Hectares</span>
+            <h3>A football field is 1.32 acres: 57,600 square feet with the end zones</h3>
+            <p>An American football field is 360 × 160 ft with the end zones: 57,600 sq ft or 1.32 acres (1.10 acres without them). Acres to football fields table, soccer pitch comparison and the field drawn to scale.</p>
+            <span class="card-cta">Read →</span>
+          </a>
+        </div>
+        <div class="card card-article">
           <a href="/en/how-big-is-the-gta-6-map/">
             <span class="card-kicker">Hectares</span>
             <h3>The GTA 6 map is about 150 km²: this is how big that really is</h3>
@@ -324,6 +333,8 @@
   <section class="section lenses-block">
     <h2 class="eyebrow">How much is…?</h2>
     <div class="lenses">
+      <a class="lens" href="/en/wildfires-today/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 2 4 1-2 1-5 1-8z"/></svg>Wildfires today</span><span class="e">Every wildfire, drawn to scale</span></a>
+      <a class="lens" href="/en/true-size-of-countries/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>True size of countries</span><span class="e">Texas, Greenland or Central Park over your city</span></a>
       <a class="lens" href="/en/distances/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Distances</span><span class="e">How far is 10 km?</span></a>
       <a class="lens" href="/en/liters/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>Liters</span><span class="e">How much is a million litres?</span></a>
       <a class="lens" href="/en/kilos/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21h12l1-12H5l1 12z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>Kilos</span><span class="e">How heavy is 40,000 kg?</span></a>
@@ -345,6 +356,8 @@
     </div>
     <ul class="footer-links">
       <li><a href="/en/">Hectareometer</a></li>
+      <li><a href="/en/wildfires-today/">Wildfires today</a></li>
+      <li><a href="/en/true-size-of-countries/">True size of countries</a></li>
       <li><a href="/en/measure-area/">Measure an area</a></li>
       <li><a href="/en/measure-distance/">Measure a distance</a></li>
       <li><a href="/en/distances/">Distances</a></li>

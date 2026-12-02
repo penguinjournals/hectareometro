@@ -1,3 +1,51 @@
+// Units the hectares tool accepts besides hectares (#hectareas-unit select).
+// The factors live ONLY in js/area-converter-data.js (AREA_UNITS, loaded by
+// the tool pages); without it — the old iframe — everything stays in ha.
+function areaUnitM2(id){
+  if (!id || id === 'ha') {
+    return 10000;
+  }
+  if (typeof AREA_UNITS === 'undefined') {
+    return null;
+  }
+  for (var i = 0; i < AREA_UNITS.length; i++) {
+    if (AREA_UNITS[i].id === id) {
+      return AREA_UNITS[i].m2;
+    }
+  }
+  return null;
+}
+
+function areaUnitName(id, amount){
+  if (!id || id === 'ha' || typeof AREA_UNITS === 'undefined') {
+    return SITE_LANG === 'en' ? 'hectares' : 'hectáreas';
+  }
+  for (var i = 0; i < AREA_UNITS.length; i++) {
+    if (AREA_UNITS[i].id === id) {
+      var names = AREA_UNITS[i][SITE_LANG] || AREA_UNITS[i].es;
+      return parseAreaAmount(amount) === 1 ? names.one : names.many;
+    }
+  }
+  return id;
+}
+
+// Accepts comma decimals ("2,5"); null for empty, invalid or non-positive.
+function parseAreaAmount(value){
+  var v = parseFloat(String(value).replace(',', '.'));
+  return (isNaN(v) || v <= 0) ? null : v;
+}
+
+function toHectares(amount, unitId){
+  var v = parseAreaAmount(amount);
+  var f = areaUnitM2(unitId);
+  return (v === null || !f) ? null : v * f / 10000;
+}
+
+function currentAreaUnit(){
+  var $sel = $('#hectareas-unit');
+  return ($sel.length && $sel.val()) ? $sel.val() : 'ha';
+}
+
 function generateSocialNetworkSharingButtons(){
   if (!map || !map.getCenter) {
     return;
@@ -6,19 +54,28 @@ function generateSocialNetworkSharingButtons(){
   if (!mapCenter) {
     return;
   }
-  shareHectareas = $('#hectareas').val();
+  var $amount = $('#hectareas');
+  shareHectareas = $amount.length ? $amount.val() : baseHectareas;
+  var unit = currentAreaUnit();
   shareLatitude = mapCenter.lat();
   shareLongitude = mapCenter.lng();
   shareZoom = map.getZoom();
-  var params = { ha: shareHectareas, lat: shareLatitude, lon: shareLongitude, z: shareZoom };
+  // Hectares keep the historic ?ha= links; any other unit travels as
+  // ?a=<amount>&u=<unit>, the same pair as the area converter.
+  var params = unit === 'ha'
+    ? { ha: shareHectareas, lat: shareLatitude, lon: shareLongitude, z: shareZoom }
+    : { a: shareHectareas, u: unit, lat: shareLatitude, lon: shareLongitude, z: shareZoom };
   var str = jQuery.param( params );
   var shareUrl = baseUrl+'?'+str;
-  var shareText = i18n().shareText(shareHectareas);
+  var shareText = i18n().shareText(shareHectareas, areaUnitName(unit, shareHectareas));
   updateWhatsappShareLink(shareUrl,shareText);
   updateTwitterShareLink(shareUrl,shareText);
   updateFacebookShareLink(shareUrl,shareText);
   updateUrlShareLink(shareUrl);
-  updateIframeShare(str,iframeWidth,iframeHeight);
+  // The embeddable iframe only understands hectares.
+  var ha = toHectares(shareHectareas, unit);
+  var iframeParams = { ha: ha === null ? shareHectareas : Number(ha.toPrecision(8)), lat: shareLatitude, lon: shareLongitude, z: shareZoom };
+  updateIframeShare(jQuery.param(iframeParams),iframeWidth,iframeHeight);
 }
 
 function updateWhatsappShareLink(url, text){
@@ -119,6 +176,19 @@ function getRadiusInMetersFromHectareas(hectareas){
 
 // A standard football pitch (~105 x 68 m) is about 7140 m².
 var FOOTBALL_FIELD_SQUARE_METERS = 7140;
+// American football field with end zones: 360 × 160 ft = 57,600 sq ft. Used
+// instead of the soccer pitch when an English reader works in US units
+// (acres, square miles, square feet), where "a football field" means this one.
+var US_FOOTBALL_FIELD_SQUARE_METERS = 5351.215104;
+
+// [square metres per field, singular, plural] for the comparison pill.
+function fieldUnitFor(unit){
+  var S = i18n();
+  if (SITE_LANG === 'en' && (unit === 'acre' || unit === 'mi2' || unit === 'ft2')) {
+    return [US_FOOTBALL_FIELD_SQUARE_METERS, 'American football field', 'American football fields'];
+  }
+  return [FOOTBALL_FIELD_SQUARE_METERS, S.field, S.fields];
+}
 var ACRES_PER_HECTARE = 2.47105;
 // Metres in an international mile — single source shared by the distance tools.
 var MI_METERS = 1609.344;
@@ -134,7 +204,7 @@ var STRINGS = {
     acres: 'acres',
     showAcres: false,
     sep: '  ·  ',
-    shareText: function(ha){ return '¿Cuánto son ' + ha + ' hectáreas en realidad?'; },
+    shareText: function(n, unitName){ return '¿Cuánto son ' + n + ' ' + (unitName || 'hectáreas') + ' en realidad?'; },
     shareDefault: 'Comprueba lo que ocupa una hectárea en el mundo real'
   },
   en: {
@@ -144,7 +214,7 @@ var STRINGS = {
     acres: 'acres',
     showAcres: true,
     sep: '  ·  ',
-    shareText: function(ha){ return 'How big are ' + ha + ' hectares, really?'; },
+    shareText: function(n, unitName){ return 'How big are ' + n + ' ' + (unitName || 'hectares') + ', really?'; },
     shareDefault: 'See how big a hectare really is on a map'
   }
 };
@@ -161,27 +231,42 @@ function formatNumberLocale(value, decimals){
   });
 }
 
-function getEquivalencesText(hectareas){
+// unit: what the visitor typed in (default 'ha'). When it is not hectares,
+// the line also gives the hectares, and acres are left out if they typed them.
+// Counts of a million and up read better in words: "130 million".
+function compactNumberLocale(v){
+  if (v >= 1e6) {
+    var m = v / 1e6;
+    return formatNumberLocale(m, m < 100 ? 1 : 0) + (SITE_LANG === 'en' ? ' million' : ' millones de');
+  }
+  return v < 10 ? formatNumberLocale(v, 2) : formatNumberLocale(Math.round(v));
+}
+
+function getEquivalencesText(hectareas, unit){
   var ha = parseFloat(hectareas);
   if (isNaN(ha) || ha <= 0) {
     return '';
   }
+  unit = unit || 'ha';
   var S = i18n();
   var squareMeters = ha * 10000;
   var squareKm = ha / 100;
-  var footballFields = squareMeters / FOOTBALL_FIELD_SQUARE_METERS;
+  var fu = fieldUnitFor(unit);
+  var footballFields = squareMeters / fu[0];
   var fieldsText = footballFields < 10
     ? formatNumberLocale(footballFields, 1)
-    : formatNumberLocale(Math.round(footballFields));
-  var fieldsLabel = footballFields >= 0.95 && footballFields < 1.05 ? S.field : S.fields;
-  var parts = [
-    formatNumberLocale(squareMeters) + ' m²',
-    formatNumberLocale(squareKm, 2) + ' km²',
-    '≈ ' + fieldsText + ' ' + fieldsLabel
-  ];
-  if (S.showAcres) {
+    : compactNumberLocale(footballFields);
+  var fieldsLabel = footballFields >= 0.95 && footballFields < 1.05 ? fu[1] : fu[2];
+  // Beyond 10,000 km² (a million ha) square metres stop meaning anything.
+  var parts = ha < 1e6 ? [formatNumberLocale(squareMeters) + ' m²'] : [];
+  if (unit !== 'ha') {
+    parts.push(compactNumberLocale(ha) + ' ha');
+  }
+  parts.push(formatNumberLocale(squareKm, squareKm < 1000 ? 2 : 0) + ' km²');
+  parts.push('≈ ' + fieldsText + ' ' + fieldsLabel);
+  if (S.showAcres && unit !== 'acre') {
     var ac = ha * ACRES_PER_HECTARE;
-    var acText = ac < 10 ? formatNumberLocale(ac, 2) : formatNumberLocale(Math.round(ac));
+    var acText = compactNumberLocale(ac);
     parts.push(acText + ' ' + S.acres);
   }
   return parts.join(S.sep);
@@ -189,23 +274,23 @@ function getEquivalencesText(hectareas){
 
 // Headline comparison alone ("≈ 4.202 campos de fútbol"): the pill drawn
 // over the map in the 2026 layout.
-function getFieldsPill(hectareas){
+function getFieldsPill(hectareas, unit){
   var ha = parseFloat(hectareas);
   if (isNaN(ha) || ha <= 0) {
     return '';
   }
-  var S = i18n();
-  var footballFields = (ha * 10000) / FOOTBALL_FIELD_SQUARE_METERS;
+  var fu = fieldUnitFor(unit);
+  var footballFields = (ha * 10000) / fu[0];
   var fieldsText = footballFields < 10
     ? formatNumberLocale(footballFields, 1)
-    : formatNumberLocale(Math.round(footballFields));
-  var fieldsLabel = footballFields >= 0.95 && footballFields < 1.05 ? S.field : S.fields;
+    : compactNumberLocale(footballFields);
+  var fieldsLabel = footballFields >= 0.95 && footballFields < 1.05 ? fu[1] : fu[2];
   return '≈ ' + fieldsText + ' ' + fieldsLabel;
 }
 
-function updateEquivalences(hectareas){
-  $('#equivalences').text(getEquivalencesText(hectareas));
-  $('#map-pill').text(getFieldsPill(hectareas));
+function updateEquivalences(hectareas, unit){
+  $('#equivalences').text(getEquivalencesText(hectareas, unit));
+  $('#map-pill').text(getFieldsPill(hectareas, unit));
 }
 
 // Grows the amount input when the typed number no longer fits its base width
@@ -394,7 +479,7 @@ function trackMap(map) {
     return;
   }
   var TOOL_BY_ID = { hectareas: 'hectares', distance: 'distances', liters: 'liters', kilos: 'kilos', money: 'money', 'area-value': 'converter', 'length-value': 'length_converter', 'volume-value': 'volume_converter' };
-  var UNIT_BY_ID = { hectareas: null, distance: 'distance-unit', liters: 'liters-unit', kilos: 'kilos-unit', money: 'money-scale', 'area-value': 'area-unit', 'length-value': 'length-unit', 'volume-value': 'volume-unit' };
+  var UNIT_BY_ID = { hectareas: 'hectareas-unit', distance: 'distance-unit', liters: 'liters-unit', kilos: 'kilos-unit', money: 'money-scale', 'area-value': 'area-unit', 'length-value': 'length-unit', 'volume-value': 'volume-unit' };
   var SHARE_BY_ID = { 'whatsapp-share': 'whatsapp', 'twitter-share': 'twitter', 'facebook-share': 'facebook', 'url-share': 'copy_link' };
   var toolUsed = false, pendingInput = null, pendingTimer = null;
   // The amount the visitor wanted (2 significant figures) and its unit: the

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7KGFGQLBRJ"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7KGFGQLBRJ');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="/css/style.css" rel="stylesheet">
+<script src="/js/site.js" defer></script>
+<link rel="canonical" href="https://hectareometro.com/en/wildfires-today/">
+<link rel="alternate" hreflang="es" href="https://hectareometro.com/incendios-forestales-hoy/">
+<link rel="alternate" hreflang="en" href="https://hectareometro.com/en/wildfires-today/">
+<link rel="alternate" hreflang="x-default" href="https://hectareometro.com/incendios-forestales-hoy/">
+<title>Wildfires today: how big is each fire, drawn on a map | Hectareometer</title>
+<meta name="description" content="Active US wildfires and the largest of 2026 in the US and Europe, each with its burnt area drawn to scale on a map. NIFC and EFFIS data, updated daily.">
+<meta name="author" content="David González Diez">
+
+<!-- Open Graph data -->
+<meta property="og:title" content="Wildfires today: how big is each fire" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://hectareometro.com/en/wildfires-today/" />
+<meta property="og:description" content="Active US wildfires and the largest of 2026 in the US and Europe, each with its burnt area drawn to scale on a map. NIFC and EFFIS data, updated daily." />
+<meta property="og:site_name" content="Hectareometer" />
+<meta property="og:image" content="https://hectareometro.com/images/logo.png" />
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://hectareometro.com/images/logo.png">
+
+<meta property="og:locale" content="en_GB" />
+
+<!-- Structured data (schema.org) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many wildfires are burning in the US right now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "7 wildfires over 100 acres are not fully contained yet, according to NIFC; the largest is Bee Haven, Hamilton County, Florida, at 2,060 acres. The list is updated every day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What was the largest US wildfire of 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "According to NIFC, Crosswhite, Wheeler County, Oregon, discovered on 16 July 2026, at 342,923 acres (138,776 hectares)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does the wildfire data come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "US fires come from the National Interagency Fire Center (NIFC) and European fires from EFFIS, the EU Copernicus fire information system, which maps burnt areas from satellite. Both figures are provisional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I embed the map of a fire on my website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every fire has an Embed button with the code for its map. It is free and needs no permission; we only ask you to keep the link that comes with it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why a circle instead of the shape of the fire?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the point is to understand its size: the circle has exactly the burnt area, and you can drag it to your own city to compare it with a place you know."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Hectareometer",
+          "item": "https://hectareometro.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Wildfires today",
+          "item": "https://hectareometro.com/en/wildfires-today/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>var PAGE_LANG = 'en'; var PRESET_HECTAREAS = 834; var PRESET_UNIT = 'acre'; var PRESET_AMOUNT = 2060; var PRESET_ZOOM = 13; var PRESET_LAT = 30.4953; var PRESET_LON = -82.8578;</script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+<script src="/js/area-converter-data.js"></script>
+<script src="/js/hectareas-utils.js"></script>
+<script src="/js/hectareas.js"></script>
+<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCKseKyzd2GsrgBOT5D1dLbKWVLMUnN2LE&loading=async&callback=initMap"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4477095176837087" crossorigin="anonymous"></script>
+</head>
+<body data-section="incendios">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/en/"><i></i>Hectareometer</a>
+    <nav class="site-nav" id="site-nav" aria-label="Menu">
+      <a href="/en/">Hectares</a>
+      <a href="/en/distances/">Distances</a>
+      <a href="/en/liters/">Liters</a>
+      <a href="/en/kilos/">Kilos</a>
+      <a href="/en/money/">Money</a>
+      <a href="/en/measure-area/">Measure</a>
+      <a href="/en/articles/">Articles</a>
+    </nav>
+    <div class="hdr-actions">
+      <a class="btn-ghost" href="/incendios-forestales-hoy/" hreflang="es">Español</a>
+      <button type="button" class="btn-ghost btn-icon nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-head">
+      <nav class="breadcrumb-line" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/en/">Hectareometer</a></li>
+    <li><span aria-current="page">Wildfires today</span></li>
+  </ol>
+</nav>
+      <h1 class="ans">Wildfires today: how big is each fire</h1>
+      
+      <p class="sub">The burnt area of each fire, on the map and in acres. Updated on 2 December 2026.</p>
+      <div class="ctl">
+        <label for="hectareas">How big are</label>
+        <input type="text" id="hectareas" class="customizable-parameter" inputmode="decimal" autocomplete="off">
+        <select id="hectareas-unit" aria-label="Area unit"><option value="ha">hectares</option><option value="acre" selected>acres</option><option value="mi2">sq miles</option><option value="km2">km²</option><option value="ft2">sq feet</option><option value="m2">m²</option></select>
+      </div>
+      <p id="equivalences" class="ans-line" aria-live="polite"></p>
+    </div>
+    <div class="hero-visual">
+      <div id="map-container">
+        <div id="map"></div>
+
+        <div class="map-pill" id="map-pill"></div>
+        <div class="map-hint">Drag the map to your city</div>
+      </div>
+    </div>
+    <div class="hero-more">
+
+      <h2 class="eyebrow">Burnt areas to compare</h2>
+      <ul class="related-links">
+        <li><a href="/en/1000-hectares/">1,000 hectares</a></li>
+        <li><a href="/en/1000-acres/">1,000 acres</a></li>
+        <li><a href="/en/100000-hectares/">100,000 hectares</a></li>
+        <li><a href="/en/how-big-is-rhode-island/">How big is Rhode Island?</a></li>
+        <li><a href="/en/true-size-of-countries/">True size of countries</a></li>
+      </ul>
+<details class="share">
+  <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share or embed</summary>
+  <div class="share-body">
+    <div class="share-icons">
+      <a id="whatsapp-share" href="" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.5-1.8-1-1 .8c-.9-.4-1.8-1.3-2.2-2.2l.8-1-1-1.8z"/></svg></a>
+      <a id="twitter-share" href="" target="_blank" rel="noopener" aria-label="X / Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+      <a id="facebook-share" href="" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v6h4v-6h3l1-4h-4V8z"/></svg></a>
+    </div>
+    <label for="url-share">Link</label>
+    <input type="text" id="url-share" readonly>
+    <label for="iframe-share">Iframe</label>
+    <textarea id="iframe-share" rows="3" readonly></textarea>
+    <div class="share-size">
+      <div><label for="iframe-share-width">Width</label><input type="text" id="iframe-share-width" class="customizable-parameter" inputmode="numeric"></div>
+      <div><label for="iframe-share-height">Height</label><input type="text" id="iframe-share-height" class="customizable-parameter" inputmode="numeric"></div>
+    </div>
+  </div>
+</details>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="prose section">
+      <p>
+        <b>Data updated on 2 December 2026.</b> These are the wildfires burning in the United States right
+        now and the largest of 2026 in the US and in Europe, each with its burnt area drawn to scale
+        where it burned. The map above shows
+        the <b>Bee Haven, Hamilton County, Florida</b> fire, at 2,060 acres:
+        drag it to your own city to get a feel for its size.
+      </p>
+
+      <h2>Active wildfires in the US right now</h2>
+      <p>Wildfires over 100 acres that are not fully contained yet, largest first.</p>
+      <div class="fires-wrap"><table class="equiv-table equiv-table-wide fires-table">
+        <thead><tr><th>Date</th><th>Where</th><th>Burnt area</th><th>Map</th></tr></thead>
+        <tbody>
+          <tr><td>21 October 2026</td><td><b>Bee Haven, Hamilton County, Florida</b><br><small>90% contained</small></td><td><b>2,060 acres</b><br><small>834 ha · ≈ 1,559 American football fields</small></td><td><a href="/en/?a=2060&amp;u=acre&amp;lat=30.4953&amp;lon=-82.8578&amp;z=13">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=834&amp;lat=30.4953&amp;lon=-82.8578&amp;z=13&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Bee Haven, Hamilton County, Florida fire: 2,060 acres&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>22 November 2026</td><td><b>Little Ridge, Highland County, Virginia</b><br><small>77% contained</small></td><td><b>1,507 acres</b><br><small>610 ha · ≈ 1,140 American football fields</small></td><td><a href="/en/?a=1507&amp;u=acre&amp;lat=38.3136&amp;lon=-79.7914&amp;z=13">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=610&amp;lat=38.3136&amp;lon=-79.7914&amp;z=13&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Little Ridge, Highland County, Virginia fire: 1,507 acres&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>1 November 2026</td><td><b>Wild River, Coos County, New Hampshire</b><br><small>75% contained</small></td><td><b>821 acres</b><br><small>332 ha · ≈ 620 American football fields</small></td><td><a href="/en/?a=821&amp;u=acre&amp;lat=44.3306&amp;lon=-71.0313&amp;z=13">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=332&amp;lat=44.3306&amp;lon=-71.0313&amp;z=13&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Wild River, Coos County, New Hampshire fire: 821 acres&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>24 November 2026</td><td><b>Dugger, Cleburne County, Alabama</b><br><small>80% contained</small></td><td><b>567 acres</b><br><small>229 ha · ≈ 428 American football fields</small></td><td><a href="/en/?a=567&amp;u=acre&amp;lat=33.8771&amp;lon=-85.5677&amp;z=14">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=229&amp;lat=33.8771&amp;lon=-85.5677&amp;z=14&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Dugger, Cleburne County, Alabama fire: 567 acres&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>9 November 2026</td><td><b>Kessel Lane, Morgan County, West Virginia</b><br><small>80% contained</small></td><td><b>360 acres</b><br><small>146 ha · ≈ 273 American football fields</small></td><td><a href="/en/?a=360&amp;u=acre&amp;lat=39.5261&amp;lon=-78.3147&amp;z=14">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=146&amp;lat=39.5261&amp;lon=-78.3147&amp;z=14&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Kessel Lane, Morgan County, West Virginia fire: 360 acres&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>30 November 2026</td><td><b>Apperson, Osage County, Oklahoma</b><br><small>50% contained</small></td><td><b>311 acres</b><br><small>126 ha · ≈ 235 American football fields</small></td><td><a href="/en/?a=311&amp;u=acre&amp;lat=36.7096&amp;lon=-96.7526&amp;z=14">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=126&amp;lat=36.7096&amp;lon=-96.7526&amp;z=14&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Apperson, Osage County, Oklahoma fire: 311 acres&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>27 November 2026</td><td><b>South Creek, Liberty County, Florida</b></td><td><b>100 acres</b><br><small>40 ha · ≈ 75 American football fields</small></td><td><a href="/en/?a=100&amp;u=acre&amp;lat=30.217&amp;lon=-84.9648&amp;z=15">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=40&amp;lat=30.217&amp;lon=-84.9648&amp;z=15&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;South Creek, Liberty County, Florida fire: 100 acres&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>The largest US wildfires of 2026</h2>
+      <div class="fires-wrap"><table class="equiv-table equiv-table-wide fires-table">
+        <thead><tr><th>Date</th><th>Where</th><th>Burnt area</th><th>Map</th></tr></thead>
+        <tbody>
+          <tr><td>16 July 2026</td><td><b>Crosswhite, Wheeler County, Oregon</b><br><small>100% contained</small></td><td><b>342,923 acres</b><br><small>138,776 ha · ≈ 259,335 American football fields</small></td><td><a href="/en/?a=342923&amp;u=acre&amp;lat=44.8033&amp;lon=-120.1992&amp;z=9">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=138776&amp;lat=44.8033&amp;lon=-120.1992&amp;z=9&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Crosswhite, Wheeler County, Oregon fire: 342,923 acres&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>29 June 2026</td><td><b>Aspen Acres, Custer County, Colorado</b><br><small>96% contained</small></td><td><b>102,007 acres</b><br><small>41,281 ha · ≈ 77,143 American football fields</small></td><td><a href="/en/?a=102007&amp;u=acre&amp;lat=38.0193&amp;lon=-105.0713&amp;z=10">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=41281&amp;lat=38.0193&amp;lon=-105.0713&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Aspen Acres, Custer County, Colorado fire: 102,007 acres&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>24 July 2026</td><td><b>Grasshopper, Wasco County, Oregon</b><br><small>98% contained</small></td><td><b>93,972 acres</b><br><small>38,029 ha · ≈ 71,066 American football fields</small></td><td><a href="/en/?a=93972&amp;u=acre&amp;lat=45.253&amp;lon=-121.5101&amp;z=10">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=38029&amp;lat=45.253&amp;lon=-121.5101&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Grasshopper, Wasco County, Oregon fire: 93,972 acres&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>16 July 2026</td><td><b>Porcupine Ridge, Gilliam County, Oregon</b><br><small>100% contained</small></td><td><b>79,200 acres</b><br><small>32,051 ha · ≈ 59,895 American football fields</small></td><td><a href="/en/?a=79200&amp;u=acre&amp;lat=45.1889&amp;lon=-120.3503&amp;z=10">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=32051&amp;lat=45.1889&amp;lon=-120.3503&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Porcupine Ridge, Gilliam County, Oregon fire: 79,200 acres&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>15 July 2026</td><td><b>Brewer, Jefferson County, Oregon</b><br><small>100% contained</small></td><td><b>70,821 acres</b><br><small>28,660 ha · ≈ 53,558 American football fields</small></td><td><a href="/en/?a=70821&amp;u=acre&amp;lat=44.5886&amp;lon=-120.9071&amp;z=10">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=28660&amp;lat=44.5886&amp;lon=-120.9071&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Brewer, Jefferson County, Oregon fire: 70,821 acres&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>16 July 2026</td><td><b>Hagen, Umatilla County, Oregon</b><br><small>99% contained</small></td><td><b>61,380 acres</b><br><small>24,840 ha · ≈ 46,419 American football fields</small></td><td><a href="/en/?a=61380&amp;u=acre&amp;lat=45.707&amp;lon=-118.269&amp;z=10">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=24840&amp;lat=45.707&amp;lon=-118.269&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Hagen, Umatilla County, Oregon fire: 61,380 acres&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>5 August 2026</td><td><b>Wrights Spring, Klamath County, Oregon</b><br><small>100% contained</small></td><td><b>55,134 acres</b><br><small>22,312 ha · ≈ 41,695 American football fields</small></td><td><a href="/en/?a=55134&amp;u=acre&amp;lat=42.4695&amp;lon=-121.7287&amp;z=10">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=22312&amp;lat=42.4695&amp;lon=-121.7287&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Wrights Spring, Klamath County, Oregon fire: 55,134 acres&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>16 July 2026</td><td><b>Hoag, Gilliam County, Oregon</b><br><small>100% contained</small></td><td><b>50,224 acres</b><br><small>20,325 ha · ≈ 37,982 American football fields</small></td><td><a href="/en/?a=50224&amp;u=acre&amp;lat=45.5622&amp;lon=-120.4051&amp;z=10">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=20325&amp;lat=45.5622&amp;lon=-120.4051&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Hoag, Gilliam County, Oregon fire: 50,224 acres&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>27 June 2026</td><td><b>Snyder, Grand County, Utah</b><br><small>100% contained</small></td><td><b>18,124 acres</b><br><small>7,334 ha · ≈ 13,705 American football fields</small></td><td><a href="/en/?a=18124&amp;u=acre&amp;lat=39.0079&amp;lon=-109.0585&amp;z=11">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=7334&amp;lat=39.0079&amp;lon=-109.0585&amp;z=11&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Snyder, Grand County, Utah fire: 18,124 acres&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>23 July 2026</td><td><b>Cottonwood, Gilliam County, Oregon</b><br><small>100% contained</small></td><td><b>15,658 acres</b><br><small>6,337 ha · ≈ 11,842 American football fields</small></td><td><a href="/en/?a=15658&amp;u=acre&amp;lat=45.4534&amp;lon=-120.4264&amp;z=11">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=6337&amp;lat=45.4534&amp;lon=-120.4264&amp;z=11&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Cottonwood, Gilliam County, Oregon fire: 15,658 acres&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: NIFC.&lt;/p&gt;</textarea></details></td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>The largest wildfires of 2026 in Europe</h2>
+      <p>Mapped by satellite across Europe, the Middle East and North Africa.</p>
+      <div class="fires-wrap"><table class="equiv-table equiv-table-wide fires-table">
+        <thead><tr><th>Date</th><th>Where</th><th>Burnt area</th><th>Map</th></tr></thead>
+        <tbody>
+          <tr><td>7 August 2026</td><td><b>Niebla, Huelva, Spain</b></td><td><b>43,702 ha</b><br><small>≈ 61,207 football pitches</small></td><td><a href="/en/?ha=43702&amp;lat=37.5375&amp;lon=-6.5182&amp;z=10">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=43702&amp;lat=37.5375&amp;lon=-6.5182&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Niebla, Huelva, Spain fire: 43,702 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>22 July 2026</td><td><b>Navaluenga, Ávila, Spain</b></td><td><b>42,458 ha</b><br><small>≈ 59,465 football pitches</small></td><td><a href="/en/?ha=42458&amp;lat=40.3699&amp;lon=-4.5858&amp;z=10">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=42458&amp;lat=40.3699&amp;lon=-4.5858&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Navaluenga, Ávila, Spain fire: 42,458 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>22 July 2026</td><td><b>Porge, Gironde, France</b></td><td><b>37,191 ha</b><br><small>≈ 52,088 football pitches</small></td><td><a href="/en/?ha=37191&amp;lat=44.8408&amp;lon=-1.0326&amp;z=10">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=37191&amp;lat=44.8408&amp;lon=-1.0326&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Porge, Gironde, France fire: 37,191 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>16 July 2026</td><td><b>La Mierla, Guadalajara, Spain</b></td><td><b>33,022 ha</b><br><small>≈ 46,249 football pitches</small></td><td><a href="/en/?ha=33022&amp;lat=41.1023&amp;lon=-3.0707&amp;z=10">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=33022&amp;lat=41.1023&amp;lon=-3.0707&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;La Mierla, Guadalajara, Spain fire: 33,022 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>25 August 2026</td><td><b>Algeria</b></td><td><b>20,705 ha</b><br><small>≈ 28,999 football pitches</small></td><td><a href="/en/?ha=20705&amp;lat=36.7437&amp;lon=6.0524&amp;z=10">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=20705&amp;lat=36.7437&amp;lon=6.0524&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Algeria fire: 20,705 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>20 July 2026</td><td><b>Algeria</b></td><td><b>19,878 ha</b><br><small>≈ 27,840 football pitches</small></td><td><a href="/en/?ha=19878&amp;lat=34.5876&amp;lon=-1.4915&amp;z=11">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=19878&amp;lat=34.5876&amp;lon=-1.4915&amp;z=11&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Algeria fire: 19,878 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>26 August 2026</td><td><b>Algeria</b></td><td><b>16,989 ha</b><br><small>≈ 23,794 football pitches</small></td><td><a href="/en/?ha=16989&amp;lat=36.722&amp;lon=6.197&amp;z=11">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=16989&amp;lat=36.722&amp;lon=6.197&amp;z=11&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Algeria fire: 16,989 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>19 July 2026</td><td><b>Algeria</b></td><td><b>16,465 ha</b><br><small>≈ 23,060 football pitches</small></td><td><a href="/en/?ha=16465&amp;lat=36.159&amp;lon=3.9118&amp;z=11">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=16465&amp;lat=36.159&amp;lon=3.9118&amp;z=11&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Algeria fire: 16,465 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>21 July 2026</td><td><b>Kovin, Јужнобанатска област, Serbia</b></td><td><b>15,656 ha</b><br><small>≈ 21,927 football pitches</small></td><td><a href="/en/?ha=15656&amp;lat=44.8687&amp;lon=21.1651&amp;z=10">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=15656&amp;lat=44.8687&amp;lon=21.1651&amp;z=10&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Kovin, Јужнобанатска област, Serbia fire: 15,656 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+          <tr><td>26 August 2026</td><td><b>Algeria</b></td><td><b>15,144 ha</b><br><small>≈ 21,210 football pitches</small></td><td><a href="/en/?ha=15144&amp;lat=36.6811&amp;lon=5.8246&amp;z=11">See it on the map</a><details class="fire-embed"><summary>Embed</summary><textarea readonly rows="4" aria-label="Embed code">&lt;iframe src=&quot;https://hectareometro.com/iframe.html?ha=15144&amp;lat=36.6811&amp;lon=5.8246&amp;z=11&amp;w=600&amp;h=400&quot; width=&quot;600&quot; height=&quot;400&quot; frameborder=&quot;0&quot; loading=&quot;lazy&quot; title=&quot;Algeria fire: 15,144 ha&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font:13px sans-serif&quot;&gt;Burnt area drawn to scale by &lt;a href=&quot;https://hectareometro.com/en/wildfires-today/&quot;&gt;Hectareometer&lt;/a&gt;. Data: EFFIS (Copernicus).&lt;/p&gt;</textarea></details></td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>For journalists: embed the map of a fire</h2>
+      <p>
+        Every fire in the tables has an <b>Embed</b> button with the code to put its map in a story: a
+        circle with the burnt area over the place where it burned, which your readers can drag to their
+        own town. It is free and needs no permission; we only ask you to keep the link that comes with
+        the map. For any other figure, type it into the <a href="/en/">Hectareometer</a> and use
+        "Share or embed".
+      </p>
+
+      <h2>Where the data comes from</h2>
+      <p>
+        US fires come from the <b>National Interagency Fire Center (NIFC)</b>, which publishes each
+        incident with its size in acres, its containment and its point of origin. European fires come
+        from the <b>European Forest Fire Information System (EFFIS)</b>, part of the EU's Copernicus
+        programme, which maps the burnt area of each fire from satellite. Both are provisional and can
+        change in the following days. This page is updated once a day.
+      </p>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        <dt>How many wildfires are burning in the US right now?</dt>
+        <dd>7 wildfires over 100 acres are not fully contained yet, according to NIFC; the largest is Bee Haven, Hamilton County, Florida, at 2,060 acres. The list is updated every day.</dd>
+
+        <dt>What was the largest US wildfire of 2026?</dt>
+        <dd>According to NIFC, Crosswhite, Wheeler County, Oregon, discovered on 16 July 2026, at 342,923 acres (138,776 hectares).</dd>
+
+        <dt>Where does the wildfire data come from?</dt>
+        <dd>US fires come from the National Interagency Fire Center (NIFC) and European fires from EFFIS, the EU Copernicus fire information system, which maps burnt areas from satellite. Both figures are provisional.</dd>
+
+        <dt>Can I embed the map of a fire on my website?</dt>
+        <dd>Yes. Every fire has an Embed button with the code for its map. It is free and needs no permission; we only ask you to keep the link that comes with it.</dd>
+
+        <dt>Why a circle instead of the shape of the fire?</dt>
+        <dd>Because the point is to understand its size: the circle has exactly the burnt area, and you can drag it to your own city to compare it with a place you know.</dd>
+      </dl>
+
+  </div>
+  <section class="section">
+    <h2 class="eyebrow">Articles</h2>
+    <div class="card-grid">
+        <div class="card card-article">
+          <a href="/en/how-big-is-a-football-field/">
+            <span class="card-kicker">Hectares</span>
+            <h3>A football field is 1.32 acres: 57,600 square feet with the end zones</h3>
+            <p>An American football field is 360 × 160 ft with the end zones: 57,600 sq ft or 1.32 acres (1.10 acres without them). Acres to football fields table, soccer pitch comparison and the field drawn to scale.</p>
+            <span class="card-cta">Read →</span>
+          </a>
+        </div>
+        <div class="card card-article">
+          <a href="/en/how-big-is-the-gta-6-map/">
+            <span class="card-kicker">Hectares</span>
+            <h3>The GTA 6 map is about 150 km²: this is how big that really is</h3>
+            <p>The GTA 6 map is about 150 km² (58 sq mi) with the sea and about 85 km² of land, twice GTA V. Vice City is 13 to 17 km². There is no official Rockstar figure: see it to scale over Miami, New York or London.</p>
+            <span class="card-cta">Read →</span>
+          </a>
+        </div>
+        <div class="card card-article">
+          <a href="/en/origin-of-the-hectare/">
+            <span class="card-kicker">Hectares</span>
+            <h3>A hectare is 10,000 m²: the land unit that was invented by law</h3>
+            <p>A hectare is 10,000 m², a hundred ares. Revolutionary France invented it twice: in 1793 it was called the &quot;are&quot;, and the 1795 law that fixed it never writes the word. How it spread, and why it is not an SI unit.</p>
+            <span class="card-cta">Read →</span>
+          </a>
+        </div>
+        <div class="card card-article">
+          <a href="/en/how-big-is-an-acre/">
+            <span class="card-kicker">Hectares</span>
+            <h3>An acre is 43,560 square feet: a little over half a football pitch</h3>
+            <p>An acre is 43,560 square feet: 4,046.86 m² or 0.4047 hectares, a little over half a football pitch. Acres to hectares table, where it comes from (a day of ploughing with oxen) and why the number is so odd.</p>
+            <span class="card-cta">Read →</span>
+          </a>
+        </div>
+        <div class="card card-article">
+          <a href="/en/area-units/">
+            <span class="card-kicker">Hectares</span>
+            <h3>Hectare, acre and fanega: why land was measured in days of work</h3>
+            <p>A hectare is 10,000 m², an acre 4,046.86 m², and a Spanish fanega depends on the province. Every area unit in one table, and why almost all of them measure a day of work, except the hectare.</p>
+            <span class="card-cta">Read →</span>
+          </a>
+        </div>
+    </div>
+    <p><a href="/en/articles/">All articles →</a></p>
+  </section>
+  <section class="section lenses-block">
+    <h2 class="eyebrow">How much is…?</h2>
+    <div class="lenses">
+      <a class="lens" href="/en/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></svg>Hectares</span><span class="e">How big are 1,000 hectares? See it on a map</span></a>
+      <a class="lens" href="/en/true-size-of-countries/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>True size of countries</span><span class="e">Texas, Greenland or Central Park over your city</span></a>
+      <a class="lens" href="/en/distances/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Distances</span><span class="e">How far is 10 km?</span></a>
+      <a class="lens" href="/en/liters/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>Liters</span><span class="e">How much is a million litres?</span></a>
+      <a class="lens" href="/en/kilos/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21h12l1-12H5l1 12z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>Kilos</span><span class="e">How heavy is 40,000 kg?</span></a>
+      <a class="lens" href="/en/money/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 10h6M9 14h6M12 7v10"/></svg>Money</span><span class="e">How much is a million dollars?</span></a>
+      <a class="lens" href="/en/measure-area/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 12h16M12 4v16"/></svg>Measure an area</span><span class="e">Draw on the map and get the hectares</span></a>
+      <a class="lens" href="/en/measure-distance/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"/><path d="M14 6l1.5 1.5M11 9l1.5 1.5M8 12l1.5 1.5"/></svg>Measure a distance</span><span class="e">Trace a route point by point</span></a>
+      <a class="lens" href="/en/hectares-to-square-meters/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>Area converter</span><span class="e">Hectares to m², acres and km²</span></a>
+      <a class="lens" href="/en/kilometers-to-miles/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>Distance converter</span><span class="e">Kilometres to miles, feet and yards</span></a>
+      <a class="lens" href="/en/liters-to-gallons/"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>Volume converter</span><span class="e">Litres to gallons, pints and m³</span></a>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/en/"><i></i>Hectareometer</a>
+      <p>Hard-to-picture quantities, drawn to scale.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="/en/">Hectareometer</a></li>
+      <li><a href="/en/wildfires-today/">Wildfires today</a></li>
+      <li><a href="/en/true-size-of-countries/">True size of countries</a></li>
+      <li><a href="/en/measure-area/">Measure an area</a></li>
+      <li><a href="/en/measure-distance/">Measure a distance</a></li>
+      <li><a href="/en/distances/">Distances</a></li>
+      <li><a href="/en/liters/">Liters</a></li>
+      <li><a href="/en/kilos/">Kilos</a></li>
+      <li><a href="/en/money/">Money</a></li>
+      <li><a href="/en/hectares-to-square-meters/">Area converter</a></li>
+      <li><a href="/en/kilometers-to-miles/">Distance converter</a></li>
+      <li><a href="/en/liters-to-gallons/">Volume converter</a></li>
+      <li><a href="/en/articles/">Articles</a></li>
+      <li><a href="/en/about/">About · Made with AI</a></li>
+    </ul>
+    <p>by Penguinjournals and <a href="https://twitter.com/buzzkomarketing">@BuzzkoMarketing</a></p>
+  </div>
+</footer>
+</body>
+</html>

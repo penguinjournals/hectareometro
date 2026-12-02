@@ -482,6 +482,15 @@ a.rung:hover { background: var(--sand); text-decoration: none; }
 /* converter results */
 #converter-tool .equiv-table { margin: 16px 0 0; width: auto; min-width: 280px; max-width: 560px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
 #converter-tool .equiv-table td { padding: 11px 14px; }
+/* Wildfire tables (/incendios-forestales-hoy/, /en/wildfires-today/): the
+   table scrolls inside its box on a phone, never the page. */
+.fires-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 20px; }
+.fires-wrap .equiv-table { margin: 0; min-width: 520px; }
+.fires-table td { vertical-align: top; }
+.fires-table small { color: var(--ink-3); font-size: 13px; }
+.fire-embed { margin-top: 6px; }
+.fire-embed summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.fire-embed textarea { display: block; width: 100%; min-width: 180px; margin-top: 6px; padding: 8px; font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--r-s); resize: vertical; }
 #converter-tool .conv-result-value { text-align: right; white-space: nowrap; font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
 
 /* downloadable infographic (built off-screen, captured with html2canvas) */

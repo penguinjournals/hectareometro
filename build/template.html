@@ -25,6 +25,7 @@
 
 <script>var PAGE_LANG = '{{PAGE_LANG}}'; var PRESET_HECTAREAS = {{HA}};{{PRESET_EXTRA}}</script>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+<script src="/js/area-converter-data.js"></script>
 <script src="/js/hectareas-utils.js"></script>
 <script src="/js/hectareas.js"></script>
 <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCKseKyzd2GsrgBOT5D1dLbKWVLMUnN2LE&loading=async&callback=initMap"></script>
@@ -43,7 +44,7 @@
       <div class="ctl">
         <label for="hectareas">{{OVERLAY_PRE}}</label>
         <input type="text" id="hectareas" class="customizable-parameter" inputmode="decimal" autocomplete="off">
-        <span class="ctl-unit">{{OVERLAY_POST}}</span>
+        {{AREA_UNIT_SELECT}}
       </div>
       <p id="equivalences" class="ans-line" aria-live="polite"></p>
     </div>

@@ -54,7 +54,7 @@
   }
   // Which tool this page is about, from <body data-section> (set by the
   // generator and the hand pages). Articles/hubs have no tool → 'none'.
-  var TOOL_BY_SECTION = { hectareas: 'hectares', distancias: 'distances', litros: 'liters', kilos: 'kilos', dinero: 'money', medir: 'measure', 'medir-dist': 'measure_distance', 'conv-area': 'converter', 'conv-dist': 'length_converter', 'conv-vol': 'volume_converter' };
+  var TOOL_BY_SECTION = { hectareas: 'hectares', distancias: 'distances', litros: 'liters', kilos: 'kilos', dinero: 'money', medir: 'measure', 'medir-dist': 'measure_distance', 'conv-area': 'converter', 'conv-dist': 'length_converter', 'conv-vol': 'volume_converter', lugares: 'places', incendios: 'fires' };
   var tool = TOOL_BY_SECTION[document.body.getAttribute('data-section')] || 'none';
 
   // Which navigation elements actually get used.

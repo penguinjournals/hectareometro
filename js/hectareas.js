@@ -6,6 +6,10 @@ var mapCenter;
 var radius;
 var zoomLevel = 12;
 var baseHectareas = 1000;
+// Amount as typed and its unit (#hectareas-unit: ha|acre|mi2|km2|ft2|m2).
+// Everything drawn is in hectares; baseHectareas is derived from these two.
+var baseAmount = null;
+var baseUnit = 'ha';
 var iframeWidth = 400;
 var iframeHeight = 400;
 var baseUrl = 'https://hectareometro.com/';
@@ -25,10 +29,32 @@ function initMap() {
     mapLatitude = PRESET_LAT;
     mapLongitude = PRESET_LON;
   }
+  // Landings in another unit (e.g. /en/5-acres/) preset the amount as typed.
+  if (typeof PRESET_UNIT !== 'undefined' && PRESET_UNIT && areaUnitM2(PRESET_UNIT)
+      && typeof PRESET_AMOUNT !== 'undefined') {
+    baseUnit = PRESET_UNIT;
+    baseAmount = PRESET_AMOUNT;
+  }
   initializeParametersIfSet();
-  $('#hectareas').val(baseHectareas);
+  // A shared link wins over the preset: ?ha= (hectares) or ?a=&u= (any unit).
+  var paramHa = getUrlParameter('ha');
+  var paramA = getUrlParameter('a');
+  var paramU = getUrlParameter('u');
+  if (paramHa !== undefined && parseAreaAmount(paramHa) !== null) {
+    baseUnit = 'ha';
+    baseAmount = paramHa;
+  } else if (paramA !== undefined && paramU !== undefined && areaUnitM2(paramU) && parseAreaAmount(paramA) !== null) {
+    baseUnit = paramU;
+    baseAmount = paramA;
+  }
+  if (baseAmount === null) {
+    baseAmount = baseHectareas;
+  }
+  baseHectareas = toHectares(baseAmount, baseUnit) || baseHectareas;
+  $('#hectareas').val(baseAmount);
+  $('#hectareas-unit').val(baseUnit);
   autoGrowInput('#hectareas');
-  updateEquivalences(baseHectareas);
+  updateEquivalences(baseHectareas, baseUnit);
   $('#iframe-share-width').val(iframeWidth);
   $('#iframe-share-height').val(iframeHeight);
   mapCenter = new google.maps.LatLng(mapLatitude, mapLongitude);
@@ -49,19 +75,22 @@ function initMap() {
     drawCircle(map,radius,mapCenter)
     generateSocialNetworkSharingButtons();
   });
-  $('.customizable-parameter').keyup(function() {
+  var onAmountChange = function() {
     var previousRadius = radius;
-    baseHectareas = $('#hectareas').val();
+    baseUnit = currentAreaUnit();
+    baseHectareas = toHectares($('#hectareas').val(), baseUnit) || 0;
     iframeWidth = $('#iframe-share-width').val();
     iframeHeight = $('#iframe-share-height').val();
     radius = getRadiusInMetersFromHectareas(baseHectareas);
-    updateEquivalences(baseHectareas);
+    updateEquivalences(baseHectareas, baseUnit);
     drawCircle(map,radius,mapCenter);
     if (radius !== previousRadius) {
       fitCircleIfOverflow(map, circle);
     }
     generateSocialNetworkSharingButtons();
-  });
+  };
+  $('.customizable-parameter').keyup(onAmountChange);
+  $('#hectareas-unit').change(onAmountChange);
   var defaultShareText = i18n().shareDefault;
   updateWhatsappShareLink(baseUrl,defaultShareText);
   updateTwitterShareLink(baseUrl,defaultShareText);
