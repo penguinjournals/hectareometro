@@ -736,6 +736,20 @@
   },
   {
     "lang": "es",
+    "slug": "origen-de-la-hectarea",
+    "path": "/origen-de-la-hectarea/",
+    "label": "El origen de la hectárea",
+    "title": "El origen de la hectárea: 10.000 m² inventados por ley en 1795 | Hectareómetro"
+  },
+  {
+    "lang": "en",
+    "slug": "origin-of-the-hectare",
+    "path": "/en/origin-of-the-hectare/",
+    "label": "The origin of the hectare",
+    "title": "The origin of the hectare: 10,000 m² invented by law in 1795 | Hectareometer"
+  },
+  {
+    "lang": "es",
     "slug": "cuanto-mide-el-mapa-de-gta-6",
     "path": "/cuanto-mide-el-mapa-de-gta-6/",
     "label": "¿Cuánto mide el mapa de GTA 6?",

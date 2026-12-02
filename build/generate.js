@@ -2370,7 +2370,7 @@ function areaUnitsArticle(lang) {
         <tbody>
           <tr><td><a href="${conv}?a=1&u=m2">Metro cuadrado</a></td><td>1 m²</td><td>La unidad del Sistema Internacional</td></tr>
           <tr><td><a href="${conv}?a=100&u=m2">Área</a></td><td>100 m²</td><td>Un cuadrado de 10 × 10 m; ley francesa de 1795</td></tr>
-          <tr><td><a href="/1-hectarea/">Hectárea</a></td><td>10.000 m²</td><td>Cien áreas: un cuadrado de 100 × 100 m</td></tr>
+          <tr><td><a href="/origen-de-la-hectarea/">Hectárea</a></td><td>10.000 m²</td><td>Cien áreas: un cuadrado de 100 × 100 m</td></tr>
           <tr><td><a href="${conv}?a=1&u=km2">Kilómetro cuadrado</a></td><td>100 ha</td><td>Un cuadrado de 1 × 1 km</td></tr>
           <tr><td><a href="/cuanto-es-un-acre/">Acre</a></td><td>4.046,86 m²</td><td>Lo que araba una yunta de bueyes en un día</td></tr>
           <tr><td><a href="/cuanto-es-una-fanega/">Fanega de tierra</a></td><td>6.439,56 m² (Castilla)</td><td>La tierra que se siembra con una fanega de grano</td></tr>
@@ -2460,7 +2460,9 @@ function areaUnitsArticle(lang) {
         <b>7 de abril de 1795</b>) creó el <b>área</b>, del latín <i>area</i>, «superficie»: un
         cuadrado de 10 × 10 metros, 100 m². La hectárea son cien áreas, un cuadrado de
         <b>100 × 100 metros</b>, y se eligió porque era el escalón cómodo entre el metro cuadrado,
-        demasiado pequeño para una finca, y el kilómetro cuadrado, demasiado grande.
+        demasiado pequeño para una finca, y el kilómetro cuadrado, demasiado grande. La historia
+        completa, con el «área» que en 1793 medía una hectárea, está en
+        <a href="/origen-de-la-hectarea/">el origen de la hectárea</a>.
       </p>
       <p>
         Curiosamente, <b>la hectárea no es una unidad del Sistema Internacional</b>: la unidad SI de
@@ -2513,7 +2515,7 @@ function areaUnitsArticle(lang) {
           siembra con una fanega de grano, y por eso cambiaba con el suelo y el cultivo.</dd>
 
         <dt>¿De dónde viene la hectárea?</dt>
-        <dd>Del sistema métrico francés. Una ley del 7 de abril de 1795 creó el área, un cuadrado
+        <dd>Del <a href="/origen-de-la-hectarea/">sistema métrico francés</a>. Una ley del 7 de abril de 1795 creó el área, un cuadrado
           de 10 × 10 metros, y la hectárea son cien áreas: un cuadrado de 100 × 100 metros. No es una
           unidad del Sistema Internacional, pero en España es una unidad legal y es la unidad de la
           tierra en toda la Unión Europea.</dd>
@@ -2533,7 +2535,7 @@ function areaUnitsArticle(lang) {
       </p>`;
   return {
     key: 'unidades-superficie', lang: 'es', ha: 1,
-    family: 'hectareas', published: '2026-10-14', modified: '2026-11-03',
+    family: 'hectareas', published: '2026-10-14', modified: '2026-11-13',
     slug: 'unidades-de-superficie',
     path: AREA_UNITS_ALTERNATES.es, alternates: AREA_UNITS_ALTERNATES,
     presetExtra: ' var PRESET_ZOOM = 17; var PRESET_LAT = 40.4155; var PRESET_LON = -3.7074;',
@@ -2584,7 +2586,7 @@ function areaUnitsArticle(lang) {
         <tbody>
           <tr><td><a href="${conv}?a=1&u=m2">Square metre</a></td><td>1 m²</td><td>The International System unit</td></tr>
           <tr><td><a href="${conv}?a=100&u=m2">Are</a></td><td>100 m²</td><td>A 10 × 10 m square; French law of 1795</td></tr>
-          <tr><td><a href="/en/1-hectare/">Hectare</a></td><td>10,000 m²</td><td>A hundred ares: a 100 × 100 m square</td></tr>
+          <tr><td><a href="/en/origin-of-the-hectare/">Hectare</a></td><td>10,000 m²</td><td>A hundred ares: a 100 × 100 m square</td></tr>
           <tr><td><a href="${conv}?a=1&u=km2">Square kilometre</a></td><td>100 ha</td><td>A 1 × 1 km square</td></tr>
           <tr><td><a href="/en/how-big-is-an-acre/">Acre</a></td><td>4,046.86 m²</td><td>What a team of oxen could plough in a day</td></tr>
           <tr><td><a href="${conv}?a=1&u=mi2">Square mile</a></td><td>259 ha</td><td>640 acres: the grid of the US land survey</td></tr>
@@ -2656,7 +2658,9 @@ function areaUnitsArticle(lang) {
         <b>pure geometry</b>. The French law of 18 Germinal Year III (<b>7 April 1795</b>) created
         the <b>are</b>, from the Latin <i>area</i>: a 10 × 10 metre square, 100 m². A hectare is a
         hundred ares, a <b>100 × 100 metre</b> square, chosen because it was the convenient step
-        between the square metre, too small for a farm, and the square kilometre, too big.
+        between the square metre, too small for a farm, and the square kilometre, too big. The
+        whole story, including the "are" that was a hectare in 1793, is in
+        <a href="/en/origin-of-the-hectare/">the origin of the hectare</a>.
       </p>
       <p>
         Oddly, <b>the hectare is not an SI unit</b>: the SI unit of area is the square metre. But
@@ -2702,7 +2706,7 @@ function areaUnitsArticle(lang) {
           Since 1959 that is exactly 4,046.8564224 square metres.</dd>
 
         <dt>Where does the hectare come from?</dt>
-        <dd>From the French metric system. A law of 7 April 1795 created the are, a 10 × 10 metre
+        <dd>From the <a href="/en/origin-of-the-hectare/">French metric system</a>. A law of 7 April 1795 created the are, a 10 × 10 metre
           square, and the hectare is a hundred ares: a 100 × 100 metre square. It is not an SI unit,
           but it is the legal land unit across the European Union and most of the world.</dd>
 
@@ -2721,7 +2725,7 @@ function areaUnitsArticle(lang) {
       </p>`;
   return {
     key: 'unidades-superficie', lang: 'en', ha: 1,
-    family: 'hectareas', published: '2026-10-14', modified: '2026-10-24',
+    family: 'hectareas', published: '2026-10-14', modified: '2026-11-13',
     slug: 'area-units',
     path: AREA_UNITS_ALTERNATES.en, alternates: AREA_UNITS_ALTERNATES,
     presetExtra: ' var PRESET_ZOOM = 17; var PRESET_LAT = 51.5080; var PRESET_LON = -0.1281;',
@@ -2910,7 +2914,7 @@ function acreArticle(lang) {
         una siembra, y por eso varía todavía más.
       </p>
       <p>
-        La excepción es <a href="/1-hectarea/">la hectárea</a>, que no salió del campo sino de una
+        La excepción es <a href="/origen-de-la-hectarea/">la hectárea</a>, que no salió del campo sino de una
         ley: un cuadrado de 100 × 100 metros. Un acre es el 40 % de una hectárea.
       </p>
 
@@ -2983,7 +2987,7 @@ function acreArticle(lang) {
       </p>`;
   return {
     key: 'cuanto-es-un-acre', lang: 'es', ha: 0.4047,
-    family: 'hectareas', published: '2026-10-24', modified: '2026-10-24',
+    family: 'hectareas', published: '2026-10-24', modified: '2026-11-13',
     slug: 'cuanto-es-un-acre',
     path: ACRE_ALTERNATES.es, alternates: ACRE_ALTERNATES,
     presetExtra: ' var PRESET_ZOOM = 18; var PRESET_LAT = 40.45306; var PRESET_LON = -3.68835;',
@@ -3119,7 +3123,7 @@ function acreArticle(lang) {
         and the Egyptian <i>feddan</i> (4,200 m²) what a pair of oxen could work.
       </p>
       <p>
-        The exception is <a href="/en/1-hectare/">the hectare</a>, which came not from the field
+        The exception is <a href="/en/origin-of-the-hectare/">the hectare</a>, which came not from the field
         but from a law: a square 100 metres on each side. An acre is 40% of a hectare.
       </p>
 
@@ -3188,7 +3192,7 @@ function acreArticle(lang) {
       </p>`;
   return {
     key: 'cuanto-es-un-acre', lang: 'en', ha: 0.4047,
-    family: 'hectareas', published: '2026-10-24', modified: '2026-10-24',
+    family: 'hectareas', published: '2026-10-24', modified: '2026-11-13',
     slug: 'how-big-is-an-acre',
     path: ACRE_ALTERNATES.en, alternates: ACRE_ALTERNATES,
     presetExtra: ' var PRESET_ZOOM = 18; var PRESET_LAT = 51.55603; var PRESET_LON = -0.27959;',
@@ -3906,7 +3910,457 @@ function gta6MapArticle(lang) {
   };
 }
 
-const ARTICLES = [burnedAreaArticle(), awsAragonArticle(), eclipseArticle(), solarPlantArticle(), areaUnitsArticle('es'), areaUnitsArticle('en'), acreArticle('es'), acreArticle('en'), fanegaArticle(), gta6MapArticle('es'), gta6MapArticle('en')];
+// El origen de la hectárea. Bilingual spoke of /unidades-de-superficie/ (series
+// «El origen de las unidades», slot 2026-11-13), the contrast piece of the
+// acre and the fanega: those measure work, this one was born from a law.
+// Preset: a one-hectare circle (56,4 m of radius) over an athletics track,
+// because a standard 400 m track encloses almost exactly one hectare: two
+// straights of 84,39 m and bends of 36,50 m of radius give 10.346 m² (computed
+// from the World Athletics marking plan; no source states the area). Estadio
+// de Vallehermoso in Spanish, Crystal Palace athletics stadium in English.
+// Data validated 2026-12-02 (web, primary texts where possible):
+// - Decree of 1-aug-1793, table «Mesures de superficie»: ARE = «carré dont le
+//   côté est de 100 mètres» (10.000 m²), déciare 1.000 m², centiare = a 10 m
+//   square. Law of 18 germinal an III (7-apr-1795), art. 5: «Are, la mesure de
+//   superficie, pour les terrains, égale à un carré de dix mètres de côté»;
+//   art. 6-7 give the prefixes déca, hecto, kilo, myria and say the other
+//   names are composed the same way: the word «hectare» is NOT in the law.
+//   Art. 22 suspends decimal time indefinitely.
+//   https://mjp.univ-perp.fr/france/1793mesures.htm
+// - «Hectare» first attested 25-jul-1795 (La Feuille du cultivateur), from
+//   hect(o)- + are; are from Latin area. https://www.cnrtl.fr/etymologie/hectare
+// - Arrêté of 13 brumaire an IX (4-nov-1800): optional French names, hectare =
+//   arpent, are = perche carrée. Old arpents: Paris 3.419 m², commun 4.221 m²,
+//   eaux et forêts 5.107 m². https://fr.wikipedia.org/wiki/Arpent
+//   Law of 4-jul-1837: metric units only from 1-jan-1840.
+//   https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006060426
+// - Spain: Ley of 19-jul-1849 («La hectárea ó cien áreas, igual á diez mil
+//   metros cuadrados»), own deadline 1-jan-1860, postponed several times;
+//   Real Decreto of 14-feb-1879: compulsory from 1-jul-1880, «improrogables».
+//   https://boe.es/gazeta/dias/1849/07/22/pdfs/GMD-1849-5426.pdf
+//   https://boe.es/gazeta/dias/1879/02/16/pdfs/GMD-1879-47.pdf
+// - SI: the CIPM adopted are, hectare and their symbols in 1879; the SI
+//   Brochure listed the hectare as a non-SI unit «accepted for use with the
+//   SI» until the update of 4-jun-2026 (9th ed., v4.01), whose Table 8 is just
+//   «Non-SI units» and files it under «historical names for decimal multiples
+//   and submultiples of SI units»: 1 ha = 1 hm² = 10⁴ m².
+//   https://www.bipm.org/en/-/2026-06-04-updated-si-brochure-clarifies-the-status-of-non-si-units
+//   Spain: Real Decreto 2032/2009, table 6, still lists it as accepted and
+//   authorised (https://www.boe.es/buscar/act.php?id=BOE-A-2010-927). EU:
+//   Directive 80/181/EEC allows the are for «area of farmland and building
+//   land» and adds that its multiple of 10² «is called a hectare».
+//   https://www.legislation.gov.uk/eudr/1980/181/annex
+// - UK: hectare the primary land unit from 1-oct-1995; Australia's property
+//   industry converted in 1987. https://en.wikipedia.org/wiki/Metrication_in_the_United_Kingdom
+//   https://en.wikipedia.org/wiki/Metrication_in_Australia
+// - Decare (1.000 m²) in use as stremma (Greece), dönüm (Turkey), mål (Norway)
+//   and in Bulgaria. https://en.wikipedia.org/wiki/Hectare
+const HECTARE_ALTERNATES = {
+  es: '/origen-de-la-hectarea/',
+  en: '/en/origin-of-the-hectare/',
+};
+
+function hectareOriginArticle(lang) {
+  if (lang === 'es') {
+  const conv = '/hectareas-a-metros-cuadrados/';
+  const hub = '/unidades-de-superficie/';
+  const track = 'lat=40.4416&lon=-3.70991&z=18';
+  const intro = `      <p>
+        <b>Una hectárea son 10.000 metros cuadrados</b>: un cuadrado de 100 × 100 metros, cien
+        áreas, la centésima parte de un kilómetro cuadrado. Y a diferencia de casi todas las
+        medidas de tierra que hubo antes, no salió del campo sino de un despacho: la inventó la
+        Francia revolucionaria, por ley, entre 1793 y 1795. Lo curioso es que la inventó
+        <b>dos veces</b>, con dos nombres distintos, y que la ley que la creó no llega a escribir
+        la palabra «hectárea».
+      </p>
+      <p>
+        El círculo del mapa es <b><a href="/?ha=1&${track}">una hectárea</a></b> sobre el estadio
+        de Vallehermoso, en Madrid. No es casualidad: una pista de atletismo de 400 metros
+        encierra casi exactamente una hectárea (1,03). Arrástralo hasta un sitio que conozcas.
+        Este artículo forma parte de <a href="${hub}">las unidades de superficie y de dónde
+        vienen</a>, junto a <a href="/cuanto-es-un-acre/">el acre</a> y
+        <a href="/cuanto-es-una-fanega/">la fanega</a>, que miden trabajo. Si solo quieres el
+        número, el <a href="${conv}?a=1&u=ha">conversor de superficies</a> lo hace al instante.
+      </p>
+
+      <h2>1793: cuando el área medía una hectárea</h2>
+      <p>
+        El primer intento es de 1793. El decreto del 1 de agosto de ese año, el que puso en marcha
+        el sistema métrico provisional, definió la unidad de superficie para la tierra con el
+        nombre de <b><i>are</i></b>, del latín <i>area</i>, y le dio el tamaño de un cuadrado de
+        <b>cien metros de lado</b>. Es decir: el «área» original eran 10.000 m², lo que hoy
+        llamamos hectárea. Sus divisiones eran la <i>déciare</i>, de 1.000 m², y la
+        <i>centiare</i>, que era un cuadrado de diez metros de lado.
+      </p>
+      <p>
+        Aquel tamaño no era caprichoso. Un cuadrado de cien metros se parecía a lo que un
+        agricultor francés ya manejaba: el <i>arpent</i>, que según su tipo medía de
+        <a href="${conv}?a=3419&u=m2">3.419</a> a <a href="${conv}?a=5107&u=m2">5.107 m²</a>. La
+        unidad nueva valía por dos o tres de las viejas.
+      </p>
+
+      <h2>1795: la ley que encogió el área y no escribió «hectárea»</h2>
+      <p>
+        Dos años después, la ley del 18 de germinal del año III, el <b>7 de abril de 1795</b>,
+        reordenó todo el sistema y cambió de idea. Su artículo 5 define el <i>are</i> como la
+        medida de superficie para los terrenos, «igual a un cuadrado de diez metros de lado»:
+        <b>100 m²</b>, cien veces menos que en 1793. El nombre se quedó; el tamaño, no.
+      </p>
+      <p>
+        La misma ley creó los prefijos <i>déca</i>, <i>hecto</i>, <i>kilo</i> y <i>myria</i>, y se
+        limitó a decir que los nombres de las demás medidas se formarían igual. Así que la
+        hectárea no aparece escrita en ella: se deduce. <b>Hecto</b> viene del griego
+        <i>hekatón</i>, «cien», y <b>hecto + área</b> da hectárea: cien áreas. La palabra está
+        documentada por primera vez tres meses más tarde, en julio de 1795, en un periódico para
+        agricultores.
+      </p>
+      <p>
+        Un detalle que retrata la época: esa misma ley de 1795 es la que suspendió
+        «indefinidamente» la hora decimal, el día de diez horas de cien minutos. De los inventos
+        decimales de la Revolución, el metro, el litro, el gramo y la hectárea sobrevivieron; el
+        reloj no.
+      </p>
+
+      <h2>Por qué triunfó la hectárea y no el área</h2>
+      <p>
+        Porque el área de 100 m² se quedó pequeña para el campo. Un campo de fútbol son 71 áreas y
+        una finca modesta de cincuenta hectáreas serían 5.000. La unidad útil era justo la que la
+        ley no nombraba, la de cien áreas, y es la que acabó dando nombre a todo: nadie dice que
+        ha ardido un millón de áreas.
+      </p>
+      <table class="equiv-table">
+        <thead><tr><th>Unidad</th><th>Cuánto es</th><th>Dónde se usa</th></tr></thead>
+        <tbody>
+          <tr><td>Centiárea</td><td>1 m²</td><td>La última cifra de una escritura</td></tr>
+          <tr><td><a href="${conv}?a=100&u=m2">Área</a></td><td>100 m²</td><td>Un cuadrado de 10 × 10 m</td></tr>
+          <tr><td><a href="${conv}?a=1000&u=m2">Decárea</a></td><td>1.000 m²</td><td>Es el <i>stremma</i> griego, el <i>dönüm</i> turco y el <i>mål</i> noruego</td></tr>
+          <tr><td><a href="/1-hectarea/">Hectárea</a></td><td>10.000 m²</td><td>La tierra en casi todo el mundo</td></tr>
+          <tr><td><a href="/100-hectareas/">Kilómetro cuadrado</a></td><td>100 hectáreas</td><td>Municipios, países, incendios grandes</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Las tres primeras siguen vivas en los papeles. La superficie de una finca se sigue
+        expresando en <b>hectáreas, áreas y centiáreas</b>, que es una forma de escribir metros
+        cuadrados de dos en dos cifras: 2 hectáreas, 35 áreas y 10 centiáreas son 23.510 m².
+      </p>
+
+      <h2>1800: el intento de llamarla «arpent»</h2>
+      <p>
+        A los franceses los nombres griegos les sonaban raros, y el gobierno cedió. Un decreto del
+        4 de noviembre de 1800 permitió usar nombres «franceses» para las medidas nuevas: la
+        hectárea podía llamarse <i>arpent</i> y el área, <i>perche carrée</i>. La hectárea pasó
+        cuarenta años con dos nombres, hasta que una ley de 1837 hizo obligatorio el sistema
+        métrico, con sus nombres propios, desde el 1 de enero de 1840.
+      </p>
+
+      <h2>España: legal en 1849, obligatoria en 1880</h2>
+      <p>
+        España adoptó el sistema métrico con la Ley de Pesas y Medidas del <b>19 de julio de
+        1849</b>, que define las tres unidades de tierra: «La hectárea ó cien áreas, igual á diez
+        mil metros cuadrados», el área y la centiárea. La ley se daba de plazo hasta 1860 y no lo
+        cumplió: después de varias prórrogas, un real decreto de 1879 fijó como fecha definitiva
+        el <b>1 de julio de 1880</b>.
+      </p>
+      <p>
+        Tardó porque sustituía a un mundo entero. Cada provincia medía su tierra a su manera, y la
+        hectárea venía a jubilar a <a href="/cuanto-es-una-fanega/">la fanega</a>, que iba de 715
+        a 7.006 m² según dónde estuviera la finca, a la aranzada, a la yugada, al ferrado y al día
+        de bueyes. Una hectárea son 1,55 fanegas de marco real.
+      </p>
+
+      <h2>No es del Sistema Internacional, y desde 2026 lo es un poco menos</h2>
+      <p>
+        La unidad de superficie del Sistema Internacional es el metro cuadrado. La hectárea es una
+        invitada antigua: el Comité Internacional de Pesas y Medidas adoptó el área, la hectárea y
+        sus símbolos en 1879, y durante décadas el folleto oficial del SI la incluyó entre las
+        unidades ajenas al sistema cuyo uso se aceptaba con él.
+      </p>
+      <p>
+        Eso cambió en <b>junio de 2026</b>. La Oficina Internacional de Pesas y Medidas actualizó
+        el folleto y retiró esa etiqueta: ahora la hectárea figura en una lista de «unidades no
+        SI», como <b>nombre histórico</b> de un múltiplo decimal, el hectómetro cuadrado. No se
+        prohíbe ni se desaconseja; simplemente deja de tener un estatus especial.
+      </p>
+      <p>
+        En la práctica no cambia nada. En España sigue siendo una unidad legal por el Real Decreto
+        2032/2009, y la directiva europea de unidades de medida autoriza el área para medir tierras
+        agrícolas y terrenos edificables y precisa que su múltiplo de cien se llama hectárea. Es
+        la unidad de la tierra en toda la Unión Europea.
+      </p>
+
+      <h2>Dónde manda la hectárea y dónde el acre</h2>
+      <p>
+        Hoy la hectárea mide la tierra en casi todo el planeta. El Reino Unido la convirtió en su
+        unidad principal el 1 de octubre de 1995, y el sector inmobiliario de Australia se pasó en
+        1987. El gran territorio que queda fuera es Estados Unidos, que sigue con
+        <a href="/cuanto-es-un-acre/">el acre</a>: una hectárea son 2,47 acres.
+      </p>
+
+      <h2>Una hectárea en cosas que conoces</h2>
+      <ul class="examples-list">
+        <li>Un <b>cuadrado de 100 metros de lado</b>, o un círculo de 56,4 metros de radio.</li>
+        <li>Lo que encierra una <b>pista de atletismo</b> de 400 metros: 1,03 hectáreas.</li>
+        <li><a href="/hectarea-campo-de-futbol/"><b>1,4 campos de fútbol</b></a>: un campo de 105 ×
+          68 metros se queda en 0,71 hectáreas.</li>
+        <li>2,47 <a href="/cuanto-es-un-acre/">acres</a> o 1,55
+          <a href="/cuanto-es-una-fanega/">fanegas</a> castellanas.</li>
+        <li>Y hacia arriba: <a href="/10-hectareas/">10 hectáreas</a>,
+          <a href="/100-hectareas/">100 hectáreas</a> (un kilómetro cuadrado) o
+          <a href="/1000-hectareas/">1.000 hectáreas</a>, dibujadas sobre el mapa.</li>
+      </ul>
+
+      <h2>Preguntas frecuentes sobre la hectárea</h2>
+      <dl class="faq">
+        <dt>¿Cuántos metros cuadrados tiene una hectárea?</dt>
+        <dd>Una hectárea tiene <a href="${conv}?a=1&u=ha">10.000 metros cuadrados</a>: un cuadrado
+          de 100 × 100 metros. Son cien áreas, o la centésima parte de un kilómetro cuadrado.</dd>
+
+        <dt>¿Quién inventó la hectárea?</dt>
+        <dd>La Francia revolucionaria, al crear el sistema métrico. Un decreto de 1793 definió una
+          unidad de tierra de 100 × 100 metros, y la ley del 7 de abril de 1795 fijó el área en 100
+          m² y los prefijos de los que sale la hectárea, que son cien áreas.</dd>
+
+        <dt>¿Por qué se llama hectárea?</dt>
+        <dd>Porque es un «hecto-área»: cien áreas. Hecto viene del griego hekatón, «cien», y área
+          del latín area, «superficie». El área es un cuadrado de 10 × 10 metros, 100 m².</dd>
+
+        <dt>¿Es la hectárea una unidad del Sistema Internacional?</dt>
+        <dd>No. La unidad de superficie del Sistema Internacional es el metro cuadrado. La hectárea
+          es una unidad ajena al sistema, equivalente a un hectómetro cuadrado, que sigue siendo
+          legal en España y en toda la Unión Europea para medir la tierra.</dd>
+
+        <dt>¿Cuánto es un área y cuánto una centiárea?</dt>
+        <dd>Un área son <a href="${conv}?a=100&u=m2">100 metros cuadrados</a> y una centiárea, un
+          metro cuadrado. Una hectárea tiene 100 áreas y 10.000 centiáreas.</dd>
+
+        <dt>¿Desde cuándo se usa la hectárea en España?</dt>
+        <dd>Es legal desde la Ley de Pesas y Medidas del 19 de julio de 1849, pero no fue
+          obligatoria de forma general hasta el 1 de julio de 1880, después de varias prórrogas.
+          Sustituyó a la <a href="/cuanto-es-una-fanega/">fanega</a> y a las demás medidas
+          agrarias de cada provincia.</dd>
+      </dl>
+      <p>
+        ¿Quieres verla? Escribe cualquier número de hectáreas en el <a href="/">Hectareómetro</a>
+        y se dibuja a escala sobre tu ciudad, o <a href="/medir-superficie/">mide una
+        superficie</a> dibujándola tú. La historia completa, con el acre y la fanega, está en
+        <a href="${hub}">las unidades de superficie</a>; y la de la otra gran unidad que salió de
+        aquella misma ley, en <a href="/origen-del-metro/">el origen del metro</a>.
+      </p>`;
+  return {
+    key: 'origen-de-la-hectarea', lang: 'es', ha: 1,
+    family: 'hectareas', published: '2026-11-13', modified: '2026-11-13',
+    slug: 'origen-de-la-hectarea',
+    path: HECTARE_ALTERNATES.es, alternates: HECTARE_ALTERNATES,
+    presetExtra: ' var PRESET_ZOOM = 18; var PRESET_LAT = 40.4416; var PRESET_LON = -3.70991;',
+    title: 'El origen de la hectárea: 10.000 m² inventados por ley en 1795 | Hectareómetro',
+    description: 'Una hectárea son 10.000 m², cien áreas. La inventó la Francia revolucionaria dos veces: en 1793 se llamaba «área», y la ley de 1795 que la fijó no escribe la palabra. Cómo llegó a España y por qué no es del Sistema Internacional.',
+    h1: 'Una hectárea son 10.000 m²: la unidad de tierra que se inventó por ley',
+    intro,
+    question: '¿Cuántos metros cuadrados tiene una hectárea?',
+    answer: 'Una hectárea tiene 10.000 metros cuadrados: un cuadrado de 100 × 100 metros. Son cien áreas, o la centésima parte de un kilómetro cuadrado.',
+    faqs: [
+      { q: '¿Cuántos metros cuadrados tiene una hectárea?', a: 'Una hectárea tiene 10.000 metros cuadrados: un cuadrado de 100 × 100 metros. Son cien áreas, o la centésima parte de un kilómetro cuadrado.' },
+      { q: '¿Quién inventó la hectárea?', a: 'La Francia revolucionaria, al crear el sistema métrico. Un decreto de 1793 definió una unidad de tierra de 100 × 100 metros, y la ley del 7 de abril de 1795 fijó el área en 100 m² y los prefijos de los que sale la hectárea, que son cien áreas.' },
+      { q: '¿Por qué se llama hectárea?', a: 'Porque es un «hecto-área»: cien áreas. Hecto viene del griego hekatón, «cien», y área del latín area, «superficie». El área es un cuadrado de 10 × 10 metros, 100 m².' },
+      { q: '¿Es la hectárea una unidad del Sistema Internacional?', a: 'No. La unidad de superficie del Sistema Internacional es el metro cuadrado. La hectárea es una unidad ajena al sistema, equivalente a un hectómetro cuadrado, que sigue siendo legal en España y en toda la Unión Europea para medir la tierra.' },
+      { q: '¿Cuánto es un área y cuánto una centiárea?', a: 'Un área son 100 metros cuadrados y una centiárea, un metro cuadrado. Una hectárea tiene 100 áreas y 10.000 centiáreas.' },
+      { q: '¿Desde cuándo se usa la hectárea en España?', a: 'Es legal desde la Ley de Pesas y Medidas del 19 de julio de 1849, pero no fue obligatoria de forma general hasta el 1 de julio de 1880, después de varias prórrogas. Sustituyó a la fanega y a las demás medidas agrarias de cada provincia.' },
+    ],
+    linkLabel: 'El origen de la hectárea',
+  };
+  }
+
+  // English mirror (universal topic). Preset over the Crystal Palace athletics
+  // stadium in London; the Spanish adoption story gives way to who uses the
+  // hectare today.
+  const conv = '/en/hectares-to-square-meters/';
+  const hub = '/en/area-units/';
+  const track = 'lat=51.41916&lon=-0.0688&z=17';
+  const intro = `      <p>
+        <b>A hectare is 10,000 square metres</b>: a square 100 metres on each side, a hundred
+        ares, a hundredth of a square kilometre, or 2.47 acres. And unlike almost every land
+        measure before it, it did not come from the field but from a desk: revolutionary France
+        invented it, by law, between 1793 and 1795. The odd part is that France invented it
+        <b>twice</b>, under two different names, and that the law that created it never writes
+        the word "hectare".
+      </p>
+      <p>
+        The circle on the map is <b><a href="/en/?ha=1&${track}">one hectare</a></b> over the
+        athletics stadium at Crystal Palace, in London. That is no accident: a standard 400-metre
+        running track encloses almost exactly one hectare (1.03). Drag it to a place you know.
+        This article is part of <a href="${hub}">area units and where they come from</a>,
+        alongside <a href="/en/how-big-is-an-acre/">the acre</a>, which measures a day of work.
+        If you only want the number, the <a href="${conv}?a=1&u=ha">area converter</a> does it
+        instantly.
+      </p>
+
+      <h2>1793: when the are was a hectare</h2>
+      <p>
+        The first attempt dates from 1793. The decree of 1 August that year, which launched the
+        provisional metric system, defined the unit of land area under the name
+        <b><i>are</i></b>, from Latin <i>area</i>, and made it a square <b>one hundred metres on
+        each side</b>. In other words, the original are was 10,000 m², what we now call a
+        hectare. Its subdivisions were the <i>déciare</i>, 1,000 m², and the <i>centiare</i>,
+        which was a square ten metres on each side.
+      </p>
+      <p>
+        That size was not arbitrary. A hundred-metre square was close to what a French farmer
+        already worked with: the <i>arpent</i>, which ranged from
+        <a href="${conv}?a=3419&u=m2">3,419</a> to <a href="${conv}?a=5107&u=m2">5,107 m²</a>
+        depending on its type. The new unit was worth two or three of the old ones.
+      </p>
+
+      <h2>1795: the law that shrank the are and never wrote "hectare"</h2>
+      <p>
+        Two years later, the law of 18 Germinal, Year III, <b>7 April 1795</b>, reorganised the
+        whole system and changed its mind. Article 5 defines the <i>are</i> as the measure of
+        area for land, "equal to a square ten metres on each side": <b>100 m²</b>, a hundred
+        times smaller than in 1793. The name stayed; the size did not.
+      </p>
+      <p>
+        The same law created the prefixes <i>déca</i>, <i>hecto</i>, <i>kilo</i> and
+        <i>myria</i>, and simply said that the names of the other measures would be formed the
+        same way. So the hectare is not written in it: it is implied. <b>Hecto</b> comes from
+        Greek <i>hekatón</i>, "hundred", and <b>hecto + are</b> gives hectare: a hundred ares.
+        The word is first recorded three months later, in July 1795, in a newspaper for farmers.
+      </p>
+      <p>
+        One detail captures the period: that same 1795 law is the one that suspended decimal
+        time "indefinitely", the ten-hour day of hundred-minute hours. Of the Revolution's
+        decimal inventions, the metre, the litre, the gram and the hectare survived; the clock
+        did not.
+      </p>
+
+      <h2>Why the hectare won and the are did not</h2>
+      <p>
+        Because a 100 m² are turned out too small for farmland. A football pitch is 71 ares, and
+        a modest fifty-hectare farm would be 5,000. The useful unit was exactly the one the law
+        did not name, a hundred ares, and it ended up naming everything: nobody says a million
+        ares have burned.
+      </p>
+      <table class="equiv-table">
+        <thead><tr><th>Unit</th><th>How much</th><th>Where it is used</th></tr></thead>
+        <tbody>
+          <tr><td>Centiare</td><td>1 m²</td><td>A 1 × 1 m square</td></tr>
+          <tr><td><a href="${conv}?a=100&u=m2">Are</a></td><td>100 m²</td><td>A 10 × 10 m square</td></tr>
+          <tr><td><a href="${conv}?a=1000&u=m2">Decare</a></td><td>1,000 m²</td><td>The Greek <i>stremma</i>, the Turkish <i>dönüm</i> and the Norwegian <i>mål</i></td></tr>
+          <tr><td><a href="/en/1-hectare/">Hectare</a></td><td>10,000 m²</td><td>Land almost everywhere</td></tr>
+          <tr><td><a href="/en/100-hectares/">Square kilometre</a></td><td>100 hectares</td><td>Towns, countries, big wildfires</td></tr>
+        </tbody>
+      </table>
+
+      <h2>1800: the attempt to call it an arpent</h2>
+      <p>
+        The Greek names sounded strange to the French, and the government gave way. A decree of
+        4 November 1800 allowed "French" names for the new measures: the hectare could be called
+        an <i>arpent</i> and the are a <i>perche carrée</i>. The hectare spent forty years with
+        two names, until a law of 1837 made the metric system, with its own names, compulsory
+        from 1 January 1840.
+      </p>
+
+      <h2>Not an SI unit, and since 2026 a little less of one</h2>
+      <p>
+        The SI unit of area is the square metre. The hectare is a long-standing guest: the
+        International Committee for Weights and Measures adopted the are, the hectare and their
+        symbols in 1879, and for decades the official SI Brochure listed it among the non-SI
+        units "accepted for use with" the system.
+      </p>
+      <p>
+        That changed in <b>June 2026</b>. The International Bureau of Weights and Measures
+        updated the brochure and dropped that label: the hectare now sits in a plain list of
+        "non-SI units", as a <b>historical name</b> for a decimal multiple, the square
+        hectometre. It is neither banned nor discouraged; it simply no longer has a special
+        status.
+      </p>
+      <p>
+        In practice nothing changes. European law authorises the are for measuring farmland and
+        building land and adds that its multiple of a hundred is called a hectare, and it remains
+        the unit of land across the European Union.
+      </p>
+
+      <h2>Where the hectare rules, and where the acre does</h2>
+      <p>
+        Spain made the hectare legal in 1849 and needed until 1 July 1880 to make it compulsory,
+        because every province measured land its own way. The United Kingdom made it the primary
+        unit for land on 1 October 1995, and Australia's property industry switched in 1987. The
+        big territory left outside is the United States, which keeps
+        <a href="/en/how-big-is-an-acre/">the acre</a>: a hectare is 2.47 acres.
+      </p>
+
+      <h2>A hectare in things you know</h2>
+      <ul class="examples-list">
+        <li>A <b>square 100 metres on each side</b>, or a circle with a radius of 56.4 metres.</li>
+        <li>What a 400-metre <b>running track</b> encloses: 1.03 hectares.</li>
+        <li><a href="/en/hectare-football-field/"><b>1.4 football pitches</b></a>: a 105 × 68
+          metre pitch is only 0.71 hectares.</li>
+        <li><a href="/en/how-big-is-an-acre/">2.47 acres</a>, or 107,639 square feet.</li>
+        <li>And going up: <a href="/en/10-hectares/">10 hectares</a>,
+          <a href="/en/100-hectares/">100 hectares</a> (a square kilometre) or
+          <a href="/en/1000-hectares/">1,000 hectares</a>, drawn on the map.</li>
+      </ul>
+
+      <h2>Frequently asked questions about the hectare</h2>
+      <dl class="faq">
+        <dt>How many square metres are in a hectare?</dt>
+        <dd>A hectare is <a href="${conv}?a=1&u=ha">10,000 square metres</a>: a square 100 metres
+          on each side. It is a hundred ares, a hundredth of a square kilometre, or 2.47
+          acres.</dd>
+
+        <dt>Who invented the hectare?</dt>
+        <dd>Revolutionary France, when it created the metric system. A decree of 1793 defined a
+          land unit of 100 × 100 metres, and the law of 7 April 1795 fixed the are at 100 m² and
+          the prefixes that give the hectare, which is a hundred ares.</dd>
+
+        <dt>Why is it called a hectare?</dt>
+        <dd>Because it is a "hecto-are": a hundred ares. Hecto comes from Greek hekatón,
+          "hundred", and are from Latin area. An are is a 10 × 10 metre square, 100 m².</dd>
+
+        <dt>Is the hectare an SI unit?</dt>
+        <dd>No. The SI unit of area is the square metre. The hectare is a non-SI unit, equal to
+          one square hectometre, that remains the legal unit for land across the European Union
+          and most of the world.</dd>
+
+        <dt>What is an are?</dt>
+        <dd>An are is <a href="${conv}?a=100&u=m2">100 square metres</a>, a 10 × 10 metre square.
+          A hectare is 100 ares, and a centiare is one square metre.</dd>
+
+        <dt>Which countries use hectares?</dt>
+        <dd>Almost all of them. The hectare is the unit of land in the European Union, the United
+          Kingdom since 1995, Australia and most of the world. The main exception is the United
+          States, which measures land in acres.</dd>
+      </dl>
+      <p>
+        Want to see one? Type any number of hectares into the <a href="/en/">Hectareometer</a>
+        and it is drawn to scale over your city, or <a href="/en/measure-area/">measure an
+        area</a> by drawing it yourself. The whole story, with the acre, is in
+        <a href="${hub}">area units</a>; and the story of the other great unit born from that
+        same law is in <a href="/en/origin-of-the-metre/">the origin of the metre</a>.
+      </p>`;
+  return {
+    key: 'origen-de-la-hectarea', lang: 'en', ha: 1,
+    family: 'hectareas', published: '2026-11-13', modified: '2026-11-13',
+    slug: 'origin-of-the-hectare',
+    path: HECTARE_ALTERNATES.en, alternates: HECTARE_ALTERNATES,
+    presetExtra: ' var PRESET_ZOOM = 17; var PRESET_LAT = 51.41916; var PRESET_LON = -0.0688;',
+    title: 'The origin of the hectare: 10,000 m² invented by law in 1795 | Hectareometer',
+    description: 'A hectare is 10,000 m², a hundred ares. Revolutionary France invented it twice: in 1793 it was called the "are", and the 1795 law that fixed it never writes the word. How it spread, and why it is not an SI unit.',
+    h1: 'A hectare is 10,000 m²: the land unit that was invented by law',
+    intro,
+    question: 'How many square metres are in a hectare?',
+    answer: 'A hectare is 10,000 square metres: a square 100 metres on each side. It is a hundred ares, a hundredth of a square kilometre, or 2.47 acres.',
+    faqs: [
+      { q: 'How many square metres are in a hectare?', a: 'A hectare is 10,000 square metres: a square 100 metres on each side. It is a hundred ares, a hundredth of a square kilometre, or 2.47 acres.' },
+      { q: 'Who invented the hectare?', a: 'Revolutionary France, when it created the metric system. A decree of 1793 defined a land unit of 100 × 100 metres, and the law of 7 April 1795 fixed the are at 100 m² and the prefixes that give the hectare, which is a hundred ares.' },
+      { q: 'Why is it called a hectare?', a: 'Because it is a "hecto-are": a hundred ares. Hecto comes from Greek hekatón, "hundred", and are from Latin area. An are is a 10 × 10 metre square, 100 m².' },
+      { q: 'Is the hectare an SI unit?', a: 'No. The SI unit of area is the square metre. The hectare is a non-SI unit, equal to one square hectometre, that remains the legal unit for land across the European Union and most of the world.' },
+      { q: 'What is an are?', a: 'An are is 100 square metres, a 10 × 10 metre square. A hectare is 100 ares, and a centiare is one square metre.' },
+      { q: 'Which countries use hectares?', a: 'Almost all of them. The hectare is the unit of land in the European Union, the United Kingdom since 1995, Australia and most of the world. The main exception is the United States, which measures land in acres.' },
+    ],
+    linkLabel: 'The origin of the hectare',
+  };
+}
+
+const ARTICLES = [burnedAreaArticle(), awsAragonArticle(), eclipseArticle(), solarPlantArticle(), areaUnitsArticle('es'), areaUnitsArticle('en'), acreArticle('es'), acreArticle('en'), fanegaArticle(), hectareOriginArticle('es'), hectareOriginArticle('en'), gta6MapArticle('es'), gta6MapArticle('en')];
 
 // ---- liters landing pages ------------------------------------------------
 

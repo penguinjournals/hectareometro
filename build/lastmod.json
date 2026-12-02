@@ -1,11 +1,11 @@
 {
   "/": {
-    "fingerprint": "18f105dbca75764a",
-    "lastmod": "2026-11-23"
+    "fingerprint": "0b677ddc6da70601",
+    "lastmod": "2026-12-02"
   },
   "/en/": {
-    "fingerprint": "dc4d83c96d0efce5",
-    "lastmod": "2026-11-23"
+    "fingerprint": "b6d962914a1bef4b",
+    "lastmod": "2026-12-02"
   },
   "/medir-superficie/": {
     "fingerprint": "64f1190fa6b6c5a7",
@@ -56,12 +56,12 @@
     "lastmod": "2026-10-14"
   },
   "/hectareas-a-metros-cuadrados/": {
-    "fingerprint": "8f734c061a25cc04",
-    "lastmod": "2026-11-11"
+    "fingerprint": "6b671d4e0635b6aa",
+    "lastmod": "2026-12-02"
   },
   "/en/hectares-to-square-meters/": {
-    "fingerprint": "a8e6647e3d74ffa7",
-    "lastmod": "2026-11-11"
+    "fingerprint": "e8066abb353fd154",
+    "lastmod": "2026-12-02"
   },
   "/kilometros-a-millas/": {
     "fingerprint": "7849e31e416304b8",
@@ -80,12 +80,12 @@
     "lastmod": "2026-12-02"
   },
   "/articulos/": {
-    "fingerprint": "0ee1882a85293441",
-    "lastmod": "2026-11-23"
+    "fingerprint": "d78fbed74ec0f7bf",
+    "lastmod": "2026-12-02"
   },
   "/en/articles/": {
-    "fingerprint": "fa85a27cabff5a58",
-    "lastmod": "2026-11-23"
+    "fingerprint": "b4f1115d36bd181a",
+    "lastmod": "2026-12-02"
   },
   "/acerca-de/": {
     "fingerprint": "ab152fd4764f2148",
@@ -496,24 +496,32 @@
     "lastmod": "2026-08-18"
   },
   "/unidades-de-superficie/": {
-    "fingerprint": "3e0dfd42f0c1ec7f",
-    "lastmod": "2026-11-03"
+    "fingerprint": "ffa7261b8b08b423",
+    "lastmod": "2026-11-13"
   },
   "/en/area-units/": {
-    "fingerprint": "aa3d866363db0f8a",
-    "lastmod": "2026-10-24"
+    "fingerprint": "e964764bb6bbe913",
+    "lastmod": "2026-11-13"
   },
   "/cuanto-es-un-acre/": {
-    "fingerprint": "11de295e88555de9",
-    "lastmod": "2026-10-24"
+    "fingerprint": "9d328558a73b3fbd",
+    "lastmod": "2026-11-13"
   },
   "/en/how-big-is-an-acre/": {
-    "fingerprint": "32765ba3602b720c",
-    "lastmod": "2026-10-24"
+    "fingerprint": "a6067fcf12bb1dbe",
+    "lastmod": "2026-11-13"
   },
   "/cuanto-es-una-fanega/": {
     "fingerprint": "2fa392ebc9367809",
     "lastmod": "2026-11-03"
+  },
+  "/origen-de-la-hectarea/": {
+    "fingerprint": "ba7aee3628d18b66",
+    "lastmod": "2026-11-13"
+  },
+  "/en/origin-of-the-hectare/": {
+    "fingerprint": "ac324a67051768ec",
+    "lastmod": "2026-11-13"
   },
   "/cuanto-mide-el-mapa-de-gta-6/": {
     "fingerprint": "4e492e74dc95288d",
