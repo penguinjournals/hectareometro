@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T11:39:01.619Z",
+  "fetchedAt": "2026-12-04T06:43:04.173Z",
   "year": 2026,
   "es": {
     "recent": [
@@ -44,6 +44,16 @@
         "lon": -1.0652
       },
       {
+        "name": "Cerdedo-Cotobade",
+        "place": "Pontevedra",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-11-05",
+        "ha": 12,
+        "lat": 42.4929,
+        "lon": -8.3922
+      },
+      {
         "name": "Mahide",
         "place": "Zamora",
         "country": "España",
@@ -54,34 +64,14 @@
         "lon": -6.3578
       },
       {
-        "name": "Forcarei",
+        "name": "Arbo",
         "place": "Pontevedra",
         "country": "España",
         "cc": "ES",
-        "date": "2026-11-03",
-        "ha": 36,
-        "lat": 42.5136,
-        "lon": -8.3517
-      },
-      {
-        "name": "As Neves",
-        "place": "Pontevedra",
-        "country": "España",
-        "cc": "ES",
-        "date": "2026-11-02",
-        "ha": 10,
-        "lat": 42.1505,
-        "lon": -8.3553
-      },
-      {
-        "name": "Velefique",
-        "place": "Almería",
-        "country": "España",
-        "cc": "ES",
-        "date": "2026-11-02",
-        "ha": 45,
-        "lat": 37.2118,
-        "lon": -2.4228
+        "date": "2026-11-04",
+        "ha": 20,
+        "lat": 42.1446,
+        "lon": -8.3449
       }
     ],
     "top": [
@@ -293,7 +283,7 @@
         "date": "2026-11-22",
         "acres": 1507,
         "ha": 610,
-        "contained": 77,
+        "contained": 94,
         "lat": 38.3136,
         "lon": -79.7914
       },
@@ -317,21 +307,9 @@
         "date": "2026-11-24",
         "acres": 567,
         "ha": 229,
-        "contained": 80,
+        "contained": 87,
         "lat": 33.8771,
         "lon": -85.5677
-      },
-      {
-        "name": "Kessel Lane",
-        "place": "Morgan County, West Virginia",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-11-09",
-        "acres": 360,
-        "ha": 146,
-        "contained": 80,
-        "lat": 39.5261,
-        "lon": -78.3147
       },
       {
         "name": "Apperson",
@@ -427,57 +405,57 @@
         "date": "2026-07-16",
         "acres": 61380,
         "ha": 24840,
-        "contained": 99,
+        "contained": 100,
         "lat": 45.707,
         "lon": -118.269
       },
       {
-        "name": "Wrights Spring",
-        "place": "Klamath County, Oregon",
+        "name": "Hat",
+        "place": "Malheur County, Oregon",
         "country": "United States",
         "cc": "US",
-        "date": "2026-08-05",
-        "acres": 55134,
-        "ha": 22312,
+        "date": "2026-07-24",
+        "acres": 42122,
+        "ha": 17046,
         "contained": 100,
-        "lat": 42.4695,
-        "lon": -121.7287
+        "lat": 43.2747,
+        "lon": -118.1498
       },
       {
-        "name": "Hoag",
-        "place": "Gilliam County, Oregon",
+        "name": "Austin",
+        "place": "Clackamas County, Oregon",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-08-09",
+        "acres": 12888,
+        "ha": 5216,
+        "contained": 100,
+        "lat": 45.0252,
+        "lon": -121.9449
+      },
+      {
+        "name": "Camp Creek",
+        "place": "Powell County, Montana",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-08-21",
+        "acres": 9725,
+        "ha": 3936,
+        "contained": 100,
+        "lat": 47.4277,
+        "lon": -113.0993
+      },
+      {
+        "name": "Paradise",
+        "place": "Wallowa County, Oregon",
         "country": "United States",
         "cc": "US",
         "date": "2026-07-16",
-        "acres": 50224,
-        "ha": 20325,
+        "acres": 9656,
+        "ha": 3908,
         "contained": 100,
-        "lat": 45.5622,
-        "lon": -120.4051
-      },
-      {
-        "name": "Snyder",
-        "place": "Grand County, Utah",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-06-27",
-        "acres": 18124,
-        "ha": 7334,
-        "contained": 100,
-        "lat": 39.0079,
-        "lon": -109.0585
-      },
-      {
-        "name": "Cottonwood",
-        "place": "Gilliam County, Oregon",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-07-23",
-        "acres": 15658,
-        "ha": 6337,
-        "contained": 100,
-        "lat": 45.4534,
-        "lon": -120.4264
+        "lat": 45.9981,
+        "lon": -117.9743
       }
     ]
   },
