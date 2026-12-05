@@ -1,8 +1,18 @@
 {
-  "fetchedAt": "2026-12-04T06:43:04.173Z",
+  "fetchedAt": "2026-12-05T15:39:11.030Z",
   "year": 2026,
   "es": {
     "recent": [
+      {
+        "name": "Padul",
+        "place": "Granada",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-12-01",
+        "ha": 17,
+        "lat": 37.0316,
+        "lon": -3.7035
+      },
       {
         "name": "Pollença",
         "place": "Mallorca",
@@ -62,16 +72,6 @@
         "ha": 32,
         "lat": 41.8603,
         "lon": -6.3578
-      },
-      {
-        "name": "Arbo",
-        "place": "Pontevedra",
-        "country": "España",
-        "cc": "ES",
-        "date": "2026-11-04",
-        "ha": 20,
-        "lat": 42.1446,
-        "lon": -8.3449
       }
     ],
     "top": [
