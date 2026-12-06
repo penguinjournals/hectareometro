@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T15:39:11.030Z",
+  "fetchedAt": "2026-12-06T15:40:58.594Z",
   "year": 2026,
   "es": {
     "recent": [
@@ -32,46 +32,6 @@
         "ha": 14,
         "lat": 37.2142,
         "lon": -3.7453
-      },
-      {
-        "name": "Badajoz",
-        "place": "Badajoz",
-        "country": "España",
-        "cc": "ES",
-        "date": "2026-11-05",
-        "ha": 22,
-        "lat": 38.9973,
-        "lon": -6.886
-      },
-      {
-        "name": "Zaragoza",
-        "place": "Zaragoza",
-        "country": "España",
-        "cc": "ES",
-        "date": "2026-11-05",
-        "ha": 10,
-        "lat": 41.8743,
-        "lon": -1.0652
-      },
-      {
-        "name": "Cerdedo-Cotobade",
-        "place": "Pontevedra",
-        "country": "España",
-        "cc": "ES",
-        "date": "2026-11-05",
-        "ha": 12,
-        "lat": 42.4929,
-        "lon": -8.3922
-      },
-      {
-        "name": "Mahide",
-        "place": "Zamora",
-        "country": "España",
-        "cc": "ES",
-        "date": "2026-11-05",
-        "ha": 32,
-        "lat": 41.8603,
-        "lon": -6.3578
       }
     ],
     "top": [
@@ -276,18 +236,6 @@
         "lon": -82.8578
       },
       {
-        "name": "Little Ridge",
-        "place": "Highland County, Virginia",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-11-22",
-        "acres": 1507,
-        "ha": 610,
-        "contained": 94,
-        "lat": 38.3136,
-        "lon": -79.7914
-      },
-      {
         "name": "Wild River",
         "place": "Coos County, New Hampshire",
         "country": "United States",
@@ -307,7 +255,7 @@
         "date": "2026-11-24",
         "acres": 567,
         "ha": 229,
-        "contained": 87,
+        "contained": 90,
         "lat": 33.8771,
         "lon": -85.5677
       },
