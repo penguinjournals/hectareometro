@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-07T19:37:12.767Z",
+  "fetchedAt": "2026-12-08T18:29:45.318Z",
   "year": 2026,
   "es": {
     "recent": [
@@ -248,18 +248,6 @@
         "contained": 90,
         "lat": 33.8771,
         "lon": -85.5677
-      },
-      {
-        "name": "South Creek",
-        "place": "Liberty County, Florida",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-11-27",
-        "acres": 100,
-        "ha": 40,
-        "contained": null,
-        "lat": 30.217,
-        "lon": -84.9648
       }
     ],
     "top": [
@@ -360,18 +348,6 @@
         "lon": -121.9449
       },
       {
-        "name": "Camp Creek",
-        "place": "Powell County, Montana",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-08-21",
-        "acres": 9725,
-        "ha": 3936,
-        "contained": 100,
-        "lat": 47.4277,
-        "lon": -113.0993
-      },
-      {
         "name": "Paradise",
         "place": "Wallowa County, Oregon",
         "country": "United States",
@@ -382,6 +358,18 @@
         "contained": 100,
         "lat": 45.9981,
         "lon": -117.9743
+      },
+      {
+        "name": "Willow",
+        "place": "Lake County, Colorado",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-06-28",
+        "acres": 7359,
+        "ha": 2978,
+        "contained": 100,
+        "lat": 39.2336,
+        "lon": -106.4403
       }
     ]
   },
