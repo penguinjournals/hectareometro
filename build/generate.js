@@ -713,10 +713,21 @@ function slugFor(lang, key) {
   return ha === 1 ? '1-hectare' : `${ha}-hectares`;
 }
 
-// Root-relative path, e.g. '/400-hectareas/' or '/en/400-hectares/'
-function pathFor(lang, key) {
+// Where the page file lives, e.g. '/400-hectareas/' or '/en/400-hectares/'.
+function physicalPathFor(lang, key) {
   const prefix = lang === 'es' ? '' : '/en';
   return `${prefix}/${slugFor(lang, key)}/`;
+}
+
+// The page's canonical URL path, used by every link, canonical and hreflang.
+// /1-hectarea/ canonicalises to the Spanish home (since 2026-12-10): both
+// answered «cuánto es una hectárea» with the same 1 ha map and split those
+// queries at position ~8 in Search Console. The file still exists for old
+// links, but it leaves the sitemap and every internal link points at «/».
+// /en/1-hectare/ keeps its own URL: in English it clearly beats /en/.
+function pathFor(lang, key) {
+  if (lang === 'es' && Number(key) === 1) return '/';
+  return physicalPathFor(lang, key);
 }
 
 function homePath(lang) {
@@ -1483,7 +1494,7 @@ ${rows}
           y 2025.</dd>
 
         <dt>¿Cuánto es una hectárea quemada?</dt>
-        <dd>Una <a href="/1-hectarea/">hectárea</a> son 10.000 metros cuadrados: un cuadrado de
+        <dd>Una <a href="/">hectárea</a> son 10.000 metros cuadrados: un cuadrado de
           100 × 100 metros, o algo más de <a href="/hectarea-campo-de-futbol/">un campo de fútbol</a>.
           Cien hectáreas son un kilómetro cuadrado.</dd>
 
@@ -2534,7 +2545,7 @@ function areaUnitsArticle(lang) {
       <dl class="faq">
         <dt>¿Cuáles son las unidades de superficie?</dt>
         <dd>En el sistema métrico, el <b>metro cuadrado</b> y sus múltiplos: el área (100 m²), la
-          <a href="/1-hectarea/">hectárea</a> (10.000 m²) y el kilómetro cuadrado (100 ha). En el
+          <a href="/">hectárea</a> (10.000 m²) y el kilómetro cuadrado (100 ha). En el
           sistema anglosajón, el pie cuadrado, la yarda cuadrada, el
           <a href="${conv}?a=1&u=acre">acre</a> (4.046,86 m²) y la milla cuadrada (259 ha). En
           España aún se usan unidades agrarias tradicionales como la fanega y el celemín.</dd>
@@ -2865,7 +2876,7 @@ function acreArticle(lang) {
           metros).</li>
         <li>Tres cuartas partes de un campo de fútbol americano contando las zonas de anotación
           (que mide 1,32 acres).</li>
-        <li>Menos de la mitad de <a href="/1-hectarea/">una hectárea</a>: en una hectárea caben
+        <li>Menos de la mitad de <a href="/">una hectárea</a>: en una hectárea caben
           casi dos acres y medio.</li>
       </ul>
 
@@ -2993,7 +3004,7 @@ function acreArticle(lang) {
           cuadrados.</dd>
 
         <dt>¿Cuánto es un acre en hectáreas?</dt>
-        <dd>Un acre son 0,4047 hectáreas, y <a href="/1-hectarea/">una hectárea</a> son 2,471
+        <dd>Un acre son 0,4047 hectáreas, y <a href="/">una hectárea</a> son 2,471
           acres. Para convertir de cabeza, divide los acres entre dos y medio: 100 acres son unas
           40 hectáreas.</dd>
 
@@ -3325,7 +3336,7 @@ function fanegaArticle() {
         <li>Un <b>cuadrado de 80,25 metros de lado</b>: 24 estadales por 24.</li>
         <li>El <b>90 % de un campo de fútbol</b> de 105 × 68 metros.</li>
         <li>La <b>Plaza Mayor de Salamanca</b> entera (unos 6.400 m²).</li>
-        <li>Algo menos de dos tercios de <a href="/1-hectarea/">una hectárea</a>: en una hectárea
+        <li>Algo menos de dos tercios de <a href="/">una hectárea</a>: en una hectárea
           cabe una fanega y media (1,55).</li>
         <li>Un acre y medio largo: una fanega son 1,59 <a href="/cuanto-es-un-acre/">acres</a>.</li>
       </ul>
@@ -3456,7 +3467,7 @@ function fanegaArticle() {
       <p>
         Legalmente, no: la Ley de Pesas y Medidas del 19 de julio de 1849 adoptó el sistema métrico
         y, después de varias prórrogas, fue obligatoria de forma general desde el 1 de julio de
-        1880. Desde entonces la tierra se escritura en <a href="/1-hectarea/">hectáreas</a>, áreas y
+        1880. Desde entonces la tierra se escritura en <a href="/">hectáreas</a>, áreas y
         centiáreas.
       </p>
       <p>
@@ -3481,7 +3492,7 @@ function fanegaArticle() {
           7.006 en Albacete y 831 en Valencia.</dd>
 
         <dt>¿Cuántas fanegas tiene una hectárea?</dt>
-        <dd><a href="/1-hectarea/">Una hectárea</a> son 1,55 fanegas de marco real, y una fanega
+        <dd><a href="/">Una hectárea</a> son 1,55 fanegas de marco real, y una fanega
           son 0,644 hectáreas. Con la fanega de Madrid, de 3.424 m², una hectárea son 2,92
           fanegas.</dd>
 
@@ -4074,7 +4085,7 @@ function hectareOriginArticle(lang) {
           <tr><td>Centiárea</td><td>1 m²</td><td>La última cifra de una escritura</td></tr>
           <tr><td><a href="${conv}?a=100&u=m2">Área</a></td><td>100 m²</td><td>Un cuadrado de 10 × 10 m</td></tr>
           <tr><td><a href="${conv}?a=1000&u=m2">Decárea</a></td><td>1.000 m²</td><td>Es el <i>stremma</i> griego, el <i>dönüm</i> turco y el <i>mål</i> noruego</td></tr>
-          <tr><td><a href="/1-hectarea/">Hectárea</a></td><td>10.000 m²</td><td>La tierra en casi todo el mundo</td></tr>
+          <tr><td><a href="/">Hectárea</a></td><td>10.000 m²</td><td>La tierra en casi todo el mundo</td></tr>
           <tr><td><a href="/100-hectareas/">Kilómetro cuadrado</a></td><td>100 hectáreas</td><td>Municipios, países, incendios grandes</td></tr>
         </tbody>
       </table>
@@ -5098,7 +5109,7 @@ function placePage(place, lang) {
         <thead><tr><th>${escapeHtml(Name)} mide</th><th>Unidad</th></tr></thead>
         <tbody>
           <tr><td><b>${kmText}</b></td><td>kilómetros cuadrados</td></tr>
-          <tr><td><b>${num(ha)}</b></td><td><a href="/1-hectarea/">hectáreas</a></td></tr>
+          <tr><td><b>${num(ha)}</b></td><td><a href="/">hectáreas</a></td></tr>
           <tr><td><b>${num(fieldsSoccer)}</b></td><td><a href="/hectarea-campo-de-futbol/">campos de fútbol</a> (105 × 68 m)</td></tr>
           <tr><td><b>${num(place.km2 * 1e6 / ACRE_M2)}</b></td><td><a href="/cuanto-es-un-acre/">acres</a></td></tr>
           <tr><td><b>${lenText(sideKm)}</b></td><td>de lado, como un cuadrado</td></tr>
@@ -11868,6 +11879,9 @@ ${articles.map(a => buildArticleCard(a, lang)).join('\n')}
 }
 
 function buildHreflang(key) {
+  // 1 ha: the Spanish twin is the home, whose own English pair is /en/, so
+  // the pair would not be reciprocal. Only the English page is declared.
+  if (Number(key) === 1) return `<link rel="alternate" hreflang="en" href="${fullUrl('en', key)}">`;
   const lines = LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${fullUrl(l, key)}">`);
   lines.push(`<link rel="alternate" hreflang="x-default" href="${fullUrl('es', key)}">`);
   return lines.join('\n');
@@ -12811,7 +12825,7 @@ function writeSitemap() {
   LANGS.forEach(lang => add(volumeConverterPath(lang)));
   LANGS.forEach(lang => add(articlesHubPath(lang)));
   LANGS.forEach(lang => add(aboutPath(lang)));
-  LANGS.forEach(lang => KEYS.forEach(key => add(pathFor(lang, key), buildPage(lang, key))));
+  LANGS.forEach(lang => KEYS.forEach(key => { if (pathFor(lang, key) === physicalPathFor(lang, key)) add(pathFor(lang, key), buildPage(lang, key)); }));
   LANGS.forEach(lang => LITER_QUANTITIES.forEach(l => add(literPathFor(lang, l), literPage(lang, l))));
   LANGS.forEach(lang => KILO_QUANTITIES.forEach(k => add(kiloPathFor(lang, k), kiloPage(lang, k))));
   LANGS.forEach(lang => MONEY_QUANTITIES.forEach(q => add(moneyPathFor(lang, q.m), moneyPage(lang, q.m))));
@@ -12879,8 +12893,8 @@ function main() {
       const dir = lang === 'es' ? path.join(ROOT, slug) : path.join(ROOT, 'en', slug);
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, 'index.html'), render(page));
-      manifest.push({ lang, slug, path: pathFor(lang, key), label: page.linkLabel, title: page.title });
-      console.log(`generated ${pathFor(lang, key)}`);
+      manifest.push({ lang, slug, path: physicalPathFor(lang, key), label: page.linkLabel, title: page.title });
+      console.log(`generated ${physicalPathFor(lang, key)}`);
     });
   });
   LANGS.forEach(lang => {

@@ -1,15 +1,15 @@
 {
   "/": {
-    "fingerprint": "416e6860b4ecbd93",
-    "lastmod": "2026-12-02"
+    "fingerprint": "4c8607aa9eac9c95",
+    "lastmod": "2026-12-10"
   },
   "/en/": {
     "fingerprint": "182dc4ce3b5633dd",
     "lastmod": "2026-12-02"
   },
   "/medir-superficie/": {
-    "fingerprint": "dbbd25daf2634789",
-    "lastmod": "2026-10-12"
+    "fingerprint": "d96d1c057e178b0b",
+    "lastmod": "2026-12-10"
   },
   "/en/measure-area/": {
     "fingerprint": "6f6a94c5f93526a8",
@@ -56,8 +56,8 @@
     "lastmod": "2026-10-14"
   },
   "/hectareas-a-metros-cuadrados/": {
-    "fingerprint": "3512c11446cbbdf5",
-    "lastmod": "2026-12-02"
+    "fingerprint": "e9f89c4d5a5b7ddc",
+    "lastmod": "2026-12-10"
   },
   "/en/hectares-to-square-meters/": {
     "fingerprint": "d6a49bce623ca6bb",
@@ -94,10 +94,6 @@
   "/en/about/": {
     "fingerprint": "5566196adf75cb26",
     "lastmod": "2026-11-24"
-  },
-  "/1-hectarea/": {
-    "fingerprint": "7c1c8dce6099c38a",
-    "lastmod": "2026-10-12"
   },
   "/2-hectareas/": {
     "fingerprint": "f969df2e10855619",
@@ -480,7 +476,7 @@
     "lastmod": "2026-10-12"
   },
   "/hectareas-quemadas-incendios-espana/": {
-    "fingerprint": "d1df28c6cf9e5ffb",
+    "fingerprint": "71a0f089879104db",
     "lastmod": "2026-08-13"
   },
   "/cuanto-ocupan-centros-datos-aws-aragon/": {
@@ -496,7 +492,7 @@
     "lastmod": "2026-08-18"
   },
   "/unidades-de-superficie/": {
-    "fingerprint": "ffa7261b8b08b423",
+    "fingerprint": "e7f80defc25a1036",
     "lastmod": "2026-11-13"
   },
   "/en/area-units/": {
@@ -504,7 +500,7 @@
     "lastmod": "2026-11-13"
   },
   "/cuanto-es-un-acre/": {
-    "fingerprint": "9d328558a73b3fbd",
+    "fingerprint": "b10fdcaa1fd0ba45",
     "lastmod": "2026-11-13"
   },
   "/en/how-big-is-an-acre/": {
@@ -512,11 +508,11 @@
     "lastmod": "2026-12-02"
   },
   "/cuanto-es-una-fanega/": {
-    "fingerprint": "2fa392ebc9367809",
+    "fingerprint": "44ab286f44385977",
     "lastmod": "2026-11-03"
   },
   "/origen-de-la-hectarea/": {
-    "fingerprint": "ba7aee3628d18b66",
+    "fingerprint": "91e5c7f9e0cb8de7",
     "lastmod": "2026-11-13"
   },
   "/en/origin-of-the-hectare/": {
@@ -672,64 +668,64 @@
     "lastmod": "2026-12-02"
   },
   "/cuanto-mide-central-park/": {
-    "fingerprint": "145c3caafda72994",
-    "lastmod": "2026-12-02"
+    "fingerprint": "36d92c6761f65539",
+    "lastmod": "2026-12-10"
   },
   "/cuanto-mide-groenlandia/": {
-    "fingerprint": "7e28abf5c75014b8",
-    "lastmod": "2026-12-02"
+    "fingerprint": "30217c67b56a10fb",
+    "lastmod": "2026-12-10"
   },
   "/cuanto-mide-el-amazonas/": {
-    "fingerprint": "2dee67c270491d5b",
-    "lastmod": "2026-12-02"
+    "fingerprint": "73b689c6d827e4c1",
+    "lastmod": "2026-12-10"
   },
   "/cuanto-mide-rusia/": {
-    "fingerprint": "d81cec429488201d",
-    "lastmod": "2026-12-02"
+    "fingerprint": "073c628b0680948a",
+    "lastmod": "2026-12-10"
   },
   "/cuanto-mide-australia/": {
-    "fingerprint": "a11b04c2082809da",
-    "lastmod": "2026-12-02"
+    "fingerprint": "19051d2a153b03f8",
+    "lastmod": "2026-12-10"
   },
   "/cuanto-mide-monaco/": {
-    "fingerprint": "0984702af262ae16",
-    "lastmod": "2026-12-02"
+    "fingerprint": "592494b907c06b16",
+    "lastmod": "2026-12-10"
   },
   "/cuanto-mide-el-vaticano/": {
-    "fingerprint": "9094317b04f50593",
-    "lastmod": "2026-12-02"
+    "fingerprint": "408ad17be4dcaa65",
+    "lastmod": "2026-12-10"
   },
   "/cuanto-mide-espana/": {
-    "fingerprint": "13e2d0102d546244",
-    "lastmod": "2026-12-02"
+    "fingerprint": "cc055d8c33fcbc4e",
+    "lastmod": "2026-12-10"
   },
   "/cuanto-mide-madrid/": {
-    "fingerprint": "45b3ad836e943414",
-    "lastmod": "2026-12-02"
+    "fingerprint": "a318ba90f0ace955",
+    "lastmod": "2026-12-10"
   },
   "/cuanto-mide-barcelona/": {
-    "fingerprint": "5f660ece4c23de79",
-    "lastmod": "2026-12-02"
+    "fingerprint": "5d4a2879738cbe2b",
+    "lastmod": "2026-12-10"
   },
   "/cuanto-mide-el-retiro/": {
-    "fingerprint": "d52ae040fee8622e",
-    "lastmod": "2026-12-02"
+    "fingerprint": "e9f73196733e16a7",
+    "lastmod": "2026-12-10"
   },
   "/cuanto-mide-tenerife/": {
-    "fingerprint": "22c53aaac0800db3",
-    "lastmod": "2026-12-02"
+    "fingerprint": "b1c1c10003068e02",
+    "lastmod": "2026-12-10"
   },
   "/cuanto-mide-gran-canaria/": {
-    "fingerprint": "15f00dcdbccfdd50",
-    "lastmod": "2026-12-02"
+    "fingerprint": "b6ad55749c77afef",
+    "lastmod": "2026-12-10"
   },
   "/cuanto-mide-mallorca/": {
-    "fingerprint": "013f79907943aa47",
-    "lastmod": "2026-12-02"
+    "fingerprint": "403d952e8a9a6cec",
+    "lastmod": "2026-12-10"
   },
   "/cuanto-mide-andorra/": {
-    "fingerprint": "c9fc4b20ba600c98",
-    "lastmod": "2026-12-02"
+    "fingerprint": "ae862fac274e78d6",
+    "lastmod": "2026-12-10"
   },
   "/en/how-big-is-central-park/": {
     "fingerprint": "d89aafcfc33c846b",
