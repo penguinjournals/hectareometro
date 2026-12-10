@@ -1,8 +1,28 @@
 {
-  "fetchedAt": "2026-12-09T21:02:32.946Z",
+  "fetchedAt": "2026-12-10T22:47:36.512Z",
   "year": 2026,
   "es": {
     "recent": [
+      {
+        "name": "Benuza",
+        "place": "León",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-12-07",
+        "ha": 19,
+        "lat": 42.3109,
+        "lon": -6.6674
+      },
+      {
+        "name": "Riello",
+        "place": "León",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-12-03",
+        "ha": 35,
+        "lat": 42.8648,
+        "lon": -5.9762
+      },
       {
         "name": "Padul",
         "place": "Granada",
@@ -300,6 +320,18 @@
         "lon": -120.9071
       },
       {
+        "name": "Bench",
+        "place": "Jefferson County, Oregon",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-07-23",
+        "acres": 67071,
+        "ha": 27143,
+        "contained": 90,
+        "lat": 44.6318,
+        "lon": -121.3502
+      },
+      {
         "name": "Hagen",
         "place": "Umatilla County, Oregon",
         "country": "United States",
@@ -348,28 +380,16 @@
         "lon": -121.4125
       },
       {
-        "name": "Austin",
-        "place": "Clackamas County, Oregon",
+        "name": "Frijoles",
+        "place": "Santa Fe County, New Mexico",
         "country": "United States",
         "cc": "US",
-        "date": "2026-08-09",
-        "acres": 12888,
-        "ha": 5216,
+        "date": "2026-08-05",
+        "acres": 15956,
+        "ha": 6457,
         "contained": 100,
-        "lat": 45.0252,
-        "lon": -121.9449
-      },
-      {
-        "name": "Paradise",
-        "place": "Wallowa County, Oregon",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-07-16",
-        "acres": 9656,
-        "ha": 3908,
-        "contained": 100,
-        "lat": 45.9981,
-        "lon": -117.9743
+        "lat": 35.9087,
+        "lon": -105.8482
       }
     ]
   },
