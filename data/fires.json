@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-10T22:47:36.512Z",
+  "fetchedAt": "2026-12-11T23:32:57.986Z",
   "year": 2026,
   "es": {
     "recent": [
@@ -12,6 +12,16 @@
         "ha": 19,
         "lat": 42.3109,
         "lon": -6.6674
+      },
+      {
+        "name": "Encinedo",
+        "place": "León",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-12-07",
+        "ha": 19,
+        "lat": 42.2823,
+        "lon": -6.6813
       },
       {
         "name": "Riello",
@@ -258,16 +268,28 @@
         "lon": -71.0313
       },
       {
-        "name": "Dugger",
-        "place": "Cleburne County, Alabama",
+        "name": "Marsh 2",
+        "place": "Yuma County, Arizona",
         "country": "United States",
         "cc": "US",
-        "date": "2026-11-24",
-        "acres": 567,
-        "ha": 229,
-        "contained": 90,
-        "lat": 33.8771,
-        "lon": -85.5677
+        "date": "2026-12-11",
+        "acres": 100,
+        "ha": 40,
+        "contained": null,
+        "lat": 32.8711,
+        "lon": -114.4553
+      },
+      {
+        "name": "Dukes",
+        "place": "Franklin County, Texas",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-12-11",
+        "acres": 100,
+        "ha": 40,
+        "contained": 50,
+        "lat": 33.1464,
+        "lon": -95.2172
       }
     ],
     "top": [
@@ -380,16 +402,16 @@
         "lon": -121.4125
       },
       {
-        "name": "Frijoles",
-        "place": "Santa Fe County, New Mexico",
+        "name": "Star Lake",
+        "place": "Jefferson County, Texas",
         "country": "United States",
         "cc": "US",
-        "date": "2026-08-05",
-        "acres": 15956,
-        "ha": 6457,
+        "date": "2026-09-11",
+        "acres": 16412,
+        "ha": 6642,
         "contained": 100,
-        "lat": 35.9087,
-        "lon": -105.8482
+        "lat": 29.6642,
+        "lon": -94.1586
       }
     ]
   },
