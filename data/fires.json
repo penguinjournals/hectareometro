@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-11T23:32:57.986Z",
+  "fetchedAt": "2026-12-12T22:13:17.778Z",
   "year": 2026,
   "es": {
     "recent": [
@@ -256,6 +256,18 @@
         "lon": -82.8578
       },
       {
+        "name": "Marsh 2",
+        "place": "Yuma County, Arizona",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-12-11",
+        "acres": 900,
+        "ha": 364,
+        "contained": null,
+        "lat": 32.8711,
+        "lon": -114.4553
+      },
+      {
         "name": "Wild River",
         "place": "Coos County, New Hampshire",
         "country": "United States",
@@ -266,30 +278,6 @@
         "contained": 99,
         "lat": 44.3306,
         "lon": -71.0313
-      },
-      {
-        "name": "Marsh 2",
-        "place": "Yuma County, Arizona",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-12-11",
-        "acres": 100,
-        "ha": 40,
-        "contained": null,
-        "lat": 32.8711,
-        "lon": -114.4553
-      },
-      {
-        "name": "Dukes",
-        "place": "Franklin County, Texas",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-12-11",
-        "acres": 100,
-        "ha": 40,
-        "contained": 50,
-        "lat": 33.1464,
-        "lon": -95.2172
       }
     ],
     "top": [
