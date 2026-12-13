@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T22:13:17.778Z",
+  "fetchedAt": "2026-12-13T21:39:22.929Z",
   "year": 2026,
   "es": {
     "recent": [
@@ -263,7 +263,7 @@
         "date": "2026-12-11",
         "acres": 900,
         "ha": 364,
-        "contained": null,
+        "contained": 0,
         "lat": 32.8711,
         "lon": -114.4553
       },
