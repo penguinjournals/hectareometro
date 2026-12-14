@@ -4779,7 +4779,8 @@ const PLACE_EXTRA_OVER = {
   texas: { name: 'Texas', lat: 31.4347, lon: -99.2818 },
 };
 
-// km2: the area drawn. kind: country|state|city|park|island|nature|resort.
+// km2: the area drawn. kind: continent|country|state|city|park|island|nature|resort.
+// noReal: no «where it really is» link (a circle over the pole cannot be drawn).
 // en/es: only the languages that get a page. over: default city (id above or
 // PLACE_EXTRA_OVER). approx: the figure is a definition-dependent estimate.
 const PLACES = [
@@ -4896,6 +4897,74 @@ const PLACES = [
   { id: 'andorra', km2: 468, lat: 42.5063, lon: 1.5218, kind: 'country', src: 'https://creand.ad/en/private-banking/why-andorra/a-calm-and-stable-country/',
     es: { slug: 'cuanto-mide-andorra', name: 'Andorra', unit: 'km2',
       fact: 'Andorra mide 468 km², según su Departamento de Estadística.' } },
+  // ---- batch 2 (2026-12-12): EN only, picked by US demand in Semrush on
+  // 2026-12-14 with KD ≤ 45 (how big is iran 8.100/mo, puerto rico and
+  // antarctica 4.400, the united states 3.600, england / hawaii / venezuela
+  // 2.900, california / china / africa 2.400, canada / cuba / lake tahoe 1.900,
+  // taiwan / india / europe / brazil / germany / tokyo / washington dc 1.600).
+  // Left out for KD > 45: Israel, the UK, Gaza, Jamaica, Ukraine. Areas checked
+  // on 2026-12-14 against the linked source; Hawaii and Puerto Rico draw the
+  // LAND area, because a third or more of their official total is sea.
+  { id: 'iran', km2: 1648195, mi2: 636372, lat: 32.4279, lon: 53.688, kind: 'country', src: 'https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area',
+    en: { slug: 'how-big-is-iran', name: 'Iran', unit: 'mi2',
+      fact: 'Iran covers 636,372 square miles (1,648,195 km²) by its government\'s figure, more than twice the size of Texas; the UN\'s yearbook lists a slightly smaller 1,630,848 km².' } },
+  { id: 'puerto-rico', km2: 8868, mi2: 3424, lat: 18.2208, lon: -66.5901, kind: 'island', src: 'https://www.census.gov/geographies/reference-files/2010/geo/state-area.html',
+    en: { slug: 'how-big-is-puerto-rico', name: 'Puerto Rico', unit: 'mi2',
+      fact: 'Puerto Rico has 3,424 square miles of land (8,868 km²), by the Census Bureau\'s count. Its official total of 5,325 square miles includes 1,901 of coastal and territorial water.' } },
+  { id: 'antarctica', km2: 13942065, lat: -75, lon: 0, kind: 'continent', approx: true, polar: true, noReal: true, src: 'https://www.bas.ac.uk/wp-content/uploads/2026/05/Antarctic-factsheet_A4_Feb26-1.pdf',
+    en: { slug: 'how-big-is-antarctica', name: 'Antarctica', unit: 'mi2',
+      fact: 'Antarctica covers about 5.4 million square miles (13.9 million km²) counting its ice shelves and islands, according to the British Antarctic Survey; less than half of one percent of it is free of ice.' } },
+  { id: 'united-states', km2: 9833517, mi2: 3796742, lat: 39.8283, lon: -98.5795, kind: 'country', src: 'https://www.census.gov/geographies/reference-files/2010/geo/state-area.html',
+    en: { slug: 'how-big-is-the-united-states', name: 'the United States', unit: 'mi2', over: 'london',
+      fact: 'The United States covers 3,796,742 square miles (9,833,517 km²): the 50 states and the District of Columbia with their water, by the Census Bureau\'s count; 3,531,905 of that is land.' } },
+  { id: 'england', km2: 132932, mi2: 51325, lat: 52.3555, lon: -1.1743, kind: 'country', src: 'https://geoportal.statistics.gov.uk/datasets/ons::standard-area-measurements-for-administrative-areas-december-2023-in-the-uk/about',
+    en: { slug: 'how-big-is-england', name: 'England', unit: 'mi2',
+      fact: 'England covers 51,325 square miles (132,932 km²) measured to the low-water mark, by the Office for National Statistics\' standard area figures: a little over half of the United Kingdom.' } },
+  { id: 'hawaii', km2: 16635, mi2: 6423, lat: 20.7, lon: -157.5, kind: 'state', src: 'https://www.census.gov/geographies/reference-files/2010/geo/state-area.html',
+    en: { slug: 'how-big-is-hawaii', name: 'Hawaii', unit: 'mi2',
+      fact: 'Hawaii\'s islands add up to 6,423 square miles of land (16,635 km²) by the Census Bureau\'s count. The state\'s official total, 10,932 square miles, includes 4,509 of water, nearly all of it ocean.' } },
+  { id: 'venezuela', km2: 916445, mi2: 353841, lat: 6.4238, lon: -66.5897, kind: 'country', src: 'https://www.fao.org/4/j5484s/j5484s06.htm',
+    en: { slug: 'how-big-is-venezuela', name: 'Venezuela', unit: 'mi2',
+      fact: 'Venezuela covers 353,841 square miles (916,445 km²) by its own national figure; the World Bank lists a slightly smaller 912,050 km².' } },
+  { id: 'california', km2: 423967, mi2: 163695, lat: 36.7783, lon: -119.4179, kind: 'state', src: 'https://www.census.gov/geographies/reference-files/2010/geo/state-area.html',
+    en: { slug: 'how-big-is-california', name: 'California', unit: 'mi2',
+      fact: 'California covers 163,695 square miles including its water (155,779 of land), the third-largest US state after Alaska and Texas.' } },
+  { id: 'china', km2: 9600000, lat: 35.8617, lon: 104.1954, kind: 'country', approx: true, src: 'http://english.scio.gov.cn/chinafacts/2017-04/17/content_40632828.htm',
+    en: { slug: 'how-big-is-china', name: 'China', unit: 'mi2',
+      fact: 'China covers about 3.7 million square miles (9.6 million km²) by its government\'s round figure, close to the size of the United States; which of the two is bigger depends on how coastal waters are counted.' } },
+  { id: 'africa', km2: 30244050, lat: 2, lon: 20, kind: 'continent', approx: true, src: 'https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/africa',
+    en: { slug: 'how-big-is-africa', name: 'Africa', unit: 'mi2',
+      fact: 'Africa covers about 11.7 million square miles (30.2 million km²) with its islands, by the Columbia Encyclopedia\'s count: about a fifth of the land on Earth and more than three times the United States.' } },
+  { id: 'canada', km2: 9984670, mi2: 3855103, lat: 56.1304, lon: -106.3468, kind: 'country', polar: true, src: 'https://www.canada.ca/en/environment-climate-change/services/environmental-indicators/conserved-areas.html',
+    en: { slug: 'how-big-is-canada', name: 'Canada', unit: 'mi2', over: 'london',
+      fact: 'Canada covers 3,855,103 square miles (9,984,670 km²) counting its lakes and rivers, the second-largest country on Earth after Russia.' } },
+  { id: 'cuba', km2: 109884, mi2: 42426, lat: 21.5218, lon: -77.7812, kind: 'country', src: 'https://www.onei.gob.cu/',
+    en: { slug: 'how-big-is-cuba', name: 'Cuba', unit: 'mi2',
+      fact: 'Cuba covers 42,426 square miles (109,884 km²) by its statistics office\'s count: the main island, the Isla de la Juventud and the surrounding cays.' } },
+  { id: 'lake-tahoe', km2: 495, mi2: 191, lat: 39.0968, lon: -120.0324, kind: 'nature', approx: true, src: 'https://tahoe.ucdavis.edu/tahoe-facts-and-trivia',
+    en: { slug: 'how-big-is-lake-tahoe', name: 'Lake Tahoe', unit: 'mi2',
+      fact: 'Lake Tahoe\'s surface covers about 191 square miles (495 km²), split between California and Nevada; some agencies round it to 192.' } },
+  { id: 'taiwan', km2: 36197, mi2: 13976, lat: 23.6978, lon: 120.9605, kind: 'island', src: 'https://www.taiwan.gov.tw/about.php',
+    en: { slug: 'how-big-is-taiwan', name: 'Taiwan', unit: 'mi2',
+      fact: 'Taiwan and its outlying islands cover around 13,976 square miles (36,197 km²) by the government\'s figure, about the size of the Netherlands.' } },
+  { id: 'india', km2: 3287263, mi2: 1269219, lat: 20.5937, lon: 78.9629, kind: 'country', src: 'https://unstats.un.org/unsd/demographic-social/products/dyb/documents/dyb2022/table03.pdf',
+    en: { slug: 'how-big-is-india', name: 'India', unit: 'mi2',
+      fact: 'India covers 1,269,219 square miles (3,287,263 km²) in the UN\'s yearbook, the seventh-largest country on Earth.' } },
+  { id: 'europe', km2: 10360000, lat: 54.526, lon: 15.2551, kind: 'continent', approx: true, src: 'https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/europe',
+    en: { slug: 'how-big-is-europe', name: 'Europe', unit: 'mi2',
+      fact: 'Europe covers about 4 million square miles (10.4 million km²) counting its islands, though the figure depends on where the line with Asia is drawn: other counts give 10.2 million km².' } },
+  { id: 'brazil', km2: 8509360.85, mi2: 3285482, lat: -14.235, lon: -51.9253, kind: 'country', src: 'https://www.ibge.gov.br/geociencias/organizacao-do-territorio/estrutura-territorial/15761-areas-dos-municipios.html',
+    en: { slug: 'how-big-is-brazil', name: 'Brazil', unit: 'mi2',
+      fact: 'Brazil covers 3,285,482 square miles (8,509,361 km²) in the 2025 figure of IBGE, its statistics office, which recalculates the area every year: the fifth-largest country on Earth.' } },
+  { id: 'germany', km2: 357684, mi2: 138103, lat: 51.1657, lon: 10.4515, kind: 'country', src: 'https://www.statistikportal.de/de/bevoelkerung/flaeche-und-bevoelkerung',
+    en: { slug: 'how-big-is-germany', name: 'Germany', unit: 'mi2',
+      fact: 'Germany covers 138,103 square miles (357,684 km²) by the count of its statistical offices, just over half the size of Texas.' } },
+  { id: 'tokyo', km2: 2199.94, mi2: 849.4, lat: 35.7, lon: 139.45, kind: 'city', src: 'https://www.english.metro.tokyo.lg.jp/w/000-101-007591',
+    en: { slug: 'how-big-is-tokyo', name: 'Tokyo', unit: 'mi2',
+      fact: 'Tokyo Metropolis covers 849.4 square miles (2,199.94 km²) as of July 2025, but that takes in mountains and far-off Pacific islands; the 23 central wards, the Tokyo most people picture, cover about 242 (628 km²).' } },
+  { id: 'washington-dc', km2: 177, mi2: 68, lat: 38.9072, lon: -77.0369, kind: 'city', src: 'https://www.census.gov/geographies/reference-files/2010/geo/state-area.html',
+    en: { slug: 'how-big-is-washington-dc', name: 'Washington, D.C.', unit: 'mi2',
+      fact: 'Washington, D.C. covers 68 square miles (177 km²) including the Potomac and Anacostia waters inside its limits, and 61 of them are land.' } },
 ];
 
 // Reference areas for the comparisons on the place pages (and, the big ones,
@@ -4903,7 +4972,9 @@ const PLACES = [
 // Wales 21.218), ONS/UNSD (UK 244.376), INSEE cadastral area (mainland France
 // 543.940), Destatis (Germany 357.683), Istat (Italy 302.068), DGT (Portugal
 // 92.225), INEGI (Mexico 1.964.375), UNSD (Argentina 2.780.400), US Census
-// (United States 9.833.517).
+// (United States 9.833.517). England, Germany (357.684 since the check of
+// 2026-12-14, statistikportal.de) and the United States have their own English
+// page since batch 2, so here they keep only the Spanish name.
 const PLACE_REFS = [
   { km2: 105.4, en: 'Paris', es: 'París' },
   { km2: 380, en: 'the Isle of Wight', es: 'la isla de Wight' },
@@ -4912,14 +4983,14 @@ const PLACE_REFS = [
   { km2: 8028, es: 'la Comunidad de Madrid' },
   { km2: 21218, en: 'Wales', es: 'Gales' },
   { km2: 92225, en: 'Portugal', es: 'Portugal' },
-  { km2: 132932, en: 'England', es: 'Inglaterra' },
+  { km2: 132932, es: 'Inglaterra' },
   { km2: 244376, en: 'the United Kingdom', es: 'el Reino Unido' },
   { km2: 302068, en: 'Italy', es: 'Italia' },
-  { km2: 357683, en: 'Germany', es: 'Alemania' },
+  { km2: 357684, es: 'Alemania' },
   { km2: 543940, en: 'mainland France', es: 'la Francia metropolitana' },
   { km2: 1964375, en: 'Mexico', es: 'México' },
   { km2: 2780400, en: 'Argentina', es: 'Argentina' },
-  { km2: 9833517, en: 'the United States', es: 'Estados Unidos' },
+  { km2: 9833517, es: 'Estados Unidos' },
 ];
 
 function placesFor(lang) {
@@ -4943,7 +5014,9 @@ function capFirst(s) {
 function bigNum(v, lang, digits = 0) {
   if (v >= 1e6) {
     const m = v / 1e6;
-    return lang === 'es' ? `${fmt(m, m < 100 ? 1 : 0, 'es')} millones` : `${fmt(m, m < 100 ? 1 : 0, 'en')} million`;
+    // «4 million», not «4.0 million», when the figure is round to one decimal.
+    const d = m < 100 && Math.round(m * 10) % 10 !== 0 ? 1 : 0;
+    return lang === 'es' ? `${fmt(m, d, 'es')} millones` : `${fmt(m, d, 'en')} million`;
   }
   return fmt(v, digits, lang);
 }
@@ -5076,7 +5149,8 @@ function placePage(place, lang) {
     : `${fmt(place.km2, place.km2 < 10 ? 2 : place.km2 < 1000 ? 1 : 0, lang)} km²`;
   const others = PLACE_CITIES[lang].filter(c => Math.abs(c.lat - over.lat) > 0.01)
     .map(c => `<a href="${placeToolUrl(place, lang, c.lat, c.lon)}">${c.name}</a>`);
-  const realHere = `<a href="${placeToolUrl(place, lang, place.lat, place.lon)}">${es ? 'en su sitio real' : 'where it really is'}</a>`;
+  const realHere = place.noReal ? '' : `<a href="${placeToolUrl(place, lang, place.lat, place.lon)}">${es ? 'en su sitio real' : 'where it really is'}</a>`;
+  const orList = (items, or) => items.length > 1 ? `${items.slice(0, -1).join(', ')} ${or} ${items[items.length - 1]}` : items.join('');
   const comparisons = placeComparisons(place, lang);
   const fieldsSoccer = place.km2 * 1e6 / FOOTBALL_FIELD_M2;
   const fieldsUs = place.km2 * 1e6 / (US_FIELD_FT2 * FT2_M2);
@@ -5101,7 +5175,7 @@ function placePage(place, lang) {
   const intro = es ? `      <p>
         <b>${capFirst(L.fact)}</b> Para que te hagas una idea, el mapa de arriba dibuja un círculo con
         esa misma superficie sobre ${over.name}. Arrástralo hasta tu ciudad, o míralo sobre
-        ${others.join(', ')} o ${realHere}.
+        ${realHere ? `${others.join(', ')} o ${realHere}` : orList(others, 'o')}.
       </p>${polarEs}
 
       <h2>${escapeHtml(capFirst(short))} en otras unidades</h2>
@@ -5127,7 +5201,7 @@ ${comparisons.join('\n')}
         medir una finca o un barrio, <a href="${measurePath('es')}">dibújalo tú en el mapa</a>.
       </p>` : `      <p>
         <b>${capFirst(L.fact)}</b> To picture it, the map above draws a circle of exactly that area
-        over ${over.name}. Drag it to your own city, or see it over ${others.join(', ')} or ${realHere}.
+        over ${over.name}. Drag it to your own city, or see it over ${realHere ? `${others.join(', ')} or ${realHere}` : orList(others, 'or')}.
       </p>${polarEn}
 
       <h2>${escapeHtml(Name)} in other units</h2>
@@ -5208,9 +5282,9 @@ function placesHubPage(lang) {
   const greenland = PLACES.find(p => p.id === 'greenland');
   const toolGreenlandAfrica = placeToolUrl(greenland, lang, 2, 20);
   const kindLabels = es
-    ? { country: 'Países', state: 'Estados de EE. UU.', city: 'Ciudades', island: 'Islas', park: 'Parques', nature: 'Naturaleza', resort: 'Parques temáticos' }
-    : { country: 'Countries', state: 'US states', city: 'Cities', island: 'Islands', park: 'Parks', nature: 'Nature', resort: 'Theme parks' };
-  const order = ['country', 'state', 'island', 'city', 'nature', 'park', 'resort'];
+    ? { continent: 'Continentes', country: 'Países', state: 'Estados de EE. UU.', city: 'Ciudades', island: 'Islas', park: 'Parques', nature: 'Naturaleza', resort: 'Parques temáticos' }
+    : { continent: 'Continents', country: 'Countries', state: 'US states', city: 'Cities', island: 'Islands', park: 'Parks', nature: 'Nature', resort: 'Theme parks' };
+  const order = ['continent', 'country', 'state', 'island', 'city', 'nature', 'park', 'resort'];
   const groups = order.map(kind => {
     const list = placesFor(lang).filter(p => p.kind === kind).sort((a, b) => b.km2 - a.km2);
     if (!list.length) return '';
@@ -5262,7 +5336,8 @@ ${refRows}
         <a href="/">Hectareómetro</a>, en hectáreas o en km², y arrastra el círculo donde quieras.
       </p>` : `      <p>
         <b>Maps lie about the size of countries.</b> The map we all use, Mercator's, stretches
-        everything near the poles: on it Greenland looks as big as Africa, when Africa is
+        everything near the poles: on it Greenland looks as big as
+        <a href="${placePath(PLACES.find(p => p.id === 'africa'), 'en')}">Africa</a>, when Africa is
         <b>14 times bigger</b> (11.7 against 0.8 million square miles). Here we fix that with a
         circle: each place is drawn with its true area on the globe, and it keeps it wherever you drag it.
       </p>
