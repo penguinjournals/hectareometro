@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-16T02:21:00.671Z",
+  "fetchedAt": "2026-12-16T17:15:52.308Z",
   "year": 2026,
   "es": {
     "recent": [
@@ -288,16 +288,16 @@
         "lon": -114.4553
       },
       {
-        "name": "Wild River",
-        "place": "Coos County, New Hampshire",
+        "name": "South Creek",
+        "place": "Liberty County, Florida",
         "country": "United States",
         "cc": "US",
-        "date": "2026-11-01",
-        "acres": 821,
-        "ha": 332,
-        "contained": 99,
-        "lat": 44.3306,
-        "lon": -71.0313
+        "date": "2026-11-27",
+        "acres": 100,
+        "ha": 40,
+        "contained": null,
+        "lat": 30.217,
+        "lon": -84.9648
       }
     ],
     "top": [
@@ -362,18 +362,6 @@
         "lon": -118.269
       },
       {
-        "name": "Hat",
-        "place": "Malheur County, Oregon",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-07-24",
-        "acres": 42122,
-        "ha": 17046,
-        "contained": 100,
-        "lat": 43.2747,
-        "lon": -118.1498
-      },
-      {
         "name": "Iron",
         "place": "Juab County, Utah",
         "country": "United States",
@@ -384,6 +372,18 @@
         "contained": 100,
         "lat": 39.9763,
         "lon": -112.1976
+      },
+      {
+        "name": "McConnell",
+        "place": "Humboldt County, Nevada",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-08-25",
+        "acres": 33816,
+        "ha": 13685,
+        "contained": 100,
+        "lat": 41.5176,
+        "lon": -117.7422
       },
       {
         "name": "Plaskett",
