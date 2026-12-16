@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T01:47:33.088Z",
+  "fetchedAt": "2026-12-16T02:21:00.671Z",
   "year": 2026,
   "es": {
     "recent": [
@@ -10,8 +10,18 @@
         "cc": "ES",
         "date": "2026-12-10",
         "ha": 16,
-        "lat": 42.945,
+        "lat": 42.9449,
         "lon": -7.9154
+      },
+      {
+        "name": "Palas de Rei",
+        "place": "Lugo",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-12-10",
+        "ha": 15,
+        "lat": 42.9197,
+        "lon": -7.918
       },
       {
         "name": "Benuza",
@@ -273,7 +283,7 @@
         "date": "2026-12-11",
         "acres": 908,
         "ha": 367,
-        "contained": 30,
+        "contained": 55,
         "lat": 32.8711,
         "lon": -114.4553
       },
@@ -288,18 +298,6 @@
         "contained": 99,
         "lat": 44.3306,
         "lon": -71.0313
-      },
-      {
-        "name": "Rock Springs",
-        "place": "Whitley County, Kentucky",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-12-13",
-        "acres": 238,
-        "ha": 96,
-        "contained": 90,
-        "lat": 36.6968,
-        "lon": -84.0343
       }
     ],
     "top": [
