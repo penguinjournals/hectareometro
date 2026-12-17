@@ -1,8 +1,28 @@
 {
-  "fetchedAt": "2026-12-16T17:15:52.308Z",
+  "fetchedAt": "2026-12-17T13:07:42.953Z",
   "year": 2026,
   "es": {
     "recent": [
+      {
+        "name": "Ruesga",
+        "place": "Cantabria",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-12-16",
+        "ha": 17,
+        "lat": 43.2353,
+        "lon": -3.6617
+      },
+      {
+        "name": "Belmonte de Miranda",
+        "place": "Asturias",
+        "country": "España",
+        "cc": "ES",
+        "date": "2026-12-15",
+        "ha": 11,
+        "lat": 43.2833,
+        "lon": -6.2725
+      },
       {
         "name": "Toques",
         "place": "A Coruña",
@@ -283,7 +303,7 @@
         "date": "2026-12-11",
         "acres": 908,
         "ha": 367,
-        "contained": 55,
+        "contained": 67,
         "lat": 32.8711,
         "lon": -114.4553
       },
