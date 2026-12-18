@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-17T13:07:42.953Z",
+  "fetchedAt": "2026-12-18T12:48:09.311Z",
   "year": 2026,
   "es": {
     "recent": [
@@ -306,18 +306,6 @@
         "contained": 67,
         "lat": 32.8711,
         "lon": -114.4553
-      },
-      {
-        "name": "South Creek",
-        "place": "Liberty County, Florida",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-11-27",
-        "acres": 100,
-        "ha": 40,
-        "contained": null,
-        "lat": 30.217,
-        "lon": -84.9648
       }
     ],
     "top": [
@@ -332,18 +320,6 @@
         "contained": 96,
         "lat": 38.0193,
         "lon": -105.0713
-      },
-      {
-        "name": "Porcupine Ridge",
-        "place": "Gilliam County, Oregon",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-07-16",
-        "acres": 79200,
-        "ha": 32051,
-        "contained": 100,
-        "lat": 45.1889,
-        "lon": -120.3503
       },
       {
         "name": "Bench",
@@ -440,6 +416,18 @@
         "contained": 100,
         "lat": 44.6953,
         "lon": -121.4045
+      },
+      {
+        "name": "Paradise",
+        "place": "Wallowa County, Oregon",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-07-16",
+        "acres": 9656,
+        "ha": 3908,
+        "contained": 100,
+        "lat": 45.9981,
+        "lon": -117.9743
       }
     ]
   },
