@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T12:48:09.311Z",
+  "fetchedAt": "2026-12-19T12:10:56.942Z",
   "year": 2026,
   "es": {
     "recent": [
@@ -303,7 +303,7 @@
         "date": "2026-12-11",
         "acres": 908,
         "ha": 367,
-        "contained": 67,
+        "contained": 85,
         "lat": 32.8711,
         "lon": -114.4553
       }
@@ -320,6 +320,18 @@
         "contained": 96,
         "lat": 38.0193,
         "lon": -105.0713
+      },
+      {
+        "name": "Grasshopper",
+        "place": "Wasco County, Oregon",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-07-24",
+        "acres": 93972,
+        "ha": 38029,
+        "contained": 100,
+        "lat": 45.253,
+        "lon": -121.5101
       },
       {
         "name": "Bench",
@@ -368,18 +380,6 @@
         "contained": 100,
         "lat": 39.9763,
         "lon": -112.1976
-      },
-      {
-        "name": "McConnell",
-        "place": "Humboldt County, Nevada",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-08-25",
-        "acres": 33816,
-        "ha": 13685,
-        "contained": 100,
-        "lat": 41.5176,
-        "lon": -117.7422
       },
       {
         "name": "Plaskett",
