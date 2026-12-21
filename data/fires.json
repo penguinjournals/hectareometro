@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-19T12:10:56.942Z",
+  "fetchedAt": "2026-12-21T15:25:35.097Z",
   "year": 2026,
   "es": {
     "recent": [
@@ -283,18 +283,6 @@
   },
   "us": {
     "active": [
-      {
-        "name": "Bee Haven",
-        "place": "Hamilton County, Florida",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-10-21",
-        "acres": 2060,
-        "ha": 834,
-        "contained": 90,
-        "lat": 30.4953,
-        "lon": -82.8578
-      },
       {
         "name": "Marsh 2",
         "place": "Yuma County, Arizona",
