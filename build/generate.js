@@ -4537,6 +4537,7 @@ function acreRelatedHtml(current) {
   return ['        <li><a href="/en/how-big-is-an-acre/">1 acre</a></li>']
     .concat(ACRE_QUANTITIES.filter(q => q !== current).map(q => `        <li><a href="${acrePath(q)}">${escapeHtml(acreLabel(q))}</a></li>`))
     .concat('        <li><a href="/en/how-big-is-a-football-field/">How big is a football field?</a></li>')
+    .concat(`        <li><a href="${sqftPath(10000)}">10,000 square feet</a></li>`)
     .concat(`        <li><a href="${converterPath('en')}?a=1&amp;u=acre">Acres to hectares</a></li>`)
     .join('\n');
 }
@@ -4615,6 +4616,216 @@ ${q.examples.map(e => '        <li>' + e + '</li>').join('\n')}
 }
 
 const ACRE_PAGES = ACRE_QUANTITIES.map(acrePage);
+
+// ---- square-feet landings (/en/1000-square-feet/…) ---------------------------
+//
+// Slot P2 of the plan of 2026-12-02, English only: «how big is N square feet»
+// in the US (Semrush, 2026-12-21, all with KD ≤ 33): 300, 500 and 1.000 sq ft
+// 2.400/mo each; 100, 200 and 400 1.900; 600 and 2.000 1.600; 150 and 250
+// 1.300; 700 1.000; 350 880; 800, 1.500 and 5.000 720; 10.000 590.
+// The reader thinks in rooms, flats and garages, so the answer is the side of
+// the square, a room that size and how many familiar things fit. The tool
+// opens in square feet at the deepest zoom over Times Square; no og:image or
+// map placeholder (OpenStreetMap tiles stop at zoom 19, too far out for a
+// room), so these pages share the logo image.
+// Reference sizes: bed sizes are the US mattress standards (queen 60 × 80 in,
+// king 76 × 80 in); parking stall 9 × 18 ft and two-car garage 20 × 20 ft are
+// common US minimums, not a single national standard, and the copy says so;
+// bowling lane 60 ft × 41.5 in (USBC); 40-ft ISO container 8 × 40 ft;
+// squash court 9.75 × 6.4 m (World Squash); pickleball court 20 × 44 ft (USA
+// Pickleball); volleyball court 18 × 9 m (FIVB); tennis doubles court 78 × 36
+// ft (ITF); NBA court 94 × 50 ft; baseball infield 90 × 90 ft between bases;
+// Olympic pool 50 × 25 m; American football field 360 × 160 ft (NFL Rule 1).
+// Census Bureau, Characteristics of New Housing 2025, read 2026-12-21: median
+// multifamily unit built for rent 1.000 sq ft, median single-family home
+// completed 2.142 sq ft — https://www.census.gov/construction/chars/highlights.html
+const SQFT_QUANTITIES = [100, 150, 200, 250, 300, 350, 400, 500, 600, 700, 800, 1000, 1500, 2000, 5000, 10000];
+const SQFT_HOUSING_SRC = 'https://www.census.gov/construction/chars/highlights.html';
+const SQFT_REFS = [
+  { ft2: 33.3, a: 'a', one: 'queen-size bed', many: 'queen-size beds', d: '60 × 80 in' },
+  { ft2: 42.2, a: 'a', one: 'king-size bed', many: 'king-size beds', d: '76 × 80 in' },
+  { ft2: 162, a: 'a', one: 'parking space', many: 'parking spaces', d: '9 × 18 ft, a common US stall', icon: 'grid' },
+  { ft2: 207.5, a: 'a', one: 'bowling lane', many: 'bowling lanes', d: '60 ft × 41.5 in, foul line to pins' },
+  { ft2: 320, a: 'a', one: 'shipping container', many: 'shipping containers', d: 'the 40-foot kind, 8 × 40 ft' },
+  { ft2: 400, a: 'a', one: 'two-car garage', many: 'two-car garages', d: '20 × 20 ft, a common minimum' },
+  { ft2: 672, a: 'a', one: 'squash court', many: 'squash courts', d: '32 × 21 ft' },
+  { ft2: 880, a: 'a', one: 'pickleball court', many: 'pickleball courts', d: '20 × 44 ft' },
+  { ft2: 1000, a: 'a', one: 'new US rental apartment', many: 'new US rental apartments', d: 'median unit built for rent in 2025, Census Bureau', src: true },
+  { ft2: 1744, a: 'a', one: 'volleyball court', many: 'volleyball courts', d: '59 × 29.5 ft, or 18 × 9 m' },
+  { ft2: 2142, a: 'a', one: 'new American house', many: 'new American houses', d: 'median single-family home completed in 2025, Census Bureau', src: true },
+  { ft2: 2808, a: 'a', one: 'tennis court', many: 'tennis courts', d: '78 × 36 ft, doubles lines' },
+  { ft2: 4700, a: 'an', one: 'NBA basketball court', many: 'NBA basketball courts', d: '94 × 50 ft' },
+  { ft2: 8100, a: 'a', one: 'baseball infield', many: 'baseball infields', d: '90 × 90 ft between the bases' },
+  { ft2: 13455, a: 'an', one: 'Olympic swimming pool', many: 'Olympic swimming pools', d: '50 × 25 m' },
+  { ft2: 57600, a: 'an', one: 'American football field', many: 'American football fields', d: '360 × 160 ft, end zones included', href: '/en/how-big-is-a-football-field/', icon: 'field' },
+];
+
+function sqftPath(n) {
+  return `/en/${n}-square-feet/`;
+}
+
+function sqftLabel(n) {
+  return `${fmt(n, 0, 'en')} square feet`;
+}
+
+// «3.1 parking spaces», «about one two-car garage», «57% of a pickleball court».
+function sqftRel(n, r) {
+  const ratio = n / r.ft2;
+  if (ratio >= 0.95 && ratio < 1.05) return `about one ${r.one}`;
+  if (ratio >= 1.05) return `${ratio < 10 && Math.round(ratio * 10) % 10 ? fmt(ratio, 1, 'en') : fmt(Math.round(ratio), 0, 'en')} ${r.many}`;
+  return `${Math.round(ratio * 100)}% of ${r.a} ${r.one}`;
+}
+
+// Rooms with whole-foot sides and that exact area, squarest first, rounder
+// numbers preferred: 500 → 20 × 25; 1.000 → 25 × 40, 20 × 50.
+function sqftRooms(n) {
+  const out = [];
+  for (let a = Math.floor(Math.sqrt(n)); a >= 1; a--) {
+    if (n % a) continue;
+    const b = n / a;
+    if (b / a > 3 || a === b) continue;
+    out.push([a, b]);
+  }
+  const round = ([a, b]) => (a % 5 === 0 ? 0 : 1) + (b % 5 === 0 ? 0 : 1);
+  return out.sort((x, y) => round(x) - round(y) || (x[1] / x[0]) - (y[1] / y[0])).slice(0, 2);
+}
+
+function sqftZoom(n) {
+  const diameter = 2 * Math.sqrt((n * FT2_M2) / Math.PI);
+  const mppAtZoom0 = 156543.03392 * Math.cos((ACRE_CENTER.lat * Math.PI) / 180);
+  return Math.max(2, Math.min(21, Math.floor(Math.log2((MAP_MIN_WIDTH_PX * mppAtZoom0) / diameter))));
+}
+
+function sqftLadderHtml(n) {
+  const parking = SQFT_REFS.find(r => r.one === 'parking space');
+  const spaces = n / parking.ft2;
+  const pict = spaces >= 1 ? `<span class="pict" aria-hidden="true">${'<i></i>'.repeat(Math.min(40, Math.floor(spaces)))}${spaces - Math.floor(spaces) >= 0.3 && spaces < 40 ? '<i class="half"></i>' : ''}</span>` : '';
+  const rungs = [`      <div class="rung"><span class="ic">${ICONS.grid}</span><span class="t"><span class="n">${escapeHtml(capFirst(sqftRel(n, parking)))}</span><span class="d">${escapeHtml(parking.d)}</span>${pict}</span></div>`];
+  SQFT_REFS.filter(r => r !== parking)
+    .map(r => ({ r, ratio: n / r.ft2 }))
+    .filter(x => x.ratio >= 0.1 && x.ratio <= 40)
+    .sort((a, b) => Math.abs(Math.log10(a.ratio) - 0.3) - Math.abs(Math.log10(b.ratio) - 0.3))
+    .slice(0, 3)
+    .sort((a, b) => a.r.ft2 - b.r.ft2)
+    .forEach(({ r }) => {
+      const inner = `<span class="ic">${ICONS[r.icon || 'city']}</span><span class="t"><span class="n">${escapeHtml(capFirst(sqftRel(n, r)))}</span><span class="d">${escapeHtml(r.d)}</span></span>`;
+      rungs.push(r.href ? `      <a class="rung" href="${r.href}">${inner}<span class="go">›</span></a>` : `      <div class="rung">${inner}</div>`);
+    });
+  const m2 = n * FT2_M2;
+  rungs.push(`      <a class="rung" href="${converterPath('en')}?a=${n}&amp;u=ft2"><span class="ic">${ICONS.grid}</span><span class="t"><span class="n">${fmt(m2, m2 < 100 ? 1 : 0, 'en')} m²</span><span class="d">${fmt(n / 9, 1, 'en')} square yards · ${fmt(n / 43560, 4, 'en')} acres</span></span><span class="go">›</span></a>`);
+  return `      <h2 class="eyebrow">${escapeHtml(sqftLabel(n))} in familiar things</h2>
+      <div class="ladder">
+${rungs.join('\n')}
+      </div>`;
+}
+
+function sqftRelatedHtml(current) {
+  return SQFT_QUANTITIES.filter(n => n !== current).map(n => `        <li><a href="${sqftPath(n)}">${escapeHtml(sqftLabel(n))}</a></li>`)
+    .concat('        <li><a href="/en/half-an-acre/">Half an acre</a></li>')
+    .concat('        <li><a href="/en/how-big-is-an-acre/">1 acre</a></li>')
+    .concat(`        <li><a href="${converterPath('en')}?a=1000&amp;u=ft2">Square feet to square meters</a></li>`)
+    .join('\n');
+}
+
+function sqftPage(n) {
+  const m2 = n * FT2_M2;
+  const ha = m2 / 10000;
+  const label = sqftLabel(n);
+  const side = Math.sqrt(n);
+  const sideText = Number.isInteger(side) ? String(side) : fmt(side, 1, 'en');
+  const sideM = Math.sqrt(m2);
+  const radiusFt = Math.sqrt(n / Math.PI);
+  const radiusM = Math.sqrt(m2 / Math.PI);
+  const m2Text = fmt(m2, m2 < 100 ? 1 : 0, 'en');
+  const square = `${sideText} × ${sideText} ft square`;
+  const rooms = sqftRooms(n).map(([a, b]) => `${a} × ${b} ft`);
+  const roomsText = rooms.length ? rooms.join(' or ') : '';
+  const roomWord = n >= 3000 ? 'lot' : 'room';
+  const parking = SQFT_REFS.find(r => r.one === 'parking space');
+  const inRange = SQFT_REFS.map(r => ({ r, ratio: n / r.ft2 })).filter(x => x.ratio >= 0.15 && x.ratio <= 25);
+  const best = inRange.filter(x => x.r !== parking)
+    .sort((a, b) => Math.abs(Math.log10(a.ratio)) - Math.abs(Math.log10(b.ratio)))
+    .slice(0, 3)
+    .sort((a, b) => a.r.ft2 - b.r.ft2);
+  const closest = inRange.filter(x => x.r !== parking).sort((a, b) => Math.abs(Math.log10(a.ratio)) - Math.abs(Math.log10(b.ratio)))[0];
+  const linked = r => r.href ? sqftRel(n, r).replace(r.one, `<a href="${r.href}">${r.one}</a>`).replace(r.many, `<a href="${r.href}">${r.many}</a>`) : sqftRel(n, r);
+  const usesCensus = inRange.some(x => x.r.src);
+  const rows = inRange.map(({ r }) => `          <tr><td>${capFirst(r.one)}</td><td>${fmt(r.ft2, r.ft2 < 100 || !Number.isInteger(r.ft2) ? 1 : 0, 'en')} sq ft (${escapeHtml(r.d)})</td><td><b>${capFirst(sqftRel(n, r))}</b></td></tr>`).join('\n');
+  const zoom = sqftZoom(n);
+  const intro = `      <p>
+        <b>${label} is a ${square}</b> (${fmt(sideM, 1, 'en')} m on each side), or ${m2Text} square
+        metres.${roomsText ? ` A ${roomWord} of ${roomsText} has exactly that area.` : ''} It is ${sqftRel(n, parking)},
+        counting a common US stall of 9 × 18 ft.
+      </p>
+      <p>
+        The map above draws ${label} to scale as a circle over Times Square. Switch it to
+        <b>Satellite</b> to see it next to cars and rooftops, drag it to your own street, or type
+        another number of square feet.
+      </p>
+      <p>To picture it, <b>${label}</b> is roughly:</p>
+      <ul class="examples-list">
+${best.map(({ r }) => `        <li>${capFirst(linked(r))} (${escapeHtml(r.d)}).</li>`).join('\n')}
+      </ul>
+
+      <h2>${label} compared with familiar things</h2>
+      <table class="equiv-table equiv-table-wide">
+        <thead><tr><th>Thing</th><th>Its size</th><th>${fmt(n, 0, 'en')} sq ft is</th></tr></thead>
+        <tbody>
+${rows}
+        </tbody>
+      </table>
+      <p>
+        Parking stalls and garages vary from one city code to the next, so take those two as typical
+        sizes; the sports courts are rulebook dimensions.${usesCensus ? ` The housing figures are the
+        Census Bureau's medians for homes finished in 2025
+        (<a href="${SQFT_HOUSING_SRC}" rel="noopener">census.gov</a>).` : ''}
+      </p>
+
+      <h2>${label} in other units</h2>
+      <table class="equiv-table">
+        <thead><tr><th>${label} equals</th><th>Unit</th></tr></thead>
+        <tbody>
+          <tr><td><b>${m2Text}</b></td><td>square metres</td></tr>
+          <tr><td><b>${fmt(n / 9, 1, 'en')}</b></td><td>square yards</td></tr>
+          <tr><td><b>${fmt(n * 144, 0, 'en')}</b></td><td>square inches</td></tr>
+          <tr><td><b>${fmt(n / 43560, 4, 'en')}</b></td><td><a href="/en/how-big-is-an-acre/">acres</a></td></tr>
+          <tr><td><b>${sideText} ft</b> (${fmt(sideM, 1, 'en')} m)</td><td>on each side, as a square</td></tr>
+          <tr><td><b>${fmt(radiusFt, 1, 'en')} ft</b> (${fmt(radiusM, 1, 'en')} m)</td><td>radius, as a circle</td></tr>
+        </tbody>
+      </table>
+      <p>
+        To convert any other amount, use the
+        <a href="${converterPath('en')}?a=${n}&amp;u=ft2">area converter</a>; to measure a room, a
+        yard or a lot you know, <a href="${measurePath('en')}">draw it on the map</a>.
+      </p>`;
+  const plainBest = best.map(({ r }) => `${sqftRel(n, r)} (${r.d})`);
+  const faqs = [
+    { q: `How big is ${label}?`, a: `${label} is a ${square}, ${fmt(sideM, 1, 'en')} metres on each side, or ${m2Text} square metres. That is ${sqftRel(n, parking)}, counting a common US stall of 9 × 18 ft.` },
+    { q: `What does ${label} look like?`, a: `Roughly ${plainBest.join('; ')}.` },
+    { q: `What are the dimensions of ${label}?`, a: rooms.length
+      ? `As a square, ${sideText} × ${sideText} feet. As a rectangle, for example ${roomsText}. As a circle, which is how the map draws it, a radius of ${fmt(radiusFt, 1, 'en')} feet.`
+      : `As a square, ${sideText} × ${sideText} feet. As a circle, which is how the map draws it, a radius of ${fmt(radiusFt, 1, 'en')} feet.` },
+    { q: `How many square meters is ${label}?`, a: `${label} is ${m2Text} square metres, since one square foot is 0.0929 m². It is also ${fmt(n / 9, 1, 'en')} square yards.` },
+  ];
+  return {
+    key: `sqft-${n}`, lang: 'en', ha, unit: 'ft2', noOg: true,
+    landingPath: sqftPath(n), slug: `${n}-square-feet`,
+    title: `How big is ${label}? A ${square}, drawn on a map | Hectareometer`,
+    description: `${label} is a ${square} (${m2Text} m²): ${sqftRel(n, parking)}${closest ? `, or ${sqftRel(n, closest.r)}` : ''}. See it drawn to scale on a real map, over your own street.`,
+    h1: `${label} is a ${square}`,
+    h1Html: `${label} is a <span class="u">${square}</span>`,
+    sub: `${roomsText ? `The same area as a ${roomWord} of ${rooms[0]}: ` : 'That is '}${m2Text} m². The map draws it as a circle with a ${fmt(radiusFt, 1, 'en')} ft radius; drag it to your own street.`,
+    intro, faqs,
+    question: faqs[0].q, answer: faqs[0].a,
+    linkLabel: label,
+    ladderOverride: sqftLadderHtml(n),
+    relatedHeading: 'See other amounts of square feet',
+    relatedHtml: sqftRelatedHtml(n),
+    presetExtra: ` var PRESET_UNIT = 'ft2'; var PRESET_AMOUNT = ${n}; var PRESET_ZOOM = ${zoom}; var PRESET_LAT = ${ACRE_CENTER.lat}; var PRESET_LON = ${ACRE_CENTER.lon};`,
+  };
+}
+
+const SQFT_PAGES = SQFT_QUANTITIES.map(sqftPage);
 
 // How big is a football field? English-only article (the American field is
 // the reader's unit of size: «how many acres is a football field» 14.800/mo,
@@ -12881,7 +13092,7 @@ function gitDirtyFiles() {
 // Every landing that carries its own URL (landingPath): acre landings now,
 // place pages later. A function so lists defined further down are ready.
 function LANDINGS_WITH_PATH() {
-  return [].concat(ACRE_PAGES, PLACE_PAGES, FIRE_PAGES);
+  return [].concat(ACRE_PAGES, SQFT_PAGES, PLACE_PAGES, FIRE_PAGES);
 }
 
 function writeSitemap() {

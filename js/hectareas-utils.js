@@ -189,6 +189,28 @@ function fieldUnitFor(unit){
   }
   return [FOOTBALL_FIELD_SQUARE_METERS, S.field, S.fields];
 }
+// Below a quarter of a football field (a flat, a garage, a room) fields, hectares
+// and km² all read "0.0": the comparison switches to parking spaces. A US stall
+// of 9 × 18 ft when an English reader works in US units, else 2,5 × 5 m.
+// [square metres per space, singular, plural, dimensions]
+function parkingUnitFor(unit){
+  if (SITE_LANG === 'en' && (unit === 'acre' || unit === 'mi2' || unit === 'ft2')) {
+    return [15.05029248, 'parking space', 'parking spaces', '9 × 18 ft'];
+  }
+  return SITE_LANG === 'en'
+    ? [12.5, 'parking space', 'parking spaces', '2.5 × 5 m']
+    : [12.5, 'plaza de aparcamiento', 'plazas de aparcamiento', '2,5 × 5 m'];
+}
+function isSmallArea(squareMeters, unit){
+  return squareMeters / fieldUnitFor(unit)[0] < 0.25;
+}
+function parkingText(squareMeters, unit, withSize){
+  var pu = parkingUnitFor(unit);
+  var n = squareMeters / pu[0];
+  var label = n >= 0.95 && n < 1.05 ? pu[1] : pu[2];
+  var text = '≈ ' + (n < 100 ? formatNumberLocale(n, 1) : formatNumberLocale(Math.round(n))) + ' ' + label;
+  return withSize ? text + (SITE_LANG === 'en' ? ' of ' : ' de ') + pu[3] : text;
+}
 var ACRES_PER_HECTARE = 2.47105;
 // Metres in an international mile — single source shared by the distance tools.
 var MI_METERS = 1609.344;
@@ -247,9 +269,19 @@ function getEquivalencesText(hectareas, unit){
   if (isNaN(ha) || ha <= 0) {
     return '';
   }
+  var typedUnit = unit;
   unit = unit || 'ha';
   var S = i18n();
   var squareMeters = ha * 10000;
+  if (isSmallArea(squareMeters, unit)) {
+    var small = [formatNumberLocale(squareMeters, squareMeters < 100 ? 1 : 0) + ' m²'];
+    // typedUnit is undefined for the measure tool, which adds its own sq ft.
+    if (SITE_LANG === 'en' && typedUnit && typedUnit !== 'ft2') {
+      small.push(formatNumberLocale(Math.round(squareMeters * 10.7639104)) + ' sq ft');
+    }
+    small.push(parkingText(squareMeters, unit, true));
+    return small.join(S.sep);
+  }
   var squareKm = ha / 100;
   var fu = fieldUnitFor(unit);
   var footballFields = squareMeters / fu[0];
@@ -278,6 +310,9 @@ function getFieldsPill(hectareas, unit){
   var ha = parseFloat(hectareas);
   if (isNaN(ha) || ha <= 0) {
     return '';
+  }
+  if (isSmallArea(ha * 10000, unit)) {
+    return parkingText(ha * 10000, unit, false);
   }
   var fu = fieldUnitFor(unit);
   var footballFields = (ha * 10000) / fu[0];
