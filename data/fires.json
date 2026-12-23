@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T15:25:35.097Z",
+  "fetchedAt": "2026-12-23T13:51:21.487Z",
   "year": 2026,
   "es": {
     "recent": [
@@ -82,16 +82,6 @@
         "ha": 17,
         "lat": 37.0316,
         "lon": -3.7035
-      },
-      {
-        "name": "Pollença",
-        "place": "Mallorca",
-        "country": "España",
-        "cc": "ES",
-        "date": "2026-11-22",
-        "ha": 207,
-        "lat": 39.9375,
-        "lon": 3.1622
       }
     ],
     "top": [
@@ -294,6 +284,18 @@
         "contained": 85,
         "lat": 32.8711,
         "lon": -114.4553
+      },
+      {
+        "name": "Greene Mountain",
+        "place": "Greene County, Tennessee",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-12-23",
+        "acres": 300,
+        "ha": 121,
+        "contained": null,
+        "lat": 36.0188,
+        "lon": -82.7782
       }
     ],
     "top": [
@@ -303,8 +305,8 @@
         "country": "United States",
         "cc": "US",
         "date": "2026-06-29",
-        "acres": 102007,
-        "ha": 41281,
+        "acres": 102004,
+        "ha": 41280,
         "contained": 96,
         "lat": 38.0193,
         "lon": -105.0713
@@ -370,18 +372,6 @@
         "lon": -112.1976
       },
       {
-        "name": "Plaskett",
-        "place": "Monterey County, California",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-08-26",
-        "acres": 29993,
-        "ha": 12138,
-        "contained": 100,
-        "lat": 35.9057,
-        "lon": -121.4125
-      },
-      {
         "name": "Frijoles",
         "place": "Santa Fe County, New Mexico",
         "country": "United States",
@@ -416,6 +406,18 @@
         "contained": 100,
         "lat": 45.9981,
         "lon": -117.9743
+      },
+      {
+        "name": "Pressey",
+        "place": "Custer County, Nebraska",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-04-22",
+        "acres": 9141,
+        "ha": 3699,
+        "contained": 100,
+        "lat": 41.207,
+        "lon": -99.7218
       }
     ]
   },
