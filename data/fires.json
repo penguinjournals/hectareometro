@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-23T13:51:21.487Z",
+  "fetchedAt": "2026-12-24T13:55:07.031Z",
   "year": 2026,
   "es": {
     "recent": [
@@ -284,18 +284,6 @@
         "contained": 85,
         "lat": 32.8711,
         "lon": -114.4553
-      },
-      {
-        "name": "Greene Mountain",
-        "place": "Greene County, Tennessee",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-12-23",
-        "acres": 300,
-        "ha": 121,
-        "contained": null,
-        "lat": 36.0188,
-        "lon": -82.7782
       }
     ],
     "top": [
@@ -360,18 +348,6 @@
         "lon": -118.269
       },
       {
-        "name": "Iron",
-        "place": "Juab County, Utah",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-06-20",
-        "acres": 41842,
-        "ha": 16933,
-        "contained": 100,
-        "lat": 39.9763,
-        "lon": -112.1976
-      },
-      {
         "name": "Frijoles",
         "place": "Santa Fe County, New Mexico",
         "country": "United States",
@@ -418,6 +394,18 @@
         "contained": 100,
         "lat": 41.207,
         "lon": -99.7218
+      },
+      {
+        "name": "Border 2",
+        "place": "Whatcom County, Washington",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-07-17",
+        "acres": 9108,
+        "ha": 3686,
+        "contained": 100,
+        "lat": 48.9982,
+        "lon": -121.0277
       }
     ]
   },
