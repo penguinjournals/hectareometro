@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-25T13:49:41.848Z",
+  "fetchedAt": "2026-12-26T13:06:09.416Z",
   "year": 2026,
   "es": {
     "recent": [
@@ -324,18 +324,6 @@
         "lon": -108.671
       },
       {
-        "name": "Pressey",
-        "place": "Custer County, Nebraska",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-04-22",
-        "acres": 9141,
-        "ha": 3699,
-        "contained": 100,
-        "lat": 41.207,
-        "lon": -99.7218
-      },
-      {
         "name": "Border 2",
         "place": "Whatcom County, Washington",
         "country": "United States",
@@ -406,6 +394,18 @@
         "contained": 90,
         "lat": 30.4953,
         "lon": -82.8578
+      },
+      {
+        "name": "Bras",
+        "place": "Sanders County, Montana",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-10-17",
+        "acres": 1688,
+        "ha": 683,
+        "contained": 100,
+        "lat": 47.2781,
+        "lon": -114.5861
       }
     ]
   },
