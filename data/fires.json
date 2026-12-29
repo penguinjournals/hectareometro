@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-26T13:06:09.416Z",
+  "fetchedAt": "2026-12-29T15:02:07.698Z",
   "year": 2026,
   "es": {
     "recent": [
@@ -312,18 +312,6 @@
         "lon": -121.5101
       },
       {
-        "name": "Ferris",
-        "place": "Montezuma County, Colorado",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-06-27",
-        "acres": 64881,
-        "ha": 26256,
-        "contained": 100,
-        "lat": 37.6292,
-        "lon": -108.671
-      },
-      {
         "name": "Border 2",
         "place": "Whatcom County, Washington",
         "country": "United States",
@@ -360,18 +348,6 @@
         "lon": -123.685
       },
       {
-        "name": "Signal Peak",
-        "place": "Yakima County, Washington",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-07-24",
-        "acres": 3000,
-        "ha": 1214,
-        "contained": 100,
-        "lat": 46.3623,
-        "lon": -120.7322
-      },
-      {
         "name": "Range 47",
         "place": "Forrest County, Mississippi",
         "country": "United States",
@@ -406,6 +382,30 @@
         "contained": 100,
         "lat": 47.2781,
         "lon": -114.5861
+      },
+      {
+        "name": "5-4",
+        "place": "Inyo County, California",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-07-25",
+        "acres": 1318,
+        "ha": 533,
+        "contained": null,
+        "lat": 37.0158,
+        "lon": -118.258
+      },
+      {
+        "name": "Marsh 2",
+        "place": "Yuma County, Arizona",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-12-11",
+        "acres": 908,
+        "ha": 367,
+        "contained": 85,
+        "lat": 32.8711,
+        "lon": -114.4553
       }
     ]
   },
