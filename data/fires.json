@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-29T15:02:07.698Z",
+  "fetchedAt": "2026-12-30T14:22:01.802Z",
   "year": 2026,
   "es": {
     "recent": [
@@ -284,6 +284,42 @@
         "contained": 85,
         "lat": 32.8711,
         "lon": -114.4553
+      },
+      {
+        "name": "Kona Fire",
+        "place": "Hawaii County, Hawaii",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-12-29",
+        "acres": 450,
+        "ha": 182,
+        "contained": 0,
+        "lat": 19.7117,
+        "lon": -156.0083
+      },
+      {
+        "name": "Spring Hollow",
+        "place": "McIntosh County, Oklahoma",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-12-28",
+        "acres": 384,
+        "ha": 155,
+        "contained": 60,
+        "lat": 35.3421,
+        "lon": -95.8913
+      },
+      {
+        "name": "Capture",
+        "place": "Osage County, Oklahoma",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-12-28",
+        "acres": 115,
+        "ha": 47,
+        "contained": null,
+        "lat": 36.7816,
+        "lon": -96.7074
       }
     ],
     "top": [
@@ -310,6 +346,30 @@
         "contained": 100,
         "lat": 45.253,
         "lon": -121.5101
+      },
+      {
+        "name": "Bench",
+        "place": "Jefferson County, Oregon",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-07-23",
+        "acres": 67071,
+        "ha": 27143,
+        "contained": 96,
+        "lat": 44.6318,
+        "lon": -121.3502
+      },
+      {
+        "name": "Beachcomb",
+        "place": "Jefferson County, Oregon",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-07-24",
+        "acres": 13648,
+        "ha": 5523,
+        "contained": 100,
+        "lat": 44.6953,
+        "lon": -121.4045
       },
       {
         "name": "Border 2",
@@ -348,6 +408,18 @@
         "lon": -123.685
       },
       {
+        "name": "Summit",
+        "place": "Los Angeles County, California",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-07-10",
+        "acres": 2690,
+        "ha": 1089,
+        "contained": 100,
+        "lat": 34.455,
+        "lon": -117.686
+      },
+      {
         "name": "Range 47",
         "place": "Forrest County, Mississippi",
         "country": "United States",
@@ -370,42 +442,6 @@
         "contained": 90,
         "lat": 30.4953,
         "lon": -82.8578
-      },
-      {
-        "name": "Bras",
-        "place": "Sanders County, Montana",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-10-17",
-        "acres": 1688,
-        "ha": 683,
-        "contained": 100,
-        "lat": 47.2781,
-        "lon": -114.5861
-      },
-      {
-        "name": "5-4",
-        "place": "Inyo County, California",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-07-25",
-        "acres": 1318,
-        "ha": 533,
-        "contained": null,
-        "lat": 37.0158,
-        "lon": -118.258
-      },
-      {
-        "name": "Marsh 2",
-        "place": "Yuma County, Arizona",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-12-11",
-        "acres": 908,
-        "ha": 367,
-        "contained": 85,
-        "lat": 32.8711,
-        "lon": -114.4553
       }
     ]
   },
