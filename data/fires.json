@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-30T14:22:01.802Z",
+  "fetchedAt": "2026-12-31T14:33:52.379Z",
   "year": 2026,
   "es": {
     "recent": [
@@ -274,18 +274,6 @@
   "us": {
     "active": [
       {
-        "name": "Marsh 2",
-        "place": "Yuma County, Arizona",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-12-11",
-        "acres": 908,
-        "ha": 367,
-        "contained": 85,
-        "lat": 32.8711,
-        "lon": -114.4553
-      },
-      {
         "name": "Kona Fire",
         "place": "Hawaii County, Hawaii",
         "country": "United States",
@@ -355,7 +343,7 @@
         "date": "2026-07-23",
         "acres": 67071,
         "ha": 27143,
-        "contained": 96,
+        "contained": 100,
         "lat": 44.6318,
         "lon": -121.3502
       },
