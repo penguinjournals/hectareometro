@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-31T14:33:52.379Z",
+  "fetchedAt": "2027-01-01T14:58:33.835Z",
   "year": 2026,
   "es": {
     "recent": [
@@ -72,16 +72,6 @@
         "ha": 35,
         "lat": 42.8648,
         "lon": -5.9762
-      },
-      {
-        "name": "Padul",
-        "place": "Granada",
-        "country": "España",
-        "cc": "ES",
-        "date": "2026-12-01",
-        "ha": 17,
-        "lat": 37.0316,
-        "lon": -3.7035
       }
     ],
     "top": [
@@ -293,7 +283,7 @@
         "date": "2026-12-28",
         "acres": 384,
         "ha": 155,
-        "contained": 60,
+        "contained": 90,
         "lat": 35.3421,
         "lon": -95.8913
       },
@@ -324,18 +314,6 @@
         "lon": -105.0713
       },
       {
-        "name": "Grasshopper",
-        "place": "Wasco County, Oregon",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-07-24",
-        "acres": 93972,
-        "ha": 38029,
-        "contained": 100,
-        "lat": 45.253,
-        "lon": -121.5101
-      },
-      {
         "name": "Bench",
         "place": "Jefferson County, Oregon",
         "country": "United States",
@@ -358,30 +336,6 @@
         "contained": 100,
         "lat": 44.6953,
         "lon": -121.4045
-      },
-      {
-        "name": "Border 2",
-        "place": "Whatcom County, Washington",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-07-17",
-        "acres": 9108,
-        "ha": 3686,
-        "contained": 100,
-        "lat": 48.9982,
-        "lon": -121.0277
-      },
-      {
-        "name": "Luna",
-        "place": "Whatcom County, Washington",
-        "country": "United States",
-        "cc": "US",
-        "date": "2026-07-02",
-        "acres": 8553,
-        "ha": 3461,
-        "contained": 100,
-        "lat": 48.8211,
-        "lon": -121.2097
       },
       {
         "name": "Mp18",
@@ -430,6 +384,42 @@
         "contained": 90,
         "lat": 30.4953,
         "lon": -82.8578
+      },
+      {
+        "name": "Bras",
+        "place": "Sanders County, Montana",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-10-17",
+        "acres": 1688,
+        "ha": 683,
+        "contained": 100,
+        "lat": 47.2781,
+        "lon": -114.5861
+      },
+      {
+        "name": "5-4",
+        "place": "Inyo County, California",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-07-25",
+        "acres": 1318,
+        "ha": 533,
+        "contained": null,
+        "lat": 37.0158,
+        "lon": -118.258
+      },
+      {
+        "name": "Round Butte",
+        "place": "Jefferson County, Oregon",
+        "country": "United States",
+        "cc": "US",
+        "date": "2026-08-01",
+        "acres": 1163,
+        "ha": 471,
+        "contained": 100,
+        "lat": 44.6001,
+        "lon": -121.2248
       }
     ]
   },
